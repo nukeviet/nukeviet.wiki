@@ -10,4 +10,4 @@ Kiểm tra thư mục install trên website có tồn tại không, nếu không
 Download file [update_nukeviet_4.0.07_to_4.0.09.zip](http://nukeviet.vn/uploads/sys-update/update_nukeviet_4.0.07_to_4.0.09.zip) về giải nén và upload các thư mục giải nén được lên website.
 
 # Bước 4
-Đăng nhập admin, nhận được thông báo nâng cấp, nhấp vào link nâng cấp và thực hiện tiếp tụcc các công việc tại trang nâng cấp.
+Đăng nhập admin, nhận được thông báo nâng cấp, nhấp vào link nâng cấp và thực hiện tiếp tục các công việc tại trang nâng cấp.
