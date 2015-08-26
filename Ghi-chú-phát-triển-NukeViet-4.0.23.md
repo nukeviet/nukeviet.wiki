@@ -1,4 +1,4 @@
-# Tại đây sẽ cập nhật ghi chú phát triển NukeViet 4.0.23 để sau này viết tool nâng cấp.
+Tại đây sẽ cập nhật ghi chú phát triển NukeViet 4.0.23 để sau này viết tool nâng cấp.
 
 ## Nâng cấp CSDL:
 Trong quá trình phát triển chỉ cần viết đoạn SQL cho 1 ngôn ngữ tiếng Việt
