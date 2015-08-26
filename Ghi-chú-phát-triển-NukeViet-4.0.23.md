@@ -1,0 +1,1 @@
+Tại đây sẽ cập nhật ghi chú phát triển NukeViet 4.0.23 để sau này viết tool nâng cấp.
