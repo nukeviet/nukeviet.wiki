@@ -9,7 +9,7 @@ ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAUL
 
 . Change: file admin/themes/admin.menu.php
 . Add file: File admin/themes/block_change_show.php
-. Change file: assets/js/admin.js, tìm đến dòng
+. Change file: assets/js/admin.js
 . Change file: includes/action_mysql.php
 . Change file: includes/core/user_functions.php
 . Change file: includes/language/vi/global.php
