@@ -4,7 +4,7 @@
 ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1' AFTER `active`;
 
 ## Nâng cấp files:
-**Add button Show/hide for drag_block**
+**1.Add button Show/hide for drag_block**
 
 . Change: file admin/themes/admin.menu.php
 . Add file: File admin/themes/block_change_show.php
