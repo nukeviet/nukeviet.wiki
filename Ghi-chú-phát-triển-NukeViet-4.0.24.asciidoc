@@ -13,5 +13,6 @@ ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAUL
 . Change file: includes/core/user_functions.php
 . Change file: includes/language/vi/global.php
 . Change file:  themes/default/css/admin.css
-[Detail]( https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b)
+
+https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[View detail]
 
