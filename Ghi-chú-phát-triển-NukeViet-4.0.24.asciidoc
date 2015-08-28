@@ -1,0 +1,17 @@
+## Nâng cấp cơ sở dữ liệu:
+**1.Add button Show/hide for drag_block**
+
+ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1' AFTER `active`;
+
+## Nâng cấp files:
+**Add button Show/hide for drag_block**
+
+. Change: file admin/themes/admin.menu.php
+. Add file: File admin/themes/block_change_show.php
+. Change file: assets/js/admin.js, tìm đến dòng
+. Change file: includes/action_mysql.php
+. Change file: includes/core/user_functions.php
+. Change file: includes/language/vi/global.php
+. Change file:  themes/default/css/admin.css
+[Detail]( https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b)
+
