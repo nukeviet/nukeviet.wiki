@@ -11,3 +11,31 @@ ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAUL
 
 https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[View detail]
 
+**2.Sửa module contact để hỗ trợ module ảo**
+
+Sửa file: themes/my_theme/modules/contact/block.contact_form.tpl thêm đoạn `data-module="{MODULE}"` vào nút bấm.
+
+Ví dụ:
+```
+<button type="button" class="ctb btn btn-primary btn-sm"><em class="fa fa-pencil-square-o"></em>{GLANG.feedback}</button>
+```
+
+Sửa thành
+```
+<button type="button" class="ctb btn btn-primary btn-sm" data-module="{MODULE}"><em class="fa fa-pencil-square-o"></em>{GLANG.feedback}</button>
+```
+
+Sửa file /themes/default/js/contact.js
+
+Ví dụ:
+```
+url: nv_base_siteurl + "index.php?" + nv_lang_variable + "=" + nv_lang_data + "&" + nv_name_variable + "=contact",
+
+```
+
+Sửa thành
+```
+url: nv_base_siteurl + "index.php?" + nv_lang_variable + "=" + nv_lang_data + "&" + nv_name_variable + "=" + b.attr( "data-module" ),
+```
+
+
