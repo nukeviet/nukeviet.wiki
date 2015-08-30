@@ -37,5 +37,5 @@ Sửa thành
 ```
 url: nv_base_siteurl + "index.php?" + nv_lang_variable + "=" + nv_lang_data + "&" + nv_name_variable + "=" + b.attr( "data-module" ),
 ```
-
+https://github.com/vuthao/nukeviet/commit/31ddf6843f77ca91f3b4e33fc6135547cd5db8ba[View detail]
 
