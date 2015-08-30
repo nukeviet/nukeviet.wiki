@@ -5,13 +5,13 @@ ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAUL
 ```
 
 ## Nâng cấp files:
-**1.Add button Show/hide for drag_block**
+###1.Add button Show/hide for drag_block
 
 . Change file:  themes/default/css/admin.css
 
-https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[View detail]
+https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[Xem chi tiết]
 
-**2.Sửa module contact để hỗ trợ module ảo**
+###2.Sửa module contact để hỗ trợ module ảo
 
 Sửa file: themes/my_theme/modules/contact/block.contact_form.tpl thêm đoạn `data-module="{MODULE}"` vào nút bấm.
 
@@ -37,5 +37,38 @@ Sửa thành
 ```
 url: nv_base_siteurl + "index.php?" + nv_lang_variable + "=" + nv_lang_data + "&" + nv_name_variable + "=" + b.attr( "data-module" ),
 ```
-https://github.com/vuthao/nukeviet/commit/31ddf6843f77ca91f3b4e33fc6135547cd5db8ba[View detail]
+https://github.com/vuthao/nukeviet/commit/31ddf6843f77ca91f3b4e33fc6135547cd5db8ba[Xem chi tiết]
 
+###2.Sửa giao diện module news
+
+Sửa file: themes/my_theme/modules/news/print.tpl
+
+Tìm đến dòng sau
+```
+<h1>{CONTENT.title}</h1>
+```
+
+Thêm xuống dưới dòng sau:
+```
+		<!-- BEGIN: no_public -->
+		<div class="alert alert-warning">
+			{LANG.no_public}
+		</div>
+		<!-- END: no_public -->
+```
+
+**Nếu có file: modules/news/theme.php**
+
+Tìm đến dòng sau trong function news_print
+```
+$xtpl->parse( 'main' );
+```
+
+Thêm lên trên đoạn sau:
+```
+	if( $result['status'] != 1 )
+	{
+		$xtpl->parse( 'main.no_public' );
+	}
+```
+https://github.com/vuthao/nukeviet/commit/fb118d1830557f5ef160eb8c762928b9aa8732b6[Xem chi tiết]
