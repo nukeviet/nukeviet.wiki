@@ -5,13 +5,13 @@ ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAUL
 ```
 
 ## Nâng cấp files:
-###1.Add button Show/hide for drag_block
+### 1.Add button Show/hide for drag_block
 
 . Change file:  themes/default/css/admin.css
 
 https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[Xem chi tiết]
 
-###2.Sửa module contact để hỗ trợ module ảo
+### 2.Sửa module contact để hỗ trợ module ảo
 
 Sửa file: themes/my_theme/modules/contact/block.contact_form.tpl thêm đoạn `data-module="{MODULE}"` vào nút bấm.
 
@@ -39,7 +39,7 @@ url: nv_base_siteurl + "index.php?" + nv_lang_variable + "=" + nv_lang_data + "&
 ```
 https://github.com/vuthao/nukeviet/commit/31ddf6843f77ca91f3b4e33fc6135547cd5db8ba[Xem chi tiết]
 
-###2.Sửa giao diện module news
+### 2.Sửa giao diện module news
 
 Sửa file: themes/my_theme/modules/news/print.tpl
 
