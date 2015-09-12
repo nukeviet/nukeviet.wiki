@@ -72,3 +72,6 @@ Thêm lên trên đoạn sau:
 	}
 ```
 https://github.com/vuthao/nukeviet/commit/fb118d1830557f5ef160eb8c762928b9aa8732b6[Xem chi tiết]
+
+### 3.Sửa bật tắt comment của module news
+https://github.com/nukeviet/nukeviet/pull/1507/files
