@@ -134,3 +134,28 @@ Thay bằng
 				</li>
 				<!-- END: cat -->
 ```
+
+### 6.Module news: Sửa lỗi vị trí ảnh minh họa xem chi tiết bài viết
+
+Mở themes/ten-theme/modules/news/detail.tpl
+
+Tìm và xóa
+```
+<div class="hometext">{DETAIL.hometext}</div>
+```
+Tìm
+```
+<!-- END: empty -->
+```
+Thêm bên dưới
+```
+<div class="hometext">{DETAIL.hometext}</div>
+```
+Tìm
+```
+<!-- BEGIN: imgfull -->
+```
+Thêm bên dưới
+```
+<div class="hometext m-bottom">{DETAIL.hometext}</div>
+```
