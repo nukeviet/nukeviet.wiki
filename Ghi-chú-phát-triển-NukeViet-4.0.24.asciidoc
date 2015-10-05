@@ -94,3 +94,43 @@ Thêm bên dưới
 				</tr>
 				<!-- END: address -->
 ```
+
+### 5.Module news: Cập nhật block category, tách html ra khỏi php
+
+Mở themes/ten-theme/modules/news/block_category.tpl
+
+Tìm
+```
+<!-- BEGIN: main -->
+```
+Thêm bên trên
+```
+<!-- BEGIN: subcat -->
+<ul>
+	<!-- BEGIN: loop -->
+	<li>
+		<a href="{SUBCAT.link}" title="{SUBCAT.title}">{SUBCAT.title0}</a>
+		<!-- BEGIN: sub -->
+		{SUB}
+		<!-- END: sub -->
+	</li>
+	<!-- END: loop -->
+</ul>
+<!-- END: subcat -->
+```
+Tìm
+```
+{HTML_CONTENT}
+```
+Thay bằng
+```
+				<!-- BEGIN: cat -->
+				<li>
+					<a href="{CAT.link}" title="{CAT.title}">{CAT.title0}</a>
+					<!-- BEGIN: subcat -->
+					<span class="fa arrow expand">&nbsp;</span>
+					{SUBCAT}
+					<!-- END: subcat -->
+				</li>
+				<!-- END: cat -->
+```
