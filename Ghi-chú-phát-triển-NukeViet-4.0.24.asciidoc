@@ -76,3 +76,21 @@ https://github.com/vuthao/nukeviet/commit/fb118d1830557f5ef160eb8c762928b9aa8732
 
 ### 3.Sửa bật tắt comment của module news
 https://github.com/nukeviet/nukeviet/pull/1507/files
+
+### 4.Module contact: Thêm trường address (địa chỉ) vào block bộ phận
+
+Mở themes/ten-theme/modules/contact/block.department.tpl
+
+Tìm
+```
+<!-- END: phone -->
+```
+Thêm bên dưới
+```
+				<!-- BEGIN: address -->
+				<tr>
+					<td>{LANG.address}</td>
+					<td>{DEPARTMENT.address}</td>
+				</tr>
+				<!-- END: address -->
+```
