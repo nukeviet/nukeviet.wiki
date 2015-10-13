@@ -430,15 +430,17 @@ Thay bằng
 				}
 ```
 
-## Tự động đăng nhập sau khi đăng ký thành công
+## Tự động đăng nhập sau khi đăng ký thành công, cấu hình logo
 Thêm trường CSDL, chạy đoạn SQL sau:
 ```
 +$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'auto_login_after_reg', '0')";
+
++$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('vi', 'global', 'upload_logo_pos', 'bottomRight')";
 ```
 
 ## Xóa dữ liệu thừa:
 chạy đoạn SQL sau:
 ```
-DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'browser' AND `nv4_counter`.`c_val` = 'Unspecified';
-DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'os' AND `nv4_counter`.`c_val` = 'Unspecified';
+DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'browser' AND `c_val` = 'Unspecified';
+DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'os' AND `c_val` = 'Unspecified';
 ```
