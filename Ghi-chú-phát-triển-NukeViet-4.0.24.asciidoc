@@ -435,3 +435,10 @@ Thêm trường CSDL, chạy đoạn SQL sau:
 ```
 +$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'auto_login_after_reg', '0')";
 ```
+
+## Xóa dữ liệu thừa:
+chạy đoạn SQL sau:
+```
+DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'browser' AND `nv4_counter`.`c_val` = 'Unspecified';
+DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'os' AND `nv4_counter`.`c_val` = 'Unspecified';
+```
