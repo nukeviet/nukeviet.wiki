@@ -429,3 +429,9 @@ Thay bằng
 					$topic_array_i['hometext'] = nv_clean60( $topic_array_i['hometext'], $module_config[$module_name]['tooltip_length'], true );
 				}
 ```
+
+## Tự động đăng nhập sau khi đăng ký thành công
+Thêm trường CSDL, chạy đoạn SQL sau:
+```
++$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'auto_login_after_reg', '0')";
+```
