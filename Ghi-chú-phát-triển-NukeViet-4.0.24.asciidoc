@@ -444,3 +444,15 @@ chạy đoạn SQL sau:
 DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'browser' AND `c_val` = 'Unspecified';
 DELETE FROM `nv4_counter` WHERE `nv4_counter`.`c_type` = 'os' AND `c_val` = 'Unspecified';
 ```
+
+
+## Cập nhật file config.php
+mở file config.php, tìm đến dòng
+```
+$db_config['collation'] = 'utf8_general_ci';
+```
+thêm xuống dưới
+```
+$db_config['charset'] = 'utf8';
+```
+
