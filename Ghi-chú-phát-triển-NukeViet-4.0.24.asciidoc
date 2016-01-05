@@ -1,3 +1,5 @@
+NukeViet 4.0.24 chỉ chạy được từ PHP >5.4. (Nếu bạn có ép nó xuống chạy ở PHP 5.3 sẽ phát sinh rất nhiều lỗi, và cũng không dùng được).
+
 ## Nâng cấp cơ sở dữ liệu:
 **1.Add button Show/hide for drag_block**
 ```
@@ -8,7 +10,7 @@ ALTER TABLE `nv4_vi_contact_department` ADD `address` VARCHAR(255) NOT NULL AFTE
 ## Nâng cấp files:
 ### 1.Add button Show/hide for drag_block
 
-. Change file:  themes/default/css/admin.css
+. Change file:  themes/my_theme/css/admin.css
 
 https://github.com/nukeviet/nukeviet/commit/27384dbabcc344f2dd1d1ece263d4ed875b3799b[Xem chi tiết]
 
@@ -26,7 +28,7 @@ Sửa thành
 <button type="button" class="ctb btn btn-primary btn-sm" data-module="{MODULE}"><em class="fa fa-pencil-square-o"></em>{GLANG.feedback}</button>
 ```
 
-Sửa file /themes/default/js/contact.js
+Sửa file /themes/my_theme/js/contact.js
 
 Ví dụ:
 ```
@@ -79,7 +81,7 @@ https://github.com/nukeviet/nukeviet/pull/1507/files
 
 ### 4.Module contact: Thêm trường address (địa chỉ) vào block bộ phận
 
-Mở themes/ten-theme/modules/contact/block.department.tpl
+Mở themes/my_theme/modules/contact/block.department.tpl
 
 Tìm
 ```
@@ -97,7 +99,7 @@ Thêm bên dưới
 
 ### 5.Module news: Cập nhật block category, tách html ra khỏi php
 
-Mở themes/ten-theme/modules/news/block_category.tpl
+Mở themes/my_theme/modules/news/block_category.tpl
 
 Tìm
 ```
@@ -137,7 +139,7 @@ Thay bằng
 
 ### 6.Module news: Sửa lỗi vị trí ảnh minh họa xem chi tiết bài viết
 
-Mở themes/ten-theme/modules/news/detail.tpl
+Mở themes/my_theme/modules/news/detail.tpl
 
 Tìm và xóa
 ```
@@ -162,7 +164,7 @@ Thêm bên dưới
 
 ### 7.Module news: Sửa lỗi hiển thị tooltip (Tăt tooltip rồi vẫn hiện)
 
-Mở **themes/ten-theme/modules/news/block_newscenter.tpl**
+Mở **themes/my_theme/modules/news/block_newscenter.tpl**
 
 Tìm
 ```
@@ -173,7 +175,7 @@ Thay bằng
 <a class="show black h4" href="{othernews.link}" <!-- BEGIN: tooltip -->data-placement="{TOOLTIP_POSITION}" data-content="{othernews.hometext}" data-img="{othernews.imgsource}" data-rel="tooltip"<!-- END: tooltip --> title="{othernews.title}" ><img src="{othernews.imgsource}" alt="{othernews.title}" class="img-thumbnail pull-right margin-left-sm" style="width:65px;"/>{othernews.title}</a>
 ```
 
-Mở **themes/ten-theme/modules/news/detail.tpl**
+Mở **themes/my_theme/modules/news/detail.tpl**
 Tìm
 ```
 <a href="{TOPIC.link}"<!-- BEGIN: tooltip --> data-placement="{TOOLTIP_POSITION}" data-content="{TOPIC.hometext}" data-img="{TOPIC.imghome}" data-rel="tooltip"<!-- END: tooltip --> title="{TOPIC.title}">{TOPIC.title}</a>
@@ -199,7 +201,7 @@ Thay bằng
 <a class="list-inline" href="{RELATED.link}"<!-- BEGIN: tooltip --> data-placement="{TOOLTIP_POSITION}" data-content="{RELATED.hometext}" data-img="{RELATED.imghome}" data-rel="tooltip"<!-- END: tooltip --> title="{RELATED.title}">{RELATED.title}</a>
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_grid.tpl**
+Mở **themes/my_theme/modules/news/viewcat_grid.tpl**
 
 Tìm
 ```
@@ -210,7 +212,7 @@ Thay bằng
 <h4><a class="show" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext_clean}" data-img="" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">{CONTENT.title}</a></h4>
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_list.tpl**
+Mở **themes/my_theme/modules/news/viewcat_list.tpl**
 
 Tìm
 ```
@@ -221,7 +223,7 @@ Thay bằng
 <a class="show h4" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_main_bottom.tpl**
+Mở **themes/my_theme/modules/news/viewcat_main_bottom.tpl**
 
 Tìm
 ```
@@ -232,7 +234,7 @@ Thay bằng
 <a class="show h4" href="{OTHER.link}" <!-- BEGIN: tooltip -->data-content="{OTHER.hometext}" data-img="{OTHER.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{OTHER.title}">{OTHER.title}</a>
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_main_left.tpl**
+Mở **themes/my_theme/modules/news/viewcat_main_left.tpl**
 
 Tìm
 ```
@@ -243,7 +245,7 @@ Thay bằng
 <a class="show h4" href="{OTHER.link}" <!-- BEGIN: tooltip -->data-content="{OTHER.hometext}" data-img="{OTHER.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{OTHER.title}">{OTHER.title}</a>
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_main_right.tpl**
+Mở **themes/my_theme/modules/news/viewcat_main_right.tpl**
 
 Tìm
 ```
@@ -254,7 +256,7 @@ Thay bằng
 <a class="show h4" href="{OTHER.link}" title="{OTHER.title}" <!-- BEGIN: tooltip -->data-content="{OTHER.hometext}" data-img="{OTHER.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip -->>{OTHER.title}</a>
 ```
 
-Mở **themes/ten-theme/modules/news/viewcat_two_column.tpl**
+Mở **themes/my_theme/modules/news/viewcat_two_column.tpl**
 
 Tìm
 ```
@@ -273,7 +275,7 @@ Thay bằng
 <a class="show h4" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">{CONTENT.title}</a>
 ```
 
-Nếu tồn tại **themes/ten-theme/modules/news/theme.php**
+Nếu tồn tại **themes/my_theme/modules/news/theme.php**
 
 Tìm và xóa (tất cả)
 ```
@@ -454,6 +456,9 @@ $db_config['collation'] = 'utf8_general_ci';
 thêm xuống dưới
 ```
 $db_config['charset'] = 'utf8';
+$global_config['site_domain'] = '';
+$global_config['name_show'] = 0;
+$global_config['cached'] = 'files';
 ```
 
 ## Cập nhật do thay đổi Autoload các class
