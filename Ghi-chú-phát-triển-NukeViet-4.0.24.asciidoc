@@ -464,3 +464,24 @@ nv_delete_all_cache  thành: $nv_Cache->delAll(
 nv_del_moduleCache  thành: $nv_Cache->delMod(
 nv_db_cache  thành: $nv_Cache->db(
 ```
+Nếu những chỗ nào dùng $nv_Cache trong function, thì càn global biến $nv_Cache
+
+Tìm kiếm để thay thế các đoạn gọi class của NukeViet
+```
+new download(     new NukeViet\Files\Download(
+new image(    new NukeViet\Files\Image(
+new upload(   new NukeViet\Files\Upload(
+new UrlGetContents(  new NukeViet\Client\UrlGetContents(
+new Diagnostic(  new NukeViet\Client\Diagnostic(
+new Gfonts(      new NukeViet\Client\Gfonts(
+new NV_Http(  new NukeViet\Http\Http(
+new NVftp(    new NukeViet\Ftp\Ftp(
+new PHPMailer;   new PHPMailer\PHPMailer\PHPMailer();
+new PHPMailer();   new PHPMailer\PHPMailer\PHPMailer();
+new Array2XML(   new NukeViet\Xml\Array2XML(
+```
+Các class sau mặc định không sử dung, nếu module, gia o diện của bạn còn sử dụng, cần viết lại các class này.
+```
+Minify_CSS_Compressor
+CheckUrl
+```
