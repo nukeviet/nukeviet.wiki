@@ -471,6 +471,9 @@ nv_db_cache  thành: $nv_Cache->db(
 ```
 Nếu những chỗ nào dùng $nv_Cache trong function, thì càn global biến $nv_Cache
 
+Chỗ gọi hàm $nv_Cache->db() bắt buộc phải truyền vào 3 tham số:(câu lệnh sql, key, tên module)
+trong đó key có thể để trống, tên module dùng $module_name
+
 
 Tìm kiếm để thay thế các đoạn gọi class của NukeViet
 ```
