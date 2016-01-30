@@ -26,6 +26,7 @@ $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . "_users ADD approved tinyint
 ```
 
 is_leader bằng 1 thì thành viên này là trưởng nhóm (người quản trị của nhóm)
+
 Chạy lệnh cập nhật `approved` cho tất cả các row hiện tại.
 
 ## Bảng thành viên
