@@ -33,3 +33,9 @@ $db->query("ALTER TABLE " . NV_USERS_GLOBALTABLE . " ADD group_id smallint(5) un
 ```
 
 Trường group_id là ID nhóm mặc định của thành viên này
+
+## Thư mục upload
+
+```php
+nv_mkdir(NV_UPLOADS_REAL_DIR . '/users', 'groups');
+```
