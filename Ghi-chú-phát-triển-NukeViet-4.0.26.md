@@ -5,3 +5,29 @@ $db->query("UPDATE " . $db_config['prefix'] . "_setup_extensions SET id = 312 WH
 $db->query("UPDATE " . $db_config['prefix'] . "_setup_extensions SET id = 307 WHERE type = 'theme' AND title = 'default')");
 $db->query("UPDATE " . $db_config['prefix'] . "_setup_extensions SET id = 311 WHERE type = 'theme' AND title = 'mobile_default'");
 ```
+
+# Cập nhật chức năng quản lý mở rộng của nhóm thành viên
+
+## Bảng nhóm
+```php
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " DROP publics");
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD group_type tinyint(4) unsigned NOT NULL DEFAULT '0' COMMENT '0:Sys, 1:approval, 2:public' AFTER content");
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD group_color varchar(10) NOT NULL AFTER group_type");
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD group_avatar varchar(255) NOT NULL AFTER group_color");
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD is_default tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER group_avatar");
+```
+
+## Bảng thành viên của nhóm
+```php
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . "_users ADD is_leader tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER userid");
+```
+
+is_leader bằng 1 thì thành viên này là trưởng nhóm (người quản trị của nhóm)
+
+## Bảng thành viên
+
+```php
+$db->query("ALTER TABLE " . NV_USERS_GLOBALTABLE . " ADD group_id smallint(5) unsigned NOT NULL DEFAULT '0' AFTER userid");
+```
+
+Trường group_id là ID nhóm mặc định của thành viên này
