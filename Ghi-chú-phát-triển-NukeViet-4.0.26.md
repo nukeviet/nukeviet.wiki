@@ -17,6 +17,8 @@ $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD group_avatar varchar(2
 $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD is_default tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER group_avatar");
 ```
 
+> Chú ý: cần xử lý các nhóm hiện tại có id > 9 nếu publics = 1 thì group_type là 2 còn publics = 0 thì group_type = 0
+
 ## Bảng thành viên của nhóm
 ```php
 $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . "_users ADD is_leader tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER userid");
