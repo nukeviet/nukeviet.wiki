@@ -22,9 +22,11 @@ $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . " ADD is_default tinyint(1) 
 ## Bảng thành viên của nhóm
 ```php
 $db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . "_users ADD is_leader tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER userid");
+$db->query("ALTER TABLE " . NV_GROUPS_GLOBALTABLE . "_users ADD approved tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER is_leader");
 ```
 
 is_leader bằng 1 thì thành viên này là trưởng nhóm (người quản trị của nhóm)
+Chạy lệnh cập nhật `approved` cho tất cả các row hiện tại.
 
 ## Bảng thành viên
 
