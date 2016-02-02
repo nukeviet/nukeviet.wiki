@@ -42,3 +42,40 @@ Trường group_id là ID nhóm mặc định của thành viên này
 ```php
 nv_mkdir(NV_UPLOADS_REAL_DIR . '/users', 'groups');
 ```
+
+# Module contact: Sửa lỗi hiển thị thông tin người gửi
+
+Tìm
+```html
+<ul>
+<li>{LANG.fullname}: {FULLNAME}</li>
+<li>{LANG.email}: {EMAIL}</li>
+<!-- BEGIN: phone -->
+<li>{LANG.phone}: {PHONE}</li>
+<!-- END: phone -->
+<li>IP: {IP}</li>
+<!-- BEGIN: cat -->
+<li>{LANG.cat}: {CAT}</li>
+<!-- END: cat -->
+<!-- BEGIN: part -->
+<li>{LANG.part}: {PART}</li>
+<!-- END: part -->
+</ul>
+```
+
+Thay bằng
+```html
+<ul>
+    <!-- BEGIN: cat -->
+    <li>{LANG.cat}: {CAT}</li>
+    <!-- END: cat -->
+    <li>{LANG.part}: {PART}</li>
+    <li>{LANG.fullname}: {FULLNAME}</li>
+    <li>{LANG.email}: {EMAIL}</li>
+    <!-- BEGIN: phone -->
+    <li>{LANG.phone}: {PHONE}</li>
+    <!-- END: phone -->
+    <li>IP: {IP}</li>
+</ul>
+<a href="{URL_VIEW}" title="" target="_blank">{LANG.view_website}</a>
+```
