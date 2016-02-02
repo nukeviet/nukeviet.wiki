@@ -44,7 +44,7 @@ nv_mkdir(NV_UPLOADS_REAL_DIR . '/users', 'groups');
 ```
 
 # Module contact: Sửa lỗi hiển thị thông tin người gửi
-Mở **themes/ten-theme/module/contact/sendcontact.tpl**
+Mở **themes/ten-theme/modules/contact/sendcontact.tpl**
 
 Tìm
 ```html
@@ -79,4 +79,41 @@ Thay bằng
     <li>IP: {IP}</li>
 </ul>
 <a href="{URL_VIEW}" title="" target="_blank">{LANG.view_website}</a>
+```
+
+# Module contact: Thêm tùy chọn gửi bản sao vào mail người gửi
+Mở **themes/ten-theme/modules/contact/form.tpl**
+
+Tìm
+```html
+		<div class="form-group">
+            <div>
+    			<textarea cols="8" name="fcon" class="form-control required" maxlength="1000" placeholder="{LANG.content}" onkeypress="nv_validErrorHidden(this);" data-mess="{LANG.error_content}"></textarea>
+            </div>
+		</div>
+```
+Thêm xuống dưới
+```html
+        <div class="form-group">
+            <label><input type="checkbox" name="sendcopy" value="1" checked="checked" /><span>{LANG.sendcopy}</span></label>
+        </div>
+```
+
+Mở **themes/ten-theme/modules/contact/sendcontact.tpl**
+
+Tìm
+```
+{CONTENT}<br /><br />
+```
+Thêm xuống dưới
+```
+<!-- BEGIN: sendinfo -->
+```
+Tìm
+```
+<!-- END: main -->
+```
+Thêm lên trên
+```
+<!-- END: sendinfo -->
 ```
