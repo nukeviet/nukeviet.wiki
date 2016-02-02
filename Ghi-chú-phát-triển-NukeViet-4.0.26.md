@@ -44,6 +44,7 @@ nv_mkdir(NV_UPLOADS_REAL_DIR . '/users', 'groups');
 ```
 
 # Module contact: Sửa lỗi hiển thị thông tin người gửi
+Mở **themes/ten-theme/module/contact/sendcontact.tpl**
 
 Tìm
 ```html
