@@ -118,7 +118,7 @@ Thêm lên trên
 <!-- END: sendinfo -->
 ```
 
-Nếu tồn tại themes/ten-theme/modules/contact/theme.php
+Nếu tồn tại **themes/ten-theme/modules/contact/theme.php**
 Thêm xuống cuối file
 ```
 function contact_sendcontact($row_id, $fcat, $ftitle, $fname, $femail, $fphone, $fcon, $fpart, $sendinfo = true)
