@@ -156,3 +156,29 @@ function contact_sendcontact($row_id, $fcat, $ftitle, $fname, $femail, $fphone, 
 ```
 
 # Cập nhật danh sách nhóm thành viên
+Mở **theme/ten-theme/modules/users/info.tpl**
+
+Tìm
+```
+{GROUP_LIST.title}
+```
+Thêm sau
+```
+<em class="show text-success">{GROUP_LIST.group_type}</em>
+```
+Tìm
+```
+<td class="text-uppercase text-center">{LANG.group_userr}</td>
+```
+Thêm dưới
+```
+<td class="text-uppercase"></td>
+```
+Tìm
+```
+<td class="text-right">{GROUP_LIST.numbers}</td>
+```
+Thêm dưới
+```
+<td class="text-center">{GROUP_LIST.status}</td>
+```
