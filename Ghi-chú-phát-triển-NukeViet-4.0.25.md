@@ -154,3 +154,5 @@ function contact_sendcontact($row_id, $fcat, $ftitle, $fname, $femail, $fphone, 
     return $xtpl->text('main');
 }
 ```
+
+# Cập nhật danh sách nhóm thành viên
