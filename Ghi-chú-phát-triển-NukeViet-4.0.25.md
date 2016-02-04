@@ -193,5 +193,6 @@ foreach ($groups as $group) {
 ```
 Thêm dưới
 ```
+$group['status'] = $lang_module['group_status_' . $group['status']];
 $group['group_type'] = $lang_module['group_type_' . $group['group_type']];
 ```
