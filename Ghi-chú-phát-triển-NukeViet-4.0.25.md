@@ -182,3 +182,16 @@ Thêm dưới
 ```
 <td class="text-center">{GROUP_LIST.status}</td>
 ```
+
+Nếu tồn tại **theme/ten-theme/modules/users/theme.php**
+
+Trong hàm **user_info**
+
+Tìm
+```
+foreach ($groups as $group) {
+```
+Thêm dưới
+```
+$group['group_type'] = $lang_module['group_type_' . $group['group_type']];
+```
