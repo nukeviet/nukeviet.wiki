@@ -37,6 +37,36 @@ Thay bằng
     	<div class="clear"></div>
 ```
 
+Nếu tồn tại **themes/ten-theme/modules/page/theme.php**
+
+Tìm
+```
+    if (! empty($row['image'])) {
+        if (! empty($row['imagealt'])) {
+            $xtpl->parse('main.image.alt');
+        }
+        $xtpl->parse('main.image');
+    }
+```
+Thay bằng
+```
+    if (! empty($row['image'])) {
+    	if ($row['imageposition'] > 0) {
+    		if ($row['imageposition'] == 1) {
+		        if (! empty($row['imagealt'])) {
+		            $xtpl->parse('main.imageleft.alt');
+		        }
+    			$xtpl->parse('main.imageleft');
+    		} else {
+		        if (! empty($row['imagealt'])) {
+		            $xtpl->parse('main.imagecenter.alt');
+		        }
+    			$xtpl->parse('main.imagecenter');
+    		}
+    	}
+    }
+```
+
 ## Thay đổi CSDL
 ```
 ALTER TABLE `nv4_vi_page` ADD `imageposition` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' AFTER `imagealt`;
