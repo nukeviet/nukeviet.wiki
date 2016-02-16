@@ -1,6 +1,7 @@
 # Module page: Thêm phương án hiển thị ảnh minh họa
 ## Thay đổi giao diện
 Mở **themes/ten-theme/modules/page/main.tpl**
+
 Tìm
 ```
         <!-- BEGIN: description -->
