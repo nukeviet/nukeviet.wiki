@@ -71,3 +71,86 @@ Thay bằng
 ```
 ALTER TABLE `nv4_vi_page` ADD `imageposition` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' AFTER `imagealt`;
 ```
+
+# Module users: Thêm trang quản lý nhóm cho trưởng nhóm ngoài site
+## Thay đổi giao diện
+Mở **themes/ten-theme/modules/users/info.tpl**
+Tìm
+```
+{GROUP_LIST.checked}
+```
+Thêm vào sau
+```
+<!-- BEGIN: is_disable_checkbox -->disabled="disabled"<!-- END: is_disable_checkbox -->
+```
+Tìm
+```
+<em class="show text-success">{GROUP_LIST.group_type}</em>
+```
+Thêm dưới
+```
+                                    <!-- BEGIN: is_leader -->
+                                    <span class="text-danger"><em class="fa fa-users">&nbsp;</em><a href="{URL_IS_LEADER}" title="">{LANG.group_manage}</a></span>
+                                    <!-- END: is_leader -->
+```
+Mở **themes/ten-theme/modules/users/userinfo.tpl**
+Tìm
+```
+            <tr>
+                <td>{LANG.regdate}</td>
+                <td>{USER.regdate}</td>
+            </tr>
+```
+Thêm dưới
+```
+            <!-- BEGIN: group_manage -->
+            <tr>
+                <td>{LANG.group_manage_count}</td>
+                <td>{USER.group_manage} <a href="{URL_GROUPS}" title="{LANG.group_manage_list}">({LANG.group_manage_list})</a></td>
+            </tr>
+            <!-- END: group_manage -->
+```
+
+Copy tập tin **themes/default/modules/users/groups.tpl** sang **themes/ten-theme/modules/users/groups.tpl**
+
+Nếu tồn tại **themes/ten-theme/modules/users/theme.php** thì mở
+Tìm
+```
+if ($_li['func_name'] == $op or $_li['func_name'] == 'avatar') {
+```
+Thay bằng
+```
+if ($_li['func_name'] == $op or $_li['func_name'] == 'avatar' or $_li['func_name'] == 'groups') {
+```
+Tìm
+```
+$xtpl->assign('GROUP_LIST', $group);
+```
+Thêm dưới
+```
+            if ($group['is_leader']) {
+            	$xtpl->assign('URL_IS_LEADER', nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=groups/' . $group['group_id'], true));
+                $xtpl->parse('main.tab_edit_group.group_list.is_leader');
+				$xtpl->parse('main.tab_edit_group.group_list.is_disable_checkbox');
+            }
+```
+Tìm
+```
+     $xtpl->assign('URL_AVATAR', nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=avatar/upd', true));
+```
+Thay bằng
+```
+$xtpl->assign('URL_GROUPS', nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=groups', true));
+```
+Tìm
+```
+    if (empty($user_info['valid_question'])) {
+        $xtpl->parse('main.question_empty_note');
+    }
+```
+Thêm dưới
+```
+    if ($user_info['group_manage'] > 0) {
+        $xtpl->parse('main.group_manage');
+    }
+```
