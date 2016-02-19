@@ -342,3 +342,9 @@ $db->query("INSERT INTO " . NV_GROUPS_GLOBALTABLE . " (group_id, title, descript
 ```
 
 Cập nhật weight bảng NV_GROUPS_GLOBALTABLE
+
+## Cập nhật bảng 
+
+```php
+$db->query("INSERT INTO " . NV_USERS_GLOBALTABLE . "_config (config, content, edit_time) VALUES ('active_group_newusers', '0', " . NV_CURRENTTIME . ")");
+```
