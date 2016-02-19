@@ -334,3 +334,11 @@ Thay bằng
 ```
 {othernews.titleclean60}</a>
 ```
+
+# Cập nhật chức năng thành viên mới đăng ký 
+
+```php
+$db->query("INSERT INTO " . NV_GROUPS_GLOBALTABLE . " (group_id, title, description, content, group_type, group_color, group_avatar, is_default, add_time, exp_time, weight, act, idsite, numbers, siteus) VALUES (7, 'New Users', 'New Users', '', 0, '', '', 0, " . NV_CURRENTTIME . ", 0, 5, 1, 0, 0, 0)");
+```
+
+Cập nhật weight bảng NV_GROUPS_GLOBALTABLE
