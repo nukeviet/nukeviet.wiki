@@ -154,3 +154,26 @@ Thêm dưới
         $xtpl->parse('main.group_manage');
     }
 ```
+
+# Module news: Thêm cấu hình giới hạn ký tự tiêu đề của tin khác cho block_newscenter
+## Cập nhật cấu hình block
+Nếu đang kích hoạt block_newscenter, tiến hành xóa block và thêm lại, thiết lập cấu hình mới. (thêm trường length_othertitle vào cấu hình)
+## Thay đổi giao diện
+Mở **theme/ten-theme/modules/news/block_newscenter.tpl**
+
+Tìm
+```
+<a href="{main.link}" title="{main.title}">{main.title}</a>
+```
+Thay bằng
+```
+<a href="{main.link}" title="{main.title}">{main.titleclean60}</a>
+```
+Tìm
+```
+{othernews.title}</a>
+```
+Thay bằng
+```
+{othernews.titleclean60}</a>
+```
