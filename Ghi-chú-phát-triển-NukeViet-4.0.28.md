@@ -24,7 +24,7 @@ while (list ($lang) = $language_query->fetch(3))
 }
 
 ## Cập nhật CSDL module Users
-```sql
+```
 RENAME TABLE  nv4_groups TO  nv4_users_groups;
 RENAME TABLE  nv4_groups_users TO  nv4_users_groups_users;
 UPDATE nv4_setup_extensions SET is_virtual = '1' WHERE type = 'module' AND title = 'users';
