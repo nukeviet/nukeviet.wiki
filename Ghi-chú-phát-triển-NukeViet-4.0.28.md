@@ -1,7 +1,5 @@
 # Ghi chú phát triển NukeViet 4.0.28
 
-Xóa tất cả các file của giao diện ngoài site /themes/my_theme/system/dump.tpl (Trừ giao diện admin)
-
 Cập nhật CSDL cho module news: Tính năng Add top and bottom block of Category
 ```php
 // Duyệt tất cả các ngôn ngữ
@@ -29,6 +27,8 @@ while (list ($lang) = $language_query->fetch(3))
 RENAME TABLE  nv4_groups TO  nv4_users_groups;
 RENAME TABLE  nv4_groups_users TO  nv4_users_groups_users;
 UPDATE nv4_setup_extensions SET is_virtual = '1' WHERE type = 'module' AND title = 'users';
+ALTER TABLE `nv4_users_groups` ADD email varchar(100) DEFAULT '' AFTER `title`;
+ALTER TABLE `nv4_users_groups` config varchar(250) DEFAULT '' AFTER `siteus`;
 ```
 
 ## Thay đổi code do jquery.ui đã bố trí lại các file
@@ -65,8 +65,7 @@ src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.js"></script>
 ```
 (Tương tự nếu code jquery-ui viết vào trong file php)
 
-## Tải lại file đã loại khỏi hệ thống
-Nếu module có sử dụng Class Diagnostic cần tải lại file tại https://github.com/nukeviet/plugin-sitediagnostic/tree/master/vendor/vinades/nukeviet/Client do class này đã bị loại khỏi bản mặc định
+
 
 ## Cập nhật giao diện module contact
 Nếu giao diện của bạn có thư mục themes\ten-theme\modules\contact. Mở themes\ten-theme\modules\contact\sendcontact.tpl
@@ -195,9 +194,8 @@ Tìm
 
 Trong đó thay `data-mess="{GLANG.password_empty}"` thành `data-mess="{PASSWORD_RULE}"`
 
-## Cập nhật cơ sở dữ liệu module users
-Tính năng thêm email cho nhóm thành viên và cấu hình quản trị nhóm
-```
-ALTER TABLE `nv4_users_groups` ADD email varchar(100) DEFAULT '' AFTER `title`;
-ALTER TABLE `nv4_users_groups` config varchar(250) DEFAULT '' AFTER `siteus`;
-```
+
+## Tải lại file đã loại khỏi hệ thống
+Nếu module có sử dụng Class Diagnostic cần tải lại file tại https://github.com/nukeviet/plugin-sitediagnostic/tree/master/vendor/vinades/nukeviet/Client do class này đã bị loại khỏi bản mặc định
+
+Xóa tất cả các file của giao diện ngoài site /themes/my_theme/system/dump.tpl (Trừ giao diện admin)
