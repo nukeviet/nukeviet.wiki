@@ -194,3 +194,10 @@ Tìm
 ```
 
 Trong đó thay `data-mess="{GLANG.password_empty}"` thành `data-mess="{PASSWORD_RULE}"`
+
+## Cập nhật cơ sở dữ liệu module users
+Tính năng thêm email cho nhóm thành viên và cấu hình quản trị nhóm
+```
+ALTER TABLE `nv4_users_groups` ADD email varchar(100) DEFAULT '' AFTER `title`;
+ALTER TABLE `nv4_users_groups` config varchar(250) DEFAULT '' AFTER `siteus`;
+```
