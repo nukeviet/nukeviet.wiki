@@ -31,8 +31,9 @@ ALTER TABLE `nv4_users_groups` ADD email varchar(100) DEFAULT '' AFTER `title`;
 ALTER TABLE `nv4_users_groups` ADD config varchar(250) DEFAULT '' AFTER `siteus`;
 ```
 ## Xóa cronjob siteDiagnostic_update 
+```sql
 DELETE FROM nv4_cronjobs WHERE run_file='siteDiagnostic_update.php'
-
+```
 ## Thay đổi code do jquery.ui đã bố trí lại các file
 Tìm kiếm các đoạn liên quan đến js/ui/jquery.ui. để thay thế lại đường dẫn:
 
