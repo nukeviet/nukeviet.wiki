@@ -28,7 +28,7 @@ RENAME TABLE  nv4_groups TO  nv4_users_groups;
 RENAME TABLE  nv4_groups_users TO  nv4_users_groups_users;
 UPDATE nv4_setup_extensions SET is_virtual = '1' WHERE type = 'module' AND title = 'users';
 ALTER TABLE `nv4_users_groups` ADD email varchar(100) DEFAULT '' AFTER `title`;
-ALTER TABLE `nv4_users_groups` config varchar(250) DEFAULT '' AFTER `siteus`;
+ALTER TABLE `nv4_users_groups` ADD config varchar(250) DEFAULT '' AFTER `siteus`;
 ```
 
 ## Thay đổi code do jquery.ui đã bố trí lại các file
