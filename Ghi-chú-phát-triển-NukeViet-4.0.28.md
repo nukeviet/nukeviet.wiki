@@ -21,6 +21,10 @@ while (list ($lang) = $language_query->fetch(3))
     }
 }
 ```
+## Cập nhật CSDL module News
+```sql
+ALTER TABLE nv4_vi_news_cat ADD ad_block_cat VARCHAR(255) NOT NULL DEFAULT '' AFTER featured`;
+```
 
 ## Cập nhật CSDL module Users
 ```sql
