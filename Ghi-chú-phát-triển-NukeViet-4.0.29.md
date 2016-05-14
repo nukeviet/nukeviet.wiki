@@ -1,0 +1,14 @@
+### Cập nhật giao diện
+Mở themes/ten-theme/theme.php tìm
+
+```php
+// Change theme types
+$mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : $module_info['mobile'];
+```
+
+Nếu có thay bằng
+
+```php
+// Change theme types
+$mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : (($module_info['mobile'] != ':pcmod' and $module_info['mobile'] != ':pcsite') ? $module_info['mobile'] : '');
+```
