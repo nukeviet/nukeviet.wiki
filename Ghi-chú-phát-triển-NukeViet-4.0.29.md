@@ -12,3 +12,9 @@ Nếu có thay bằng
 // Change theme types
 $mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : (($module_info['mobile'] != ':pcmod' and $module_info['mobile'] != ':pcsite') ? $module_info['mobile'] : '');
 ```
+
+Đếm số lượt truy cập trình duyệt coccoc
+
+```php
+$db->query("INSERT INTO " . $db_config['prefix'] . "_counter VALUES ('browser', 'coccoc', 0, 0, 0)");
+```
