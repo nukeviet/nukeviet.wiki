@@ -18,3 +18,6 @@ $mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] :
 ```php
 $db->query("INSERT INTO " . $db_config['prefix'] . "_counter VALUES ('browser', 'coccoc', 0, 0, 0)");
 ```
+
+Đổi tên lại layout cho giao diện (body-> main). ví dụ left-body-right -> left-main-right
+(Chỉ đổi tên lại cho giao diện mặc định, các giao diện khác không nhất thiết phải đổi lại)
