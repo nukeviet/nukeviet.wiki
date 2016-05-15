@@ -22,11 +22,16 @@ $db->query("INSERT INTO " . $db_config['prefix'] . "_counter VALUES ('browser', 
 Đổi tên lại layout cho giao diện (body-> main). ví dụ left-body-right -> left-main-right
 (Chỉ đổi tên lại cho giao diện mặc định, các giao diện khác không nhất thiết phải đổi lại)
 
-Cập nhật CSDL module tin tức:
+## Cập nhật CSDL module tin tức:
+
 1. Backup toàn bộ CSDL của module
+
 1. Đổi tên bảng nv4_lang_moddata_bodyhtml_1 thành nv4_lang_moddata_detail
+
 1. copy dữ liệu từ tất cả các bảng nv4_lang_moddata_bodyhtml_n vào bảng nv4_lang_moddata_detail sau đó xóa các bảng nv4_lang_moddata_bodyhtml_n
+
 1. Xóa bảng nv4_lang_moddata_bodytext
+
 Sửa file /themes/mobile_default/modules/news/detail.tpl
 Tìm đến dòng
 ```html
