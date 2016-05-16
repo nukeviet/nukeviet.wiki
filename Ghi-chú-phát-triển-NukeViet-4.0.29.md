@@ -1,7 +1,9 @@
 ### Cập nhật quyền xem danh sách tài khoản
 Kiểm tra viết lại `$global_config['whoviewuser']`:
 > 0 => 6
+
 > 1 => 4
+
 > 2 => 2 (string)
 
 ### Viết lại file config_global
