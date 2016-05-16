@@ -1,3 +1,6 @@
+### Viết lại file config_global
+Do có thay đổi cấu trúc dữ liệu, nhất thiết tool update cần phải chạy `nv_save_file_config_global()`
+
 ### Cập nhật giao diện
 Mở themes/ten-theme/theme.php tìm
 
