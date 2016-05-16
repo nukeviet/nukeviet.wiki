@@ -1,8 +1,10 @@
 ### Cập nhật quyền xem danh sách tài khoản
 Kiểm tra viết lại `$global_config['whoviewuser']`:
-> 0 => 6
+```
+0 => 6
 1 => 4
 2 => 2 (string)
+```
 
 ### Viết lại file config_global
 Do có thay đổi cấu trúc dữ liệu, nhất thiết tool update cần phải chạy `nv_save_file_config_global()`
