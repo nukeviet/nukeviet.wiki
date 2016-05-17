@@ -52,3 +52,31 @@ Thay bằng
 ```html
 {DETAIL.bodyhtml}
 ```
+
+### Cập nhật giao diện module users
+Nếu giao diện của bạn có themes/ten-theme/modules/users/register_form.tpl mở register_form.tpl tìm
+
+```html
+        <div>
+            <div>
+                <div class="form-group text-center check-box required" data-mess="">
+                    <input type="checkbox" name="agreecheck" value="1" class="fix-box" onclick="validErrorHidden(this,3);"/>{LANG.accept2} <a onclick="usageTermsShow('{LANG.usage_terms}');" href="javascript:void(0);"><span class="btn btn-default btn-xs">{LANG.usage_terms}</span></a>
+                </div>
+            </div>
+        </div>
+```
+
+Thêm lên trên 
+
+```html
+    	<!-- BEGIN: agreecheck -->
+```
+
+Thêm xuống dưới
+
+```html
+        <!-- END: agreecheck -->
+```
+
+Mở themes/default/modules/users/info.tpl nếu có 
+
