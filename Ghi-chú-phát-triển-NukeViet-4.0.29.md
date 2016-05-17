@@ -80,3 +80,49 @@ Thêm xuống dưới
 
 Mở themes/default/modules/users/info.tpl nếu có 
 
+Tìm
+
+```html
+<li class="{AVATAR_ACTIVE}"><a data-toggle="tab" href="#edit_avatar" data-location="{EDITINFO_FORM}/avatar">{LANG.edit_avatar}</a></li>
+```
+
+Thêm ra trước
+
+```html
+<!-- BEGIN: edit_avatar -->
+```
+
+Thêm vào sau
+
+```html
+<!-- END: edit_avatar -->
+```
+
+Tìm 
+
+```html
+        <li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li>
+        <li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li>
+```
+
+Sửa thành
+
+```html
+        <!-- BEGIN: edit_password --><li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li><!-- END: edit_password -->
+        <!-- BEGIN: edit_question --><li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li><!-- END: edit_question -->
+```
+
+Tìm
+
+```html
+        <li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li>
+```
+
+Sửa thành
+
+```html
+        <!-- BEGIN: edit_safemode --><li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li><!-- END: edit_safemode -->
+```
+
+Nếu có file themes/default/modules/users/groups.tpl cần kiểm tra thay thế lại do có rất nhiều thay đổi
+
