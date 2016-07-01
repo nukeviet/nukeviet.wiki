@@ -12,3 +12,10 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 > Chú ý:
 > - Cập nhật lại các module sẵn có (Tool nâng cấp)
 > - Bổ sung bài giới thiệu trên wiki
+
+## Module voting
+Thêm cấu hình bật/tắt mã xác nhận đối với từng chủ đề
+
+```sql
+ALTER TABLE  `nv4_vi_voting` ADD  `active_captcha` TINYINT( 1 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `acceptcm` ;
+```
