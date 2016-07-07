@@ -14,8 +14,14 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 > - Bổ sung bài giới thiệu trên wiki
 
 ## Module voting
-Thêm cấu hình bật/tắt mã xác nhận đối với từng chủ đề
+## Thêm cấu hình bật/tắt mã xác nhận đối với từng chủ đề
+**Cập nhật CSDL:**
 
 ```sql
 ALTER TABLE  `nv4_vi_voting` ADD  `active_captcha` TINYINT( 1 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `acceptcm` ;
 ```
+**Chỉnh sửa giao diện:**
+
+
+## Module users
+
