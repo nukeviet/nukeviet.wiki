@@ -25,3 +25,73 @@ ALTER TABLE  `nv4_vi_voting` ADD  `active_captcha` TINYINT( 1 ) UNSIGNED NOT NUL
 
 ## Module users
 
+## Cập nhật cache
+
+Mở `config.php` ra thêm sau dòng `$global_config['cached'] = 'files';`:
+
+```php
+$global_config['session_handler'] = 'files';
+```
+
+**Sửa tối ưu cache của các module**:
+
+Tìm trong code module (đặc biệt ở các file `modules/ten-module/funcs/sitemap.php) các phần kiểm tra thời gian cache giống
+
+```php
+filemtime(NV_ROOTDIR . '/' . NV_CACHEDIR . '/' . $module_name . '/' . $cacheFile) >= $pa
+```
+
+Nếu có xóa các phần đó, kiểm tra lại biến `$pa` theo kiểu `$pa = NV_CURRENTTIME - 7200;`, đưa giá trị `7200` thành time-to-live (tham số thứ tư) trong lệnh `$nv_Cache->getItem` và `$nv_Cache->setItem`.
+
+Ví dụ cụ thể đối với module news:
+
+Mở `modules/news/funcs/sitemap.php` tìm
+
+```php
+$pa = NV_CURRENTTIME - 7200;
+```
+
+Thay lại thành
+
+```php
+$cacheTTL = 7200;
+```
+
+Tìm
+
+```php
+if (($cache = $nv_Cache->getItem($module_name, $cacheFile)) != false and filemtime(NV_ROOTDIR . '/' . NV_CACHEDIR . '/' . $module_name . '/' . $cacheFile) >= $pa) {
+```
+
+Thay lại thành
+
+```php
+if (($cache = $nv_Cache->getItem($module_name, $cacheFile, $cacheTTL)) != false) {
+```
+
+Tìm
+
+```php
+$nv_Cache->setItem($module_name, $cacheFile, $cache);
+```
+
+Thay lại thành
+
+```php
+$nv_Cache->setItem($module_name, $cacheFile, $cache, $cacheTTL);
+```
+
+> Chú ý: Việc chỉnh sửa này nhằm mục đích tối ưu module, có thể bỏ qua việc này module vẫn hoạt động bình thường.
+
+Hệ thống cache đã hỗ trợ thêm thời gian live của cache, có thể thay đổi như sau:
+
+```
+$nv_Cache->getItem($module_name, $filename) => $nv_Cache->getItem($module_name, $filename, $ttl)
+$nv_Cache->setItem($module_name, $filename, $content) => $nv_Cache->setItem($module_name, $filename, $content)
+$nv_Cache->db($sql, $key, $modname, $lang = '') => $nv_Cache->db($sql, $key, $modname, $lang = '', $ttl)
+```
+
+> Chú ý: 
+> `$ttl` là số **giây** cache sẽ hết hạn, nếu không truyền vào hoặc bằng 0 cache sẽ tồn tại vĩnh viễn.
+> Đối với Memcached và Redis không cần quan tâm đến $ttl trong `getItem`.
+> Đối với Files cache không cần quan tâm đến $ttl trong `setItem` và `db`.
