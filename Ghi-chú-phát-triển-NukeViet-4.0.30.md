@@ -92,6 +92,7 @@ $nv_Cache->db($sql, $key, $modname, $lang = '') => $nv_Cache->db($sql, $key, $mo
 ```
 
 > Chú ý: 
-> `$ttl` là số **giây** cache sẽ hết hạn, nếu không truyền vào hoặc bằng 0 cache sẽ tồn tại vĩnh viễn.
-> Đối với Memcached và Redis không cần quan tâm đến $ttl trong `getItem`.
-> Đối với Files cache không cần quan tâm đến $ttl trong `setItem` và `db`.
+
+> - `$ttl` là số **giây** cache sẽ hết hạn, nếu không truyền vào hoặc bằng 0 cache sẽ tồn tại vĩnh viễn.
+> - Đối với Memcached và Redis không cần quan tâm đến $ttl trong `getItem`.
+> - Đối với Files cache không cần quan tâm đến $ttl trong `setItem` và `db`.
