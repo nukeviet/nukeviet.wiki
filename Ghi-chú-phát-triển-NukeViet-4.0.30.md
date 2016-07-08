@@ -88,7 +88,7 @@ Hệ thống cache đã hỗ trợ thêm thời gian live của cache, có thể
 ```
 $nv_Cache->getItem($module_name, $filename) => $nv_Cache->getItem($module_name, $filename, $ttl)
 $nv_Cache->setItem($module_name, $filename, $content) => $nv_Cache->setItem($module_name, $filename, $content)
-$nv_Cache->db($sql, $key, $modname, $lang = '') => $nv_Cache->db($sql, $key, $modname, $lang = '', $ttl)
+$nv_Cache->db($sql, $key, $modname, $lang) => $nv_Cache->db($sql, $key, $modname, $lang, $ttl)
 ```
 
 > Chú ý: 
