@@ -96,3 +96,41 @@ $nv_Cache->db($sql, $key, $modname, $lang) => $nv_Cache->db($sql, $key, $modname
 > - `$ttl` là số **giây** cache sẽ hết hạn, nếu không truyền vào hoặc bằng 0 cache sẽ tồn tại vĩnh viễn.
 > - Đối với Memcached và Redis không cần quan tâm đến $ttl trong `getItem`.
 > - Đối với Files cache không cần quan tâm đến $ttl trong `setItem` và `db`.
+
+## Lưu ý đổi với việc chèn quảng cáo.
+
+Các mã quảng cáo chứa javascript nếu chèn bình thường vào site bị lỗi cần thêm thuộc tính ```data-show="inline"``` vào thẻ ```<script>``` ví dụ
+
+```html
+<table style="width:336px;margin:0 auto">
+<tr><td>
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- PC-300x600 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-5724789878583551"
+     data-ad-slot="8068010225"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</td></tr>
+</table>
+```
+
+Thay lại thành
+
+```html
+<table style="width:336px;margin:0 auto">
+<tr><td>
+<script data-show="inline" async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- PC-300x600 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-5724789878583551"
+     data-ad-slot="8068010225"></ins>
+<script data-show="inline">
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</td></tr>
+</table>
+```
