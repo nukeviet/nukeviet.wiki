@@ -13,6 +13,14 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 > - Cập nhật lại các module sẵn có (Tool nâng cấp)
 > - Bổ sung bài giới thiệu trên wiki
 
+## Module news
+### Thêm các trường phục vụ SEO
+
+```sql
+ALTER TABLE  `nv4_vi_news_detail` ADD  `titlesite` VARCHAR( 255 ) NOT NULL DEFAULT  '' AFTER  `id` ,
+ADD  `description` TEXT NOT NULL AFTER  `titlesite` ;
+```
+
 ## Module voting
 ## Thêm cấu hình bật/tắt mã xác nhận đối với từng chủ đề
 **Cập nhật CSDL:**
