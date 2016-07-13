@@ -21,6 +21,12 @@ ALTER TABLE  `nv4_vi_news_detail` ADD  `titlesite` VARCHAR( 255 ) NOT NULL DEFAU
 ADD  `description` TEXT NOT NULL AFTER  `titlesite` ;
 ```
 
+### Thêm cấu hình sử dụng HTML ở giới thiệu ngắn gọn
+
+```php
+$sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'htmlhometext', '0')";
+```
+
 ## Module voting
 ## Thêm cấu hình bật/tắt mã xác nhận đối với từng chủ đề
 **Cập nhật CSDL:**
