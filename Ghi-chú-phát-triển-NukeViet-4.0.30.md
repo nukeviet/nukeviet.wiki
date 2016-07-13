@@ -17,8 +17,9 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 ### Thêm các trường phục vụ SEO
 
 ```sql
-ALTER TABLE  `nv4_vi_news_detail` ADD  `titlesite` VARCHAR( 255 ) NOT NULL DEFAULT  '' AFTER  `id` ,
-ADD  `description` TEXT NOT NULL AFTER  `titlesite` ;
+ALTER TABLE `nv4_vi_news_detail` 
+    ADD  `titlesite` VARCHAR( 255 ) NOT NULL DEFAULT  '' AFTER  `id` ,
+    ADD  `description` TEXT NOT NULL AFTER  `titlesite` ;
 ```
 
 ### Thêm cấu hình sử dụng HTML ở giới thiệu ngắn gọn
@@ -42,18 +43,20 @@ ALTER TABLE  `nv4_vi_voting` ADD  `active_captcha` TINYINT( 1 ) UNSIGNED NOT NUL
 ### Sửa CSDL phục vụ xác thực hai bước.
 
 ```php
-    $sql_create_module[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $module_data . "_backupcodes (
-        userid mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
-        code varchar(20) NOT NULL,
-        is_used tinyint(1) unsigned NOT NULL DEFAULT '0',
-        time_used int(11) unsigned NOT NULL DEFAULT '0',
-        time_creat int(11) unsigned NOT NULL DEFAULT '0',
-        UNIQUE KEY userid (userid, code)
-    ) ENGINE=MyISAM";
+$sql_create_module[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $module_data . "_backupcodes (
+    userid mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+    code varchar(20) NOT NULL,
+    is_used tinyint(1) unsigned NOT NULL DEFAULT '0',
+    time_used int(11) unsigned NOT NULL DEFAULT '0',
+    time_creat int(11) unsigned NOT NULL DEFAULT '0',
+    UNIQUE KEY userid (userid, code)
+) ENGINE=MyISAM";
 ```
 
 ```sql
-ALTER TABLE nv4_users ADD active2step tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER active, ADD secretkey varchar(20) DEFAULT '' AFTER active2step;
+ALTER TABLE nv4_users 
+    ADD active2step tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER active, 
+    ADD secretkey varchar(20) DEFAULT '' AFTER active2step;
 ```
 
 ## Cập nhật cache
