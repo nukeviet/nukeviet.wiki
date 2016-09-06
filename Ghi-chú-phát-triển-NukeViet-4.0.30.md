@@ -185,3 +185,11 @@ $sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, 
 ```php
 $sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'two_step_verification', '0')";
 ```
+
+### Sắp xếp ngôn ngữ data
+
+```sql
+ALTER TABLE  `nv4_setup_language` ADD  `weight` SMALLINT( 4 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `setup` ;
+```
+
+Cập nhật lại weight các ngôn ngữ hiện có
