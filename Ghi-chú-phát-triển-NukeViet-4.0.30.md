@@ -193,3 +193,17 @@ ALTER TABLE  `nv4_setup_language` ADD  `weight` SMALLINT( 4 ) UNSIGNED NOT NULL 
 ```
 
 Cập nhật lại weight các ngôn ngữ hiện có
+
+### Cập nhật javascript tương thích với Jquery 3
+
+Tại các đoạn có dạng
+
+```js
+$(window).load(function () {
+```
+
+Thay lại thành
+
+```js
+$(window).on('load', function() {
+```
