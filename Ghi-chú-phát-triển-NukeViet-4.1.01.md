@@ -8,3 +8,9 @@ assets/js/jquery/jquery.Jcrop.min.js
 themes/default/css/jquery.Jcrop.min.css
 themes/mobile_default/css/jquery.Jcrop.min.css
 ```
+
+# Tính năng Facebook Instant Articles
+
+```sql
+INSERT INTO `nv4_vi_modfuncs` (`func_id`, `func_name`, `alias`, `func_custom_name`, `in_module`, `show_func`, `in_submenu`, `subweight`, `setting`) VALUES (NULL, 'instant-rss', 'instant-rss', 'Instant Articles RSS', 'news', '0', '0', '0', '');
+```
