@@ -1,3 +1,7 @@
+# > Hiện tại có nhiều cập nhật về CSDL và giao diện chưa thấy ghi chú ở đây, khi viết tool cập nhật cần phải rà soát lại.
+
+***
+
 # Xóa các file thừa
 
 ```
