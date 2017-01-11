@@ -42,7 +42,8 @@ ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_acti
 ```
 
 ```sql
-ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_active(instant_active);
+ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_active (instant_active);
+ALTER TABLE `nv4_vi_news_rows` ADD INDEX edittime (edittime);
 ```
 
 > [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
