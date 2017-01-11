@@ -14,3 +14,5 @@ themes/mobile_default/css/jquery.Jcrop.min.css
 ```sql
 INSERT INTO `nv4_vi_modfuncs` (`func_id`, `func_name`, `alias`, `func_custom_name`, `in_module`, `show_func`, `in_submenu`, `subweight`, `setting`) VALUES (NULL, 'instant-rss', 'instant-rss', 'Instant Articles RSS', 'news', '0', '0', '0', '');
 ```
+
+> [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
