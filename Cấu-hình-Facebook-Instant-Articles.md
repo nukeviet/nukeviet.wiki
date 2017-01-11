@@ -15,3 +15,14 @@ chưa
 - Quay trở lại trang facebook điền URL website ví dụ `https://nukeviet.vn/` vào và nhấp xác nhận URL
 
 - Tạo mẫu bài
+
+## Quy tắc viết bài hợp chuẩn
+
+Hệ thống NukeViet sẽ có các công cụ tự động chỉnh sửa nội dung bài viết của bạn để hợp chuẩn bài viết tức thời, tuy nhiên không phải lúc nào nó cũng hoạt động tốt 100%, cách tốt nhất là người viết bài cần chú ý một số quy tắc như sau:
+
+- Link siêu liên kết cần là link tuyệt đối (phần này có thể không cần quan tâm, NukeViet sẽ tự động điều chỉnh phần này)
+- Một đoạn không được có trên 5 ngắt dòng `<br />`, nếu trên cần tách thành nhiều đoạn
+
+Một số thông tin thêm:
+
+- Hệ thống tự chuyển các thẻ h3, h4, h5, h6 về h2 do bài viết tức thời chỉ có h1 và h2
