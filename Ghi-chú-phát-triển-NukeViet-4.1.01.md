@@ -33,4 +33,11 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'instant_articles_gettime', '120');
 ```
 
+Sửa bảng rows và các bảng cat tương ứng
+
+```sql
+ALTER TABLE  `nv4_vi_news_rows` ADD  `instant_active` TINYINT( 1 ) NOT NULL DEFAULT  '0' AFTER  `click_rating` ,
+ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_active` ;
+```
+
 > [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
