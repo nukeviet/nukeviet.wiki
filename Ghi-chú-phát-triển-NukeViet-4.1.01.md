@@ -47,3 +47,5 @@ ALTER TABLE `nv4_vi_news_rows` ADD INDEX edittime (edittime);
 ```
 
 > [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
+
+> Chuyển hàm `nv_set_authorization` từ admin_access vào functions.php cần cập nhật trên wiki
