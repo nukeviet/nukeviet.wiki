@@ -16,6 +16,11 @@ chưa
 
 - Tạo mẫu bài
 
+## Các thẻ khổn được phép sử dụng trong bài viết
+
+- TABLE
+- DIV
+
 ## Quy tắc viết bài hợp chuẩn
 
 Hệ thống NukeViet sẽ có các công cụ tự động chỉnh sửa nội dung bài viết của bạn để hợp chuẩn bài viết tức thời, tuy nhiên không phải lúc nào nó cũng hoạt động tốt 100%, cách tốt nhất là người viết bài cần chú ý một số quy tắc như sau:
