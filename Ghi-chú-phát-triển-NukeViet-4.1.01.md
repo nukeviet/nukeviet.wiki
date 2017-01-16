@@ -38,12 +38,13 @@ Sửa bảng rows và các bảng cat tương ứng
 
 ```sql
 ALTER TABLE  `nv4_vi_news_rows` ADD  `instant_active` TINYINT( 1 ) NOT NULL DEFAULT  '0' AFTER  `click_rating` ,
-ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_active` ;
+ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_active`, ADD  `instant_creatauto` TINYINT( 1 ) NOT NULL DEFAULT  '1' AFTER  `instant_template` ;
 ```
 
 ```sql
 ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_active (instant_active);
 ALTER TABLE `nv4_vi_news_rows` ADD INDEX edittime (edittime);
+ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_creatauto (instant_creatauto);
 ```
 
 > [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
