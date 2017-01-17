@@ -38,7 +38,7 @@ Sửa bảng rows và các bảng cat tương ứng
 
 ```sql
 ALTER TABLE  `nv4_vi_news_rows` ADD  `instant_active` TINYINT( 1 ) NOT NULL DEFAULT  '0' AFTER  `click_rating` ,
-ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_active`, ADD  `instant_creatauto` TINYINT( 1 ) NOT NULL DEFAULT  '1' AFTER  `instant_template` ;
+ADD  `instant_template` VARCHAR( 100 ) NOT NULL DEFAULT  '' AFTER  `instant_active`, ADD  `instant_creatauto` TINYINT( 1 ) NOT NULL DEFAULT  '0' AFTER  `instant_template` ;
 ```
 
 ```sql
