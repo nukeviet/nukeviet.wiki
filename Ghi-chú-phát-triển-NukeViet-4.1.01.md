@@ -50,3 +50,9 @@ ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_creatauto (instant_creatauto);
 > [Xem cấu hình và quy tắc viết bài hợp chuẩn tại đây](https://github.com/nukeviet/nukeviet/wiki/C%E1%BA%A5u-h%C3%ACnh-Facebook-Instant-Articles)
 
 > Chuyển hàm `nv_set_authorization` từ admin_access vào functions.php cần cập nhật trên wiki
+
+# Ghi nhật ký đăng nhập đăng xuất của thành viên
+
+```php
+$sql_create_module[] = "INSERT INTO " . $db_config['prefix'] . "_" . $module_data . "_config (config, content, edit_time) VALUES ('active_user_logs', '1', " . NV_CURRENTTIME . ")";
+```
