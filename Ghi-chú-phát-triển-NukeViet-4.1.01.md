@@ -56,3 +56,8 @@ ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_creatauto (instant_creatauto);
 ```php
 $sql_create_module[] = "INSERT INTO " . $db_config['prefix'] . "_" . $module_data . "_config (config, content, edit_time) VALUES ('active_user_logs', '1', " . NV_CURRENTTIME . ")";
 ```
+
+# Cấu hình khối quảng cáo có yêu cầu sử dụng ảnh không.
+```php
+ALTER TABLE `nv4_banners_plans` ADD `require_image` TINYINT NOT NULL DEFAULT '1' AFTER `act`;
+```
