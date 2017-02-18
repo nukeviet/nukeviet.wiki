@@ -61,3 +61,11 @@ $sql_create_module[] = "INSERT INTO " . $db_config['prefix'] . "_" . $module_dat
 ```php
 ALTER TABLE `nv4_banners_plans` ADD `require_image` TINYINT NOT NULL DEFAULT '1' AFTER `act`;
 ```
+
+# Tích hợp reCAPTCHA
+
+```php
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'recaptcha_sitekey', '')";
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'recaptcha_secretkey', '')";
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'recaptcha_type', 'image')";
+```
