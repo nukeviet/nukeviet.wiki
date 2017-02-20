@@ -57,9 +57,17 @@ ALTER TABLE `nv4_vi_news_rows` ADD INDEX instant_creatauto (instant_creatauto);
 $sql_create_module[] = "INSERT INTO " . $db_config['prefix'] . "_" . $module_data . "_config (config, content, edit_time) VALUES ('active_user_logs', '1', " . NV_CURRENTTIME . ")";
 ```
 
-# Cấu hình khối quảng cáo có yêu cầu sử dụng ảnh không.
+# Quảng cáo
+
+### Cấu hình khối quảng cáo có yêu cầu sử dụng ảnh không.
 ```php
 ALTER TABLE `nv4_banners_plans` ADD `require_image` TINYINT NOT NULL DEFAULT '1' AFTER `act`;
+```
+
+### Lỗi không đủ ký tự cho trường PASS
+
+```sql
+ALTER TABLE  `nv4_banners_clients` CHANGE  `pass`  `pass` VARCHAR( 200 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL ;
 ```
 
 # Tích hợp reCAPTCHA
