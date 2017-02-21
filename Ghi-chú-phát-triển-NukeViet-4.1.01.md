@@ -79,4 +79,5 @@ $sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, 
 ```
 
 Hướng dẫn thiết lập: http://wiki.nukeviet.vn/thi%E1%BA%BFt_l%E1%BA%ADp_an_ninh
+
 Hướng dẫn lập trình: http://wiki.nukeviet.vn/programming4:thematic (sẽ cập nhật liên tục)
