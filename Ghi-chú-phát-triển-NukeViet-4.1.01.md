@@ -81,3 +81,76 @@ $sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, 
 Hướng dẫn thiết lập: http://wiki.nukeviet.vn/thi%E1%BA%BFt_l%E1%BA%ADp_an_ninh
 
 Hướng dẫn lập trình: http://wiki.nukeviet.vn/programming4:thematic (sẽ cập nhật liên tục)
+
+## Hướng dẫn sửa các module hiện tại
+
+1. Thêm tùy chọn xuất ra recaptcha:
+
+Tại các chỗ xuất ra captcha trước đó thêm lệnh kiểm tra biến `$global_config['captcha_type']` nếu bằng 2 thì xuất thêm ra reCAPTCHA. Ví dụ
+
+Trước khi có reCAPTCHA
+
+```php
+if ($global_config['gfx_chk'] > 0) {
+    $xtpl->assign('GFX_NUM', NV_GFX_NUM);
+    $xtpl->assign('CAPTCHA_REFRESH', $lang_global['captcharefresh']);
+    $xtpl->assign('CAPTCHA_REFR_SRC', NV_BASE_SITEURL . NV_ASSETS_DIR . '/images/refresh.png');
+    $xtpl->assign('N_CAPTCHA', $lang_global['securitycode']);
+    $xtpl->assign('GFX_WIDTH', NV_GFX_WIDTH);
+    $xtpl->assign('GFX_HEIGHT', NV_GFX_HEIGHT);
+    $xtpl->parse('main.content.captcha');
+}
+```
+
+Khi có reCAPTCHA
+
+```php
+if ($global_config['gfx_chk'] > 0) {
+    if ($global_config['captcha_type'] == 2) {
+        $xtpl->assign('RECAPTCHA_ELEMENT', 'recaptcha' . nv_genpass(8));
+        $xtpl->assign('N_CAPTCHA', $lang_global['securitycode1']);
+        $xtpl->parse('main.content.recaptcha');
+    } else {
+        $xtpl->assign('GFX_NUM', NV_GFX_NUM);
+        $xtpl->assign('CAPTCHA_REFRESH', $lang_global['captcharefresh']);
+        $xtpl->assign('CAPTCHA_REFR_SRC', NV_BASE_SITEURL . NV_ASSETS_DIR . '/images/refresh.png');
+        $xtpl->assign('N_CAPTCHA', $lang_global['securitycode']);
+        $xtpl->assign('GFX_WIDTH', NV_GFX_WIDTH);
+        $xtpl->assign('GFX_HEIGHT', NV_GFX_HEIGHT);
+        $xtpl->parse('main.content.captcha');
+    }
+}
+```
+
+Trong file TPL của module thêm reCAPTCHA
+
+```html
+<!-- BEGIN: recaptcha -->
+<div class="form-group">
+    <label class="col-sm-4 control-label">{N_CAPTCHA} <span class="txtrequired">(*)</span></label>
+    <div class="col-sm-20">
+        <div class="nv-recaptcha-default"><div id="{RECAPTCHA_ELEMENT}"></div></div>
+        <script type="text/javascript">
+        nv_recaptcha_elements.push({
+            id: "{RECAPTCHA_ELEMENT}",
+            btn: $('[type="submit"]', $('#{RECAPTCHA_ELEMENT}').parent().parent().parent().parent())
+        })
+        </script>
+    </div>
+</div>
+<!-- END: recaptcha -->
+```
+
+Xem thêm về cách xuất captcha http://wiki.nukeviet.vn/programming4:thematic:captchathemedefault
+
+2. Get mã trả về
+
+Đối với reCAPTCHA, mã trả về sẽ nằm ở khóa `g-recaptcha-response` do đó cần thay đổi ví dụ như sau
+
+```php
+if ($global_config['captcha_type'] == 2) {
+    $fcode = $nv_Request->get_title('g-recaptcha-response', 'post', '');
+} else {
+    $fcode = $nv_Request->get_title('fcode', 'post', '');
+}
+```
