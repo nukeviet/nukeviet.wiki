@@ -84,7 +84,7 @@ Hướng dẫn lập trình: http://wiki.nukeviet.vn/programming4:thematic (sẽ
 
 ## Hướng dẫn sửa các module hiện tại
 
-1. Thêm tùy chọn xuất ra recaptcha:
+### Thêm tùy chọn xuất ra recaptcha:
 
 Tại các chỗ xuất ra captcha trước đó thêm lệnh kiểm tra biến `$global_config['captcha_type']` nếu bằng 2 thì xuất thêm ra reCAPTCHA. Ví dụ
 
@@ -143,7 +143,7 @@ Trong file TPL của module thêm reCAPTCHA
 
 Xem thêm về cách xuất captcha http://wiki.nukeviet.vn/programming4:thematic:captchathemedefault
 
-2. Get mã trả về
+### Get mã trả về
 
 Đối với reCAPTCHA, mã trả về sẽ nằm ở khóa `g-recaptcha-response` do đó cần thay đổi ví dụ như sau
 
@@ -154,3 +154,4 @@ if ($global_config['captcha_type'] == 2) {
     $fcode = $nv_Request->get_title('fcode', 'post', '');
 }
 ```
+ 
