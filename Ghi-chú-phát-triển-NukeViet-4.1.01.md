@@ -61,6 +61,7 @@ $sql_create_module[] = "INSERT INTO " . $db_config['prefix'] . "_" . $module_dat
 
 ### Cấu hình khối quảng cáo có yêu cầu sử dụng ảnh không.
 ```php
+ALTER TABLE `nv4_banners_plans` CHANGE `description` `description` TEXT CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL; 
 ALTER TABLE `nv4_banners_plans` ADD `require_image` TINYINT NOT NULL DEFAULT '1' AFTER `act`;
 ```
 
