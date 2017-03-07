@@ -71,6 +71,12 @@ ALTER TABLE `nv4_banners_plans` ADD `require_image` TINYINT NOT NULL DEFAULT '1'
 ALTER TABLE  `nv4_banners_clients` CHANGE  `pass`  `pass` VARCHAR( 200 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL ;
 ```
 
+### Thêm trình soạn thảo HTML vào QC
+
+```sql
+ALTER TABLE `nv4_banners_rows` ADD `bannerhtml` MEDIUMTEXT NOT NULL AFTER `target`;
+```
+
 # Tích hợp reCAPTCHA
 
 ```php
