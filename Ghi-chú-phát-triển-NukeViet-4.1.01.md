@@ -162,3 +162,9 @@ if ($global_config['captcha_type'] == 2) {
 }
 ```
  
+## thêm trường hitstotal và hot_post vào cơ sở dữ liệu của module page
+```
+ALTER TABLE `nv4_vi_page`  ADD `hitstotal` MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT '0'  AFTER `status`;
+ALTER TABLE `nv4_vi_page`  ADD `hot_post` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0'  AFTER `hitstotal`;
+```
+(Cần lập trình cho tất cả các module ảo)
