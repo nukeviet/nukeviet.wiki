@@ -168,3 +168,22 @@ ALTER TABLE `nv4_vi_page`  ADD `hitstotal` MEDIUMINT(8) UNSIGNED NOT NULL DEFAUL
 ALTER TABLE `nv4_vi_page`  ADD `hot_post` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0'  AFTER `hitstotal`;
 ```
 (Cần lập trình cho tất cả các module ảo)
+
+# Cho phép mỗi module ảo dùng 1 giao diện module riêng (Cùng theme)
+Sửa CSDL
+```
+ALTER TABLE `nv4_vi_modules` ADD `module_theme` VARCHAR(50) NOT NULL DEFAULT '' AFTER `module_upload`;
+UPDATE `nv4_vi_modules` SET `module_theme`=`module_file`
+```
+Tìm trong code của module
+themes/' . $module_info['template'] . '/modules/' . $module_file
+
+Thay thế bằng
+themes/' . $module_info['template'] . '/modules/' . $module_info['module_theme']
+
+
+Tìm trong code của module
+themes/' . $module_info['template'] . '/images/' . $module_file
+
+Thay thế bằng
+themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
