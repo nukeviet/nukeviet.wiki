@@ -187,3 +187,12 @@ themes/' . $module_info['template'] . '/images/' . $module_file
 
 Thay thế bằng
 themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
+
+## Thêm cấu hình số điện thoại, googleMapsAPI
+```
+ +$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'site', 'site_phone', '')"; 
+
+ +$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'site', 'googleMapsAPI', '')"; 
+```
+Sau đó cần vào cấu hình site để thiết lập mã googleMapsAPI,
+Sửa lại block themes/my_theme/blocks/global.company_info.php  theo theme mặc định
