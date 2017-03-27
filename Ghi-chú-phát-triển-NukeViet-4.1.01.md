@@ -196,3 +196,9 @@ themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
 ```
 Sau đó cần vào cấu hình site để thiết lập mã googleMapsAPI,
 Sửa lại block themes/my_theme/blocks/global.company_info.php  theo theme mặc định
+
+## Mở thiết lập google+ đối với điều hành chung
+
+```sql
+UPDATE `nv4_authors_module` SET `act_2` = '1' WHERE `module` = 'seotools';
+```
