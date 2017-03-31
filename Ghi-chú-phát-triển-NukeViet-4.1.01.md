@@ -202,3 +202,9 @@ Sửa lại block themes/my_theme/blocks/global.company_info.php  theo theme m�
 ```sql
 UPDATE `nv4_authors_module` SET `act_2` = '1' WHERE `module` = 'seotools';
 ```
+
+## Thay đổi luật rewrite
+
+```php
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'rewrite_enable', '" . $global_config['rewrite_enable'] . "')";
+```
