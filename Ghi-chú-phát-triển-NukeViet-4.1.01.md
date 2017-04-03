@@ -243,7 +243,7 @@ Theo đó giá trị `{DATA.action}` không phải là `{NV_BASE_SITEURL}index.p
 
 ```php
 if (!$global_config['rewrite_enable']) {
-    $data['action'] = NV_BASE_SITEURL . 'index.php');
+    $data['action'] = NV_BASE_SITEURL . 'index.php';
 } else {
     $data['action'] = nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=seek', true);
 }
