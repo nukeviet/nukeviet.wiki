@@ -271,6 +271,8 @@ if (!$global_config['rewrite_enable']) {
 ```sql
 ALTER TABLE `nv4_vi_modules` CHANGE `admin_title` `admin_title` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
 ALTER TABLE `nv4_vi_modules` ADD `site_title` VARCHAR(255) NOT NULL DEFAULT '' AFTER `custom_title`;
+
+ALTER TABLE `nv4_vi_modfuncs` ADD `func_site_title` VARCHAR(255) NOT NULL DEFAULT '' AFTER `func_custom_name`;
 ```
 
 > Chú ý cập nhật cho tất cả các ngôn ngữ
