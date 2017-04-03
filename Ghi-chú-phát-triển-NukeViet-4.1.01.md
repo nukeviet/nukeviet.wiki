@@ -208,3 +208,69 @@ UPDATE `nv4_authors_module` SET `act_2` = '1' WHERE `module` = 'seotools';
 ```php
 $sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'rewrite_enable', '1')";
 ```
+
+### Tối ưu rewrite cho các module:
+
+Chức năng rewrite các module từ trước giờ có thể không cần sửa gì vẫn hoạt động tốt, tuy nhiên để tối ưu nhất các nhà phát triển module cần chú ý tại các form có menthod = GET cần chú ý thay đổi giá trị action.
+
+Ví dụ luật rewrite cũ ta dùng form với cấu trúc như sau:
+
+```html
+<form action="{DATA.action}" name="form_search" method="get" id="form_search" role="form">
+    <input type="hidden" name="{NV_LANG_VARIABLE}" value="{NV_LANG_DATA}"/>
+    <input type="hidden" name="{NV_NAME_VARIABLE}" value="{MODULE_NAME}"/>
+</form>
+```
+
+Khi đó khi submit form thì URL có dạng
+
+```
+index.php?language=vi&nv=seek&q=.....
+```
+
+Trong file xử lý ta thường dùng hàm `nv_url_rewrite` để rewrite URL trên lại sau đó kiểm tra với giá trị `$_SERVER['REQUEST_URI']` nếu sai khác sẽ tiến hành redirect về giá trị đã rewrite. Để tối ưu hơn ta cần thay đổi lại form tìm kiếm như sau:
+
+```html
+<form action="{DATA.action}" name="form_search" method="get" id="form_search" role="form">
+    <!-- BEGIN: no_rewrite -->
+	<input type="hidden" name="{NV_LANG_VARIABLE}" value="{NV_LANG_DATA}"/>
+	<input type="hidden" name="{NV_NAME_VARIABLE}" value="{MODULE_NAME}"/>
+    <!-- END: no_rewrite -->
+</form>
+```
+
+Theo đó giá trị `{DATA.action}` không phải là `{NV_BASE_SITEURL}index.php` mà cần thay đổi lại theo
+
+```php
+if (!$global_config['rewrite_enable']) {
+    $data['action'] = NV_BASE_SITEURL . 'index.php');
+} else {
+    $data['action'] = nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=seek', true);
+}
+```
+
+Và đoạn 
+
+```html
+    <!-- BEGIN: no_rewrite -->
+	<input type="hidden" name="{NV_LANG_VARIABLE}" value="{NV_LANG_DATA}"/>
+	<input type="hidden" name="{NV_NAME_VARIABLE}" value="{MODULE_NAME}"/>
+    <!-- END: no_rewrite -->
+```
+
+Chỉ xuất ra nếu tắt rewrite
+
+```php
+if (!$global_config['rewrite_enable']) {
+    $xtpl->parse('main.no_rewrite');
+}
+```
+
+## Thêm trường cho bảng module và các function của module:
+
+```sql
+ALTER TABLE `nv4_vi_modules` CHANGE `admin_title` `admin_title` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
+ALTER TABLE `nv4_vi_modules` ADD `site_title` VARCHAR(255) NOT NULL DEFAULT '' AFTER `custom_title`;
+```
+
+> Chú ý cập nhật cho tất cả các ngôn ngữ
