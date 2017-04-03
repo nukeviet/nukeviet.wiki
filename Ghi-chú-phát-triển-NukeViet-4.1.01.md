@@ -276,3 +276,16 @@ ALTER TABLE `nv4_vi_modfuncs` ADD `func_site_title` VARCHAR(255) NOT NULL DEFAUL
 ```
 
 > Chú ý cập nhật cho tất cả các ngôn ngữ
+
+## Thay đổi cấu hình cho module users
+```
+ UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='global' AND `config_name` IN ('nv_upass_type', 'nv_unick_type', 'allowmailchange', 'allowuserpublic', 'allowquestion', 'allowloginchange', 'allowuserlogin', 'allowuserloginmulti', 'allowuserreg', 'is_user_forum', 'openid_servers', 'openid_processing', 'user_check_pass_time', 'auto_login_after_reg', 'whoviewuser')
+ UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='define' AND `config_name` IN ('dir_forum','nv_unickmin','nv_unickmax','nv_upassmin','nv_upassmax')
+ ```
+## Thay đổi Mã hóa
+Do thư viện mcrypt đã được đề nghị không sử dụng trên PHP 7.1 Nên các hàm mã hóa trên NukeViet 4.1 sẽ phải viết lại. Thay vì lúc trước viết 
+$crypt->aes_encrypt, bản mới cần viết thành $crypt->encrypt
+
+$crypt->aes_decrypt, bản mới cần viết thành $crypt->decrypt
+
+và các mật khẩu này phải set lại hoặc viết tool chuyển đổi
