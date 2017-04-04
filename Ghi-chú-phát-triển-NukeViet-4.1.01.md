@@ -277,6 +277,36 @@ ALTER TABLE `nv4_vi_modfuncs` ADD `func_site_title` VARCHAR(255) NOT NULL DEFAUL
 
 > Chú ý cập nhật cho tất cả các ngôn ngữ
 
+### Cập nhật các module
+
+> Các module có thể không cần cập nhật, tuy nhiên nếu muốn tùy biến hãy lưu ý:
+
+Thay giá trị
+
+```php
+$page_title = $module_info['custom_title'];
+```
+
+Thành
+
+```php
+$page_title = $module_info['site_title'];
+```
+
+Và 
+
+```php
+$page_title = $module_info['funcs'][$op]['func_custom_title'];
+```
+
+Thành
+
+```php
+$page_title = $module_info['funcs'][$op]['func_site_title'];
+```
+
+Tại những vị trí thích hợp.
+
 ## Thay đổi cấu hình cho module users
 ```
  UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='global' AND `config_name` IN ('nv_upass_type', 'nv_unick_type', 'allowmailchange', 'allowuserpublic', 'allowquestion', 'allowloginchange', 'allowuserlogin', 'allowuserloginmulti', 'allowuserreg', 'is_user_forum', 'openid_servers', 'openid_processing', 'user_check_pass_time', 'auto_login_after_reg', 'whoviewuser')
