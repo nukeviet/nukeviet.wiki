@@ -311,6 +311,7 @@ Tại những vị trí thích hợp.
 ```
  UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='global' AND `config_name` IN ('nv_upass_type', 'nv_unick_type', 'allowmailchange', 'allowuserpublic', 'allowquestion', 'allowloginchange', 'allowuserlogin', 'allowuserloginmulti', 'allowuserreg', 'is_user_forum', 'openid_servers', 'openid_processing', 'user_check_pass_time', 'auto_login_after_reg', 'whoviewuser')
  UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='define' AND `config_name` IN ('dir_forum','nv_unickmin','nv_unickmax','nv_upassmin','nv_upassmax')
+```
 
 ### Cập nhật cho các module:
 
