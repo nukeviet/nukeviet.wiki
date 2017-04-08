@@ -311,6 +311,19 @@ Tại những vị trí thích hợp.
 ```
  UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='global' AND `config_name` IN ('nv_upass_type', 'nv_unick_type', 'allowmailchange', 'allowuserpublic', 'allowquestion', 'allowloginchange', 'allowuserlogin', 'allowuserloginmulti', 'allowuserreg', 'is_user_forum', 'openid_servers', 'openid_processing', 'user_check_pass_time', 'auto_login_after_reg', 'whoviewuser')
  UPDATE `nv4_config` SET  `module`='site' WHERE lang = 'sys' AND `module`='define' AND `config_name` IN ('dir_forum','nv_unickmin','nv_unickmax','nv_upassmin','nv_upassmax')
+
+### Cập nhật cho các module:
+
+Cần kiểm tra thay thế
+
+```php
+DIR_FORUM => $global_config['dir_forum']
+NV_UNICKMAX => $global_config['nv_unickmax']
+NV_UNICKMIN => $global_config['nv_unickmin']
+NV_UPASSMAX => $global_config['nv_upassmax']
+NV_UPASSMIN => $global_config['nv_upassmin']
+```
+
  ```
 ## Thay đổi Mã hóa
 Do thư viện mcrypt đã được đề nghị không sử dụng trên PHP 7.1 Nên các hàm mã hóa trên NukeViet 4.1 sẽ phải viết lại. Thay vì lúc trước viết 
