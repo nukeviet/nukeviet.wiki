@@ -325,7 +325,6 @@ NV_UPASSMAX => $global_config['nv_upassmax']
 NV_UPASSMIN => $global_config['nv_upassmin']
 ```
 
- ```
 ## Thay đổi Mã hóa
 Do thư viện mcrypt đã được đề nghị không sử dụng trên PHP 7.1 Nên các hàm mã hóa trên NukeViet 4.1 sẽ phải viết lại. Thay vì lúc trước viết 
 $crypt->aes_encrypt, bản mới cần viết thành $crypt->encrypt
