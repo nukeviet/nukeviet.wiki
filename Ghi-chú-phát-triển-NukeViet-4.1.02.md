@@ -12,4 +12,4 @@ INSERT INTO `nv4_config`(`lang`, `module`, `config_name`, `config_value`) VALUES
 Xóa bảng không dùng đến:
 ```
 DROP TABLE IF EXISTS nv4_setup
-``
+```
