@@ -16,7 +16,7 @@ chưa
 
 - Tạo mẫu bài
 
-## Các thẻ khổn được phép sử dụng trong bài viết
+## Các thẻ không được phép sử dụng trong bài viết
 
 - TABLE
 - DIV
