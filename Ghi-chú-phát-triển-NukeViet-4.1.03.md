@@ -33,3 +33,7 @@ ALTER TABLE `nv4_vi_modules` ADD `sitemap` TINYINT(4) NOT NULL DEFAULT '1' AFTER
 ```
  
 > Chạy cho tất cả ngôn ngữ
+
+## Tùy chọn chỉnh sửa các module
+
+Thay các phần `header('location...` bằng hàm `nv_redirect_location`
