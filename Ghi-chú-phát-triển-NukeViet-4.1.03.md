@@ -31,5 +31,5 @@ INSERT INTO `nv4_users_field` (`fid`, `field`, `weight`, `field_type`, `field_ch
 ```sql
 ALTER TABLE `nv4_vi_modules` ADD `sitemap` TINYINT(4) NOT NULL DEFAULT '1' AFTER `rss`;
 ```
-
-Chạy cho tất cả ngôn ngữ sau đó viết tool dùng HTTP class để đọc site map các module, kiểm tra không có gì thì update sitemap = 0
+ 
+> Chạy cho tất cả ngôn ngữ
