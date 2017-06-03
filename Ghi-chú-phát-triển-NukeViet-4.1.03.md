@@ -41,7 +41,8 @@ Thay các phần `header('location...` bằng hàm `nv_redirect_location`
 ## Yêu cầu xác thực hai bước cho từng nhóm thành viên
 
 ```sql
-ALTER TABLE `nv4_users_groups` ADD `two_step_verification` TINYINT(1) UNSIGNED NOT NULL AFTER `group_avatar`;
+ALTER TABLE `nv4_users_groups` ADD `twostep_require_admin` TINYINT(1) UNSIGNED NOT NULL AFTER `group_avatar`;
+ALTER TABLE `nv4_users_groups` ADD `twostep_require_site` TINYINT(1) UNSIGNED NOT NULL AFTER `twostep_require_admin`;
 ```
 
 > Chú ý module users có thể ảo hóa.
