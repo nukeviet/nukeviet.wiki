@@ -37,3 +37,11 @@ ALTER TABLE `nv4_vi_modules` ADD `sitemap` TINYINT(4) NOT NULL DEFAULT '1' AFTER
 ## Tùy chọn chỉnh sửa các module
 
 Thay các phần `header('location...` bằng hàm `nv_redirect_location`
+
+## Yêu cầu xác thực hai bước cho từng nhóm thành viên
+
+```sql
+ALTER TABLE `nv4_users_groups` ADD `two_step_verification` TINYINT(1) UNSIGNED NOT NULL AFTER `group_avatar`;
+```
+
+> Chú ý module users có thể ảo hóa.
