@@ -55,7 +55,7 @@ Giải thích:
 
 Áp dụng vào NukeViet:
 - Tất cả các javascript dạng external được xác định và áp dụng Preload (xem vendor/vinades/nukeviet/Core/Optimizer.php, người dùng không cần chỉnh sửa gì khác)
-- Khi khách rê chuột đến một link nào đó, trình duyệt ngay lập tức áp dụng Prefetch và Prerender cho link này. Khi click, trang đích của link sẽ hiển thị trong nháy mắt. Việc sửa đổi file main.js của theme được khuyến khích chứ không bắt buộc.
+- Khi khách rê chuột đến một link nào đó, trình duyệt ngay lập tức áp dụng Prefetch và Prerender cho link này. Khi click, trang đích của link sẽ hiển thị trong nháy mắt. Việc sửa đổi file themes/ten_theme/js/main.js của theme được khuyến khích chứ không bắt buộc.
 
 Thêm function add_hint:
 ```js
