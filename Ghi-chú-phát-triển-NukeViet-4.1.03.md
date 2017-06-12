@@ -61,7 +61,7 @@ Cú pháp trên thông báo cho trình duyệt là tài nguyên nhất định n
 Cú pháp trên, cũng giống như Prefetch, thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai. Sau khi tải xong trang hiện tại, trình duyệt không chỉ âm thầm tải tài nguyên này mà còn các js, css liên quan, sau đó cho hiển thị ở chế độ ẩn.
 - Preload:
 ```css
-<link rel="preload" as="script|font|style..." href="url_den_tai_nguyen">
+<link rel="preload" as="script|font|style" href="url_den_tai_nguyen">
 ```
 Cú pháp trên thông báo trước cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng. Trình duyệt sẽ ưu tiên tải tài nguyên này song song (chứ không phải sau khi tải xong trang hiện tại) với HTML (HTML không bị chặn). Tài nguyên tải về sẽ được đặt ở chế độ chờ. Nó chỉ được thực thi khi gặp các cú pháp gọi nó (ví dụ, <script src="url_den_tai_nguyen"></script>).
 
