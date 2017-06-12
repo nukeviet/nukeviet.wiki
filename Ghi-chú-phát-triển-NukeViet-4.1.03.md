@@ -46,3 +46,32 @@ ALTER TABLE `nv4_users_groups` ADD `require_2step_site` TINYINT(1) UNSIGNED NOT 
 ```
 
 > Chú ý module users có thể ảo hóa.
+
+## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
+Giải thích:
+- Prefetch: Cú pháp <link rel="prefetch" href="url_den_tai_nguyen"> thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai khi xem một trang nào đó. Trình duyệt sẽ âm thầm tải tài nguyên này và lưu trong bộ nhớ đệm.
+- Prerender: Cú pháp <link rel="prerender" href="url_den_tai_nguyen">, cũng giống như Prefetch, thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai khi xem một trang nào đó. Trình duyệt không chỉ âm thầm tải tài nguyên này mà còn các js, css liên quan, sau đó cho hiển thị ở chế độ ẩn.
+- Preload: Cú pháp <link rel="preload" as="script|font|style..." href="url_den_tai_nguyen"> thông báo trước cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng ở trang hiện tại. Trình duyệt sẽ ưu tiên tải tài nguyên này đồng thời với HTML. Tài nguyên tải về sẽ được đặt ở chế độ chờ. Nó chỉ được thực thi khi gặp các cú pháp gọi chúng (ví dụ, <script url="url_den_tai_nguyen"></script>).
+
+Áp dụng vào NukeViet:
+- Tất cả các file javascript dạng external được xác định và áp dụng Preload (xem vendor/vinades/nukeviet/Core/Optimizer.php, người dùng không cần chỉnh sửa gì khác)
+- Khi khách rê chuột đến một link nào đó, trình duyệt ngay lập tức áp dụng Prefetch và Prerender cho link này. Khi click, trang đích của link sẽ hiển thị trong nháy mắt. Việc sửa đổi file main.js của theme được khuyến khích chứ không bắt buộc:
+Thêm function add_hint:
+```js
+function add_hint(type, url) {
+	if (!type || !url) return;
+	var el = document.createElement("link");
+	el.setAttribute("rel", type);
+	el.setAttribute("href", url);
+	document.getElementsByTagName("head")[0].appendChild(el)
+}
+```
+Thêm vào khu vực $(function() {...} đoạn mã:
+```js
+    $(document).bind("mousemove", function(e) {
+    	if (!e.target.href || e.target.href.indexOf(location.host) == -1 || e.target.hintAdded) return;
+        add_hint("prefetch", e.target.href);
+    	add_hint("prerender", e.target.href);
+    	e.target.hintAdded = true
+    });
+```
