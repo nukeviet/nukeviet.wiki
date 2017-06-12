@@ -49,9 +49,9 @@ ALTER TABLE `nv4_users_groups` ADD `require_2step_site` TINYINT(1) UNSIGNED NOT 
 
 ## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
 Giải thích:
-- Prefetch: Cú pháp <link rel="prefetch" href="url_den_tai_nguyen"> thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai khi xem một trang nào đó. Trình duyệt sẽ âm thầm tải tài nguyên này và lưu trong bộ nhớ đệm.
-- Prerender: Cú pháp <link rel="prerender" href="url_den_tai_nguyen">, cũng giống như Prefetch, thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai khi xem một trang nào đó. Trình duyệt không chỉ âm thầm tải tài nguyên này mà còn các js, css liên quan, sau đó cho hiển thị ở chế độ ẩn.
-- Preload: Cú pháp <link rel="preload" as="script|font|style..." href="url_den_tai_nguyen"> thông báo trước cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng ở trang hiện tại. Trình duyệt sẽ ưu tiên tải tài nguyên này song song (chứ không phải tuần tự) với HTML. Tài nguyên tải về sẽ được đặt ở chế độ chờ. Nó chỉ được thực thi khi gặp các cú pháp gọi nó (ví dụ, <script src="url_den_tai_nguyen"></script>).
+- Prefetch: Cú pháp <link rel="prefetch" href="url_den_tai_nguyen"> thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai. Sau khi tải xong trang hiện tại, trình duyệt sẽ âm thầm tải tài nguyên này và lưu trong bộ nhớ đệm.
+- Prerender: Cú pháp <link rel="prerender" href="url_den_tai_nguyen">, cũng giống như Prefetch, thông báo cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng trong tương lai. Sau khi tải xong trang hiện tại, trình duyệt không chỉ âm thầm tải tài nguyên này mà còn các js, css liên quan, sau đó cho hiển thị ở chế độ ẩn.
+- Preload: Cú pháp <link rel="preload" as="script|font|style..." href="url_den_tai_nguyen"> thông báo trước cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng. Trình duyệt sẽ ưu tiên tải tài nguyên này song song (chứ không phải sau khi tải xong trang hiện tại) với HTML. Tài nguyên tải về sẽ được đặt ở chế độ chờ. Nó chỉ được thực thi khi gặp các cú pháp gọi nó (ví dụ, <script src="url_den_tai_nguyen"></script>).
 
 Áp dụng vào NukeViet:
 - Tất cả các javascript dạng external được xác định và áp dụng Preload (xem vendor/vinades/nukeviet/Core/Optimizer.php, người dùng không cần chỉnh sửa gì khác)
