@@ -54,7 +54,7 @@ Giải thích:
 - Preload: Cú pháp <link rel="preload" as="script|font|style..." href="url_den_tai_nguyen"> thông báo trước cho trình duyệt là tài nguyên nhất định nào đó sẽ được sử dụng ở trang hiện tại. Trình duyệt sẽ ưu tiên tải tài nguyên này song song (chứ không phải tuần tự) với HTML. Tài nguyên tải về sẽ được đặt ở chế độ chờ. Nó chỉ được thực thi khi gặp các cú pháp gọi nó (ví dụ, <script src="url_den_tai_nguyen"></script>).
 
 Áp dụng vào NukeViet:
-- Tất cả các file javascript dạng external được xác định và áp dụng Preload (xem vendor/vinades/nukeviet/Core/Optimizer.php, người dùng không cần chỉnh sửa gì khác)
+- Tất cả các javascript dạng external được xác định và áp dụng Preload (xem vendor/vinades/nukeviet/Core/Optimizer.php, người dùng không cần chỉnh sửa gì khác)
 - Khi khách rê chuột đến một link nào đó, trình duyệt ngay lập tức áp dụng Prefetch và Prerender cho link này. Khi click, trang đích của link sẽ hiển thị trong nháy mắt. Việc sửa đổi file main.js của theme được khuyến khích chứ không bắt buộc:
 Thêm function add_hint:
 ```js
