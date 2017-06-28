@@ -46,7 +46,16 @@ ALTER TABLE `nv4_users_groups` ADD `require_2step_site` TINYINT(1) UNSIGNED NOT 
 ```
 
 > Chú ý module users có thể ảo hóa.
+## Thay đổi link click vào banner quảng cáo
+ở các phiên bản trước, link banner như sau:
+```
+$banners['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=banners&amp;' . NV_OP_VARIABLE . '=click&amp;id=' . $banners['id'];
+```
+Từ phiên bản này, cần sửa lại link quảng cáo như sau
+```
+$banners['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=banners&amp;' . NV_OP_VARIABLE . '=click&amp;id=' . $banners['id'] . '&amp;s=' . md5($banners['id'] . NV_CHECK_SESSION);
 
+```
 ## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
 Giải thích:
 - Prefetch:
