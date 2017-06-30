@@ -97,3 +97,20 @@ Thêm vào khu vực $(function() {...} đoạn mã:
     	e.target.hintAdded = true
     });
 ```
+
+## Thêm mới hàm nv_jsonOutput
+Ví dụ, thay vì viết
+```
+die(json_encode(array(
+    'status' => 'error',
+    'input' => $field_input_name,
+    'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
+)));
+```
+
+Nên viết lại thành
+nv_jsonOutput(array(
+    'status' => 'error',
+    'input' => $field_input_name,
+    'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
+));
