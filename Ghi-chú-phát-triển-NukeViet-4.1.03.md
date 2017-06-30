@@ -109,8 +109,10 @@ die(json_encode(array(
 ```
 
 Nên viết lại thành
+```
 nv_jsonOutput(array(
     'status' => 'error',
     'input' => $field_input_name,
     'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
 ));
+```
