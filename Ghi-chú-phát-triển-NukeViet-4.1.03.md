@@ -65,7 +65,22 @@ Tìm và xóa đoạn:
 		<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/respond.min.js"></script>
 		<![endif]-->
 ```
-
+## Quản lý các lỗi 404
+Thêm vào file theme.php của giao diện đoạn code sau:
+```
+/**
+ *  nv_error_theme()
+ *
+ * @param string $title
+ * @param string $content
+ * @param integer $code
+ */
+function nv_error_theme($title, $content, $code)
+{
+    nv_info_die($title, $title, $content, $code);
+}
+```
+Nếu cần tùy biến giao diện lỗi 404 hãy sửa funcion nv_error_theme (Không can thiệp vào function nv_info_die)
 ## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
 Giải thích:
 - Prefetch:
