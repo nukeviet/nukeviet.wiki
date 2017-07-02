@@ -56,6 +56,16 @@ Từ phiên bản này, cần sửa lại link quảng cáo như sau
 $banners['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=banners&amp;' . NV_OP_VARIABLE . '=click&amp;id=' . $banners['id'] . '&amp;s=' . md5($banners['id'] . NV_CHECK_SESSION);
 
 ```
+
+## Xóa code thừa trong file themes/my_theme/system/info_die.tpl
+Tìm và xóa đoạn:
+```
+		<!--[if lt IE 9]>
+		<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/html5shiv.js"></script>
+		<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/respond.min.js"></script>
+		<![endif]-->
+```
+
 ## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
 Giải thích:
 - Prefetch:
