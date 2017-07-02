@@ -80,7 +80,7 @@ function nv_error_theme($title, $content, $code)
     nv_info_die($title, $title, $content, $code);
 }
 ```
-Nếu cần tùy biến giao diện lỗi 404 hãy sửa funcion nv_error_theme (Không can thiệp vào function nv_info_die)
+Nếu cần tùy biến giao diện lỗi 404 hãy sửa funcion nv_error_theme bằng cách copy từ nội dung của function nv_info_die  (Không can thiệp vào function nv_info_die)
 ## Thêm chuẩn html5 "Prerender, Prefetch, Preload" (Giảm thời gian tải tài nguyên trực quan)
 Giải thích:
 - Prefetch:
