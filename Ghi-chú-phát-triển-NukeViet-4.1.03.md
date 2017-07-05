@@ -141,3 +141,10 @@ nv_jsonOutput(array(
     'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
 ));
 ```
+
+
+## Thêm mới hàm nv_htmlOutput
+
+Thay ví lúc trước viết die("Noi dung");  hoặc exit("Noi dung");
+
+Nên chuyển sang viết  nv_htmlOutput("Noi dung");
