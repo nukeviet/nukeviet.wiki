@@ -25,6 +25,11 @@ INSERT INTO `nv4_users_field` (`fid`, `field`, `weight`, `field_type`, `field_ch
 (7, 'question', 7, 'textbox', '', '', 'none', '', '', 3, 255, 1, 1, 1, 1, 'input', 'a:2:{s:2:"vi";a:2:{i:0;s:22:"Câu hỏi bảo mật";i:1;s:0:"";}s:2:"en";a:2:{i:0;s:8:"Question";i:1;s:0:"";}}', '', 1);
 
 ```
+## Cấu hình thời gian thành viên chờ để active
+
+```sql
+INSERT INTO `nv4_users_config` (`config`, `content`, `edit_time`) VALUES ('register_active_time', '86400', UNIX_TIMESTAMP());
+```
 
 ## Bật tắt site MAP
 
