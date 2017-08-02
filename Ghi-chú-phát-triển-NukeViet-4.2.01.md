@@ -1,3 +1,14 @@
+# Cập nhật class Upload
+Với các module không nằm trong mặc định, Tìm đến đoạn
+```
+$upload = new NukeViet\Files\Upload
+```
+Thêm xuống duới dòng sau:
+```
+$upload->setLanguage($lang_global);
+```
+Nếu không làm việc này module vẫn chạy, nhưng nếu có lỗi thì ngôn ngữ báo lỗi của phần upload sẽ là tiếng Anh
+
 # Cập nhật chức năng của module quảng cáo
 
 ```sql
