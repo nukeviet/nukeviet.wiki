@@ -16,14 +16,6 @@ while (list ($lang) = $language_query->fetch(3)) {
     // Lấy tất cả các module và module ảo của nó
     $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file = 'news'");
     while (list ($mod, $mod_data) = $mquery->fetch(3)) {
-        try {
-        } catch (PDOException $e) {
-            echo '<pre>';
-            print_r($e);
-            echo '</pre>';
-            die($e->getMessage());
-        }
-
         /* Thêm cấu hình sắp xếp:
          - order_articles = 0: Sắp xếp theo ngày
          - order_articles = 1: Sắp xếp theo số thứ tự
