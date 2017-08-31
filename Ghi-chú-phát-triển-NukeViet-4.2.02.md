@@ -8,6 +8,16 @@ Cần sửa lại thành:
    http_response_code(304);
 ```
 
+Sửa lỗi Breadcrumbs trên PHP 7
+Tìm kiếm đoạn: 
+```php
+sort($array_mod_title, SORT_NUMERIC);
+```
+Thay bằng:
+```php
+krsort($array_mod_title, SORT_NUMERIC);
+```
+
 Thêm tính năng sắp xếp bài viết của news, chạy đoạn code sau để nâng cấp CSDL
 ```php
 // Duyệt tất cả các ngôn ngữ
