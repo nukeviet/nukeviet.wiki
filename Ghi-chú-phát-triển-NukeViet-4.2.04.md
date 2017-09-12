@@ -35,23 +35,27 @@ while (list ($lang) = $language_query->fetch(3)) {
             $db->query("INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $mod . "', 'order_articles', '1')");
         } catch (PDOException $e) {}
 
+        try {
+            $db->query("INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $mod . "', 'frontend_edit_alias', '0')");
+        } catch (PDOException $e) {}
+
+        try {
+            $db->query("INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $mod . "', 'frontend_edit_layout', '1')");
+        } catch (PDOException $e) {}
+
         // Thêm trường weight
         try {
             $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_rows ADD `weight` INT NOT NULL DEFAULT '0' AFTER `status`");
         } catch (PDOException $e) {}
 
         try {
-            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_rows ADD `layout_func` varchar(100) DEFAULT '' AFTER `click_rating`");
+            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_detail ADD `layout_func` varchar(100) DEFAULT '' AFTER `imgposition`");
         } catch (PDOException $e) {}
 
         $cquery = $db->query("SELECT catid FROM " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_cat");
         while (list ($_catid) = $cquery->fetch(3)) {
             try {
                 $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_" . $_catid . " ADD `weight` INT NOT NULL DEFAULT '0' AFTER `status`");
-            } catch (PDOException $e) {}
-
-            try {
-                $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_" . $_catid . "  ADD `layout_func` varchar(100) DEFAULT '' AFTER `click_rating`");
             } catch (PDOException $e) {}
         }
 
