@@ -1,3 +1,33 @@
+## Sửa giao diện module users
+
+themes\default\modules\users\login_form.tpl
+
+Sửa
+
+```html
+<a href="#" onclick="modalShowByObj('#guestReg_{BLOCKID}')">{GLANG.register}</a>
+```
+
+Thành
+
+```html
+<a href="#" onclick="modalShowByObj('#guestReg_{BLOCKID}', 'recaptchareset')">{GLANG.register}</a>
+```
+
+themes\default\js\users.js
+
+Sửa 
+
+```html
+$(a).css("z-index", "1000").datepicker('show');
+```
+
+Thành
+
+```html
+$(a).css("z-index", "9998").datepicker('show');
+```
+
 ## Sửa lại header khi báo lỗi.
 Thay vì viết 
 ```php
