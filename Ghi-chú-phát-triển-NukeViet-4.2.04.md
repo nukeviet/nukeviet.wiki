@@ -1,3 +1,48 @@
+## Cho phép đính kèm, trình soạn thảo ở bình luận
+
+Code cập nhật:
+
+```php
+// Duyệt các ngôn ngữ
+foreach ($global_config['allow_sitelangs'] as $lang) {
+    // Lấy các module có bình luận
+    $sql = "SELECT * FROM " . NV_CONFIG_GLOBALTABLE . " WHERE lang='" . $lang . "' AND config_name IN('activecomm', 'emailcomm', 'adminscomm')";
+    $result = $db->query($sql);
+    $all = $result->fetchAll();
+    $array_modules = array();
+    foreach ($all as $row) {
+        if (!isset($array_modules[$row['module']])) {
+            $array_modules[$row['module']] = 1;
+        } else {
+            $array_modules[$row['module']]++;
+        }
+    }
+
+    foreach ($array_modules as $module_name => $countConfig) {
+        if ($countConfig == 3) {
+            // Thêm cấu hình
+            try {
+                $db->query("INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'allowattachcomm', '0')");
+            } catch (PDOException $e) {
+                trigger_error($e->getMessage());
+            }
+            try {
+                $db->query("INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'alloweditorcomm', '0')");
+            } catch (PDOException $e) {
+                trigger_error($e->getMessage());
+            }
+        }
+    }
+}
+```
+
+Các module khi phát triển nếu dùng chức năng bình luận cần chú ý thêm vào action hai giá trị:
+
+```php
+$sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'allowattachcomm', '0')";
+$sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'alloweditorcomm', '0')";
+```
+
 ## Sửa giao diện module users
 
 themes\default\modules\users\login_form.tpl
