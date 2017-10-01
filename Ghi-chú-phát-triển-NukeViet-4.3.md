@@ -172,3 +172,8 @@ while (list ($lang) = $language_query->fetch(3)) {
 # Sửa code trong các module dùng class Encryption
 Với phiên bản NukeViet 4.3 sắp tới sẽ bỏ hai phương thức của class nukeviet\Encryption:
 aes_encrypt, aes_decrypt Nên nếu bạn còn dùng hãy chuyển nó sang encrypt, decrypt
+
+# Module page: thêm cấu hình chuyển liên kết tĩnh về chữ thường
+```
+INSERT INTO `nv4_vi_page_config` (`config_name`, `config_value`) VALUES ('alias_lower', '1');
+```
