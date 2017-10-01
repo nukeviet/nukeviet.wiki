@@ -1,3 +1,19 @@
+## Module page: config alias auto lower string
+```php
+$language_query = $db->query('SELECT lang FROM ' . $db_config['prefix'] . '_setup_language WHERE setup = 1');
+while (list ($lang) = $language_query->fetch(3)) {
+    // Lấy tất cả các module và module ảo của nó
+    $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file = 'page'");
+    while (list ($mod, $mod_data) = $mquery->fetch(3)) {
+            try {
+                $db->query("INSERT INTO " . $db_config['prefix'] . "_" . $lang. "_" . $mod_data . "_config VALUES 
+('alias_lower', '0')");
+            } catch (PDOException $e) {
+                trigger_error($e->getMessage());
+            }
+    }
+}
+```
 ## Cho phép đính kèm, trình soạn thảo ở bình luận
 
 Code cập nhật:
