@@ -1,3 +1,9 @@
+## Đơn giản hóa cấu hình SSL cho site
+```php
+$db->query("DELETE FROM " . $db_config['prefix'] . "_config WHERE `module` = 'global' AND  `config_name` = 'ssl_https_modules'");
+
+$db->query("UPDATE `nv4_config` SET lang = 'sys', `module` = 'site' WHERE `module` = 'global' AND `config_name` = 'ssl_https'"); 
+```
 ## Module page: config alias auto lower string
 ```php
 $language_query = $db->query('SELECT lang FROM ' . $db_config['prefix'] . '_setup_language WHERE setup = 1');
