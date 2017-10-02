@@ -66,6 +66,21 @@ foreach ($global_config['allow_sitelangs'] as $lang) {
             }
         }
     }
+    // Lấy tất cả các module và module ảo của nó
+    $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file = 'comment'");
+    while (list ($mod, $mod_data) = $mquery->fetch(3)) {
+        $subweight = $db->query("SELECT COUNT(*) FROM " . $db_config['prefix'] . "_" . $lang . "_modfuncs WHERE in_module='" . $mod . "'")->fetchColumn();
+        $subweight++;
+        try {
+            $db->query("INSERT INTO " . $db_config['prefix'] . "_" . $lang . "_modfuncs (
+                func_name, alias, func_custom_name, func_site_title, in_module, show_func, in_submenu, subweight, setting
+            ) VALUES (
+                'down', 'down', 'Down', '', '" . $mod . "', 0, 0, " . $subweight . ", ''
+            )");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+    }
 }
 ```
 
