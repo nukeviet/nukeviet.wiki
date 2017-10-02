@@ -72,8 +72,7 @@ foreach ($global_config['allow_sitelangs'] as $lang) {
 Chạy câu lệnh CSDL:
 
 ```sql
-ALTER TABLE `nv4_vi_comment` ADD `attach_path` VARCHAR(255) NOT NULL DEFAULT '' AFTER `content`;
-ALTER TABLE `nv4_vi_comment` ADD `attach_name` VARCHAR(255) NOT NULL DEFAULT '' AFTER `attach_path`;
+ALTER TABLE `nv4_vi_comment` ADD `attach` VARCHAR(255) NOT NULL DEFAULT '' AFTER `content`;
 ```
 
 Các module khi phát triển nếu dùng chức năng bình luận cần chú ý thêm vào action hai giá trị:
