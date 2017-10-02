@@ -25,6 +25,17 @@ while (list ($lang) = $language_query->fetch(3)) {
 Code cập nhật:
 
 ```php
+if (!is_dir(NV_UPLOADS_REAL_DIR . '/comment')) {
+    $mk = nv_mkdir(NV_UPLOADS_REAL_DIR, 'comment');
+    if ($mk[0] > 0) {
+        try {
+            $db->query("INSERT INTO " . NV_UPLOAD_GLOBALTABLE . "_dir (dirname, time) VALUES ('" . NV_UPLOADS_DIR . "/comment', 0)");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+    }
+}
+
 // Duyệt các ngôn ngữ
 foreach ($global_config['allow_sitelangs'] as $lang) {
     // Lấy các module có bình luận
