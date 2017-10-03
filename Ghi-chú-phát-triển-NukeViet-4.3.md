@@ -97,6 +97,8 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'alloweditorcomm', '0')";
 ```
 
+> Giao diện có nhiều thay đổi nên cần đối chiếu với giao diện mặc định để chỉnh sửa
+
 ## Sửa giao diện module users
 
 themes\default\modules\users\login_form.tpl
