@@ -1,3 +1,37 @@
+## Chức năng đình chỉ hoạt động chuyên mục module news
+
+Code chạy cập nhật
+
+```php
+// Duyệt các ngôn ngữ
+foreach ($global_config['allow_sitelangs'] as $lang) {
+    // Lấy tất cả các module và module ảo của nó
+    $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file = 'news'");
+    while (list ($mod, $mod_data) = $mquery->fetch(3)) {
+        try {
+            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_cat ADD status smallint(4) NOT NULL DEFAULT '1' AFTER groups_view, ADD INDEX status (status)");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+        try {
+            $db->query("UPDATE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_cat SET status=1 WHERE inhome=1");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+        try {
+            $db->query("UPDATE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_cat SET status=2 WHERE inhome=0");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+        try {
+            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_cat DROP inhome");
+        } catch (PDOException $e) {
+            trigger_error($e->getMessage());
+        }
+    }
+}
+```
+
 ## Đơn giản hóa cấu hình SSL cho site
 ```php
 $db->query("DELETE FROM " . $db_config['prefix'] . "_config WHERE `module` = 'global' AND  `config_name` = 'ssl_https_modules'");
