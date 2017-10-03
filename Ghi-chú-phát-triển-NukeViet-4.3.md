@@ -32,6 +32,19 @@ foreach ($global_config['allow_sitelangs'] as $lang) {
 }
 ```
 
+Cập nhật cho các block giao diện: Các block của giao diện nếu lấy dữ liệu từ module news cần tìm các câu lệnh truy vấn vào chuyên mục ví dụ:
+
+```php
+            $sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, inhome, keywords, groups_view FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+```
+Sửa thành
+
+```php
+            $sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, keywords, groups_view, status FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+```
+
+Nếu sử dụng trường inhome ở bảng cat cần chú ý đổi thành status với inhome=1 => status=1; inhome=0 => status=2
+
 ## Đơn giản hóa cấu hình SSL cho site
 ```php
 $db->query("DELETE FROM " . $db_config['prefix'] . "_config WHERE `module` = 'global' AND  `config_name` = 'ssl_https_modules'");
