@@ -1,3 +1,11 @@
+## Hỗ trợ upload file kích thước lớn đến rất lớn
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'upload_chunk_size', '0');
+```
+
+Chạy `nv_save_file_config_global();` để ghi lại file config_global.php
+
 ## Cấu hình module trang chủ khi admin đăng nhập
 ```php
 $db->query("ALTER TABLE `nv4_authors` ADD `main_module` VARCHAR(50) NOT NULL DEFAULT 'siteinfo' AFTER `position`")
