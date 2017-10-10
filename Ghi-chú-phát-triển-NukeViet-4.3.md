@@ -50,6 +50,9 @@ Nếu sử dụng trường inhome ở bảng cat cần chú ý đổi thành st
 $db->query("DELETE FROM " . $db_config['prefix'] . "_config WHERE `module` = 'global' AND  `config_name` = 'ssl_https_modules'");
 
 $db->query("UPDATE `nv4_config` SET lang = 'sys', `module` = 'site' WHERE `module` = 'global' AND `config_name` = 'ssl_https'"); 
+
+$db->query("INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'verify_peer_ssl', '1')");
+$db->query("INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'verify_peer_name_ssl', '1')"); 
 ```
 ## Module page: config alias auto lower string
 ```php
