@@ -1,3 +1,8 @@
+## Cấu hình module trang chủ khi admin đăng nhập
+```php
+$db->query("ALTER TABLE `nv4_authors` ADD `main_module` VARCHAR(50) NOT NULL DEFAULT 'siteinfo' AFTER `position`")
+```
+
 ## Chức năng đình chỉ hoạt động chuyên mục module news
 
 Code chạy cập nhật
