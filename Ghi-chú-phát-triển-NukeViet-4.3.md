@@ -59,6 +59,7 @@ Sửa thành
 Nếu sử dụng trường inhome ở bảng cat cần chú ý đổi thành status với inhome=1 => status=1; inhome=0 => status=2
 
 **Nếu giao diện có file /themes/egov/modules/news/theme.php**
+
 Tìm đến dòng:
 ```php
 if ($global_array_cat[$catid_i]['inhome'] == 1)
