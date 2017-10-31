@@ -1,3 +1,15 @@
+# Sửa CSDL cầu hình
+```sql
+UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'google_client_id'; 
+UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'google_client_secret';
+
+UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'facebook_client_id';
+UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'facebook_client_secret';
+
+UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'config_sso';
+    
+```sql
+
 ## Hỗ trợ upload file kích thước lớn đến rất lớn
 
 ```sql
@@ -286,3 +298,6 @@ while (list ($lang) = $language_query->fetch(3)) {
 # Sửa code trong các module dùng class Encryption
 Với phiên bản NukeViet 4.3 sắp tới sẽ bỏ hai phương thức của class nukeviet\Encryption:
 aes_encrypt, aes_decrypt Nên nếu bạn còn dùng hãy chuyển nó sang encrypt, decrypt
+
+
+    
