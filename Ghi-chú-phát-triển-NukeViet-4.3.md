@@ -8,7 +8,7 @@ UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'g
 
 UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'config_sso';
     
-```sql
+```
 
 ## Hỗ trợ upload file kích thước lớn đến rất lớn
 
