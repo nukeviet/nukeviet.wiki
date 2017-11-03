@@ -18,7 +18,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ## Thêm trường file đính kèm cho news
 
 ```sql
-ALTER TABLE `nv4_vi_news_detail` ADD `files` MEDIUMTEXT NULL AFTER `sourcetext`;
+ALTER TABLE `nv4_vi_news_detail` ADD `files` TEXT NULL AFTER `sourcetext`;
 ```
 
 Chạy `nv_save_file_config_global();` để ghi lại file config_global.php
