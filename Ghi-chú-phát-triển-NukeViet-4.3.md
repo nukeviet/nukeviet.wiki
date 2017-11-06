@@ -1,3 +1,24 @@
+# Cập nhật các block có cấu hình riêng
+
+Lúc trước khi xuất ra HTML, phần cấu hình block thường viết dạng
+
+```html
+<tr>
+    <td>Phần tiêu đề</td>
+    <td>Phần input</td>
+</tr>
+...
+```
+
+Cần sửa lại thành:
+
+```html
+<div class="form-group">
+    <label class="control-label col-sm-6">Phần tiêu đề:</label>
+    <div class="col-sm-18">Phần input</div>
+</div>
+```
+
 # Sửa CSDL cầu hình
 ```sql
 UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'google_client_id'; 
