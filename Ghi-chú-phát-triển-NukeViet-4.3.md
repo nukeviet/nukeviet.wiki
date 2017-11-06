@@ -17,6 +17,7 @@ Cần sửa lại thành:
     <label class="control-label col-sm-6">Phần tiêu đề:</label>
     <div class="col-sm-18">Phần input</div>
 </div>
+...
 ```
 
 # Sửa CSDL cầu hình
