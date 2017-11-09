@@ -326,7 +326,7 @@ while (list ($lang) = $language_query->fetch(3)) {
 Với phiên bản NukeViet 4.3 sắp tới sẽ bỏ hai phương thức của class nukeviet\Encryption:
 aes_encrypt, aes_decrypt Nên nếu bạn còn dùng hãy chuyển nó sang encrypt, decrypt
 
-## Internet censorship in China
+# Internet censorship in China
 Hiện tại trong nhân của hệ thống tích hợp một số tiện ích của Google, Facebook. Trong khi đó Trung Quốc áp dụng chính sách "Cấm cửa" trên môi trường mạng internet. Tất cả các tiện ích online của Google và một số mạng xã hội khác đều bị chặn, Vì vậy những site sử dụng NukeViet đều bị "đơ" khi xem từ IP của TQ.
 Vì vậy, tôi có thêm vào CHINA_CENSORSHIP, sẽ có giá trị true khi country = CN. Khi CHINA_CENSORSHIP == true thì không kết nối với các tiện ích của Google.
 Còn một số thứ liên quan đến Google nữa mà tôi chưa có điều kiện làm. Các bạn tiếp tục nhé.
