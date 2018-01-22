@@ -20,3 +20,25 @@ Sửa lại thành:
     <a title="{TITLE}" href="{LINK}">{TITLE}</a>
 +</h3>
 ```
+
+# Module users:
+
+## Sửa lỗi giao diện block global.login.php và global.user_button.php
+
+Mở themes/ten-theme/modules/users/block.login.tpl và themes/ten-theme/modules/users/block.user_button.tpl tìm những đoạn
+
+```html
+{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js
+```
+
+Hoặc:
+
+```html
+{NV_BASE_SITEURL}themes/default/js/users.js
+```
+
+Thay lại thành
+
+```html
+{NV_BASE_SITEURL}themes/{BLOCK_JS}/js/users.js
+```
