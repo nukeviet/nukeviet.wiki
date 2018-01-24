@@ -42,3 +42,20 @@ Thay lại thành
 ```html
 {NV_BASE_SITEURL}themes/{BLOCK_JS}/js/users.js
 ```
+
+# Giao diện chính
+
+## Xóa google fonts khi thay đổi thiết lập giao diện
+
+Mở themes/ten-themes/config.php tìm
+
+```php
+    $nv_Cache->delMod('settings');
+```
+
+Thêm xuống dưới
+
+```php
+    $gfonts = new NukeViet\Client\Gfonts();
+    $gfonts->destroyAll();
+```
