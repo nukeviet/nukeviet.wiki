@@ -5,6 +5,10 @@ ALTER TABLE `nv4_vi_news_detail` ADD `keywords` VARCHAR(255) NOT NULL DEFAULT ''
 ```
 Nếu site nào quá nhiều bài viết thì cần chạy câu lệnh này trước khi tiến hành nâng cấp.(Trong quá trình nâng cấp sẽ không đăng được bài mới)
 
+**Sửa file**: themes\my_theme\modules\news\detail.tpl
+
+Tìm kiếm {LANG.keywords} thay bằng: {LANG.tags}
+
 ## Internet censorship in China
 Hiện tại trong nhân của hệ thống tích hợp một số tiện ích của Google, Facebook. Trong khi đó Trung Quốc áp dụng chính sách "Cấm cửa" trên môi trường mạng internet. Tất cả các tiện ích online của Google và một số mạng xã hội khác đều bị chặn, Vì vậy những site sử dụng NukeViet đều bị "đơ" khi xem từ IP của TQ.
 Để sử dụng cần kích hoạt plugin china_censorship.php
