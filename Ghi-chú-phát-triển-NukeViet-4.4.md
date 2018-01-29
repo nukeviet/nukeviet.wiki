@@ -1,3 +1,7 @@
+# Ghi chú vào change log cho bản 4.4
+
+- Module users: Fix block login, block user button
+
 # Module page
 Thêm cấu hình số ký tự tiêu đề, giới thiệu, hiển thị ảnh cho global.page.php
 
