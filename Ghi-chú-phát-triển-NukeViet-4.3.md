@@ -1,4 +1,17 @@
-# Cập nhật các block có cấu hình riêng
+# Ghi chú phát triển NukeViet 4.3.01
+## Cập nhật keywords cho module news và các module ảo của nó.
+```mysql
+ALTER TABLE `nv4_vi_news_detail` ADD `keywords` VARCHAR(255) NOT NULL DEFAULT '' AFTER `bodyhtml`; 
+```
+Nếu site nào quá nhiều bài viết thì cần chạy câu lệnh này trước khi tiến hành nâng cấp.(Trong quá trình nâng cấp sẽ không đăng được bài mới)
+
+## Internet censorship in China
+Hiện tại trong nhân của hệ thống tích hợp một số tiện ích của Google, Facebook. Trong khi đó Trung Quốc áp dụng chính sách "Cấm cửa" trên môi trường mạng internet. Tất cả các tiện ích online của Google và một số mạng xã hội khác đều bị chặn, Vì vậy những site sử dụng NukeViet đều bị "đơ" khi xem từ IP của TQ.
+Để sử dụng cần kích hoạt plugin china_censorship.php
+
+# Ghi chú phát triển NukeViet 4.3.00
+
+## Cập nhật các block có cấu hình riêng
 
 Lúc trước khi xuất ra HTML, phần cấu hình block thường viết dạng
 
@@ -20,7 +33,7 @@ Cần sửa lại thành:
 ...
 ```
 
-# Sửa CSDL cầu hình
+## Sửa CSDL cầu hình
 ```sql
 UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'google_client_id'; 
 UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'google_client_secret';
@@ -32,12 +45,12 @@ UPDATE `nv4_config` SET `module` = 'site' WHERE `lang` = 'sys' AND `module` = 'g
     
 ```
 
-## Hỗ trợ upload file kích thước lớn đến rất lớn
+### Hỗ trợ upload file kích thước lớn đến rất lớn
 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'upload_chunk_size', '0');
 ```
-## Thêm trường file đính kèm cho news
+### Thêm trường file đính kèm cho news
 
 ```sql
 ALTER TABLE `nv4_vi_news_detail` ADD `files` TEXT NULL AFTER `sourcetext`;
@@ -45,12 +58,12 @@ ALTER TABLE `nv4_vi_news_detail` ADD `files` TEXT NULL AFTER `sourcetext`;
 
 Chạy `nv_save_file_config_global();` để ghi lại file config_global.php
 
-## Cấu hình module trang chủ khi admin đăng nhập
+### Cấu hình module trang chủ khi admin đăng nhập
 ```php
 $db->query("ALTER TABLE `nv4_authors` ADD `main_module` VARCHAR(50) NOT NULL DEFAULT 'siteinfo' AFTER `position`")
 ```
 
-## Chức năng đình chỉ hoạt động chuyên mục module news
+### Chức năng đình chỉ hoạt động chuyên mục module news
 
 Code chạy cập nhật
 
@@ -108,7 +121,7 @@ Sửa thành:
 if ($global_array_cat[$catid_i]['status'] == 1)
 ```
 
-## Đơn giản hóa cấu hình SSL cho site
+### Đơn giản hóa cấu hình SSL cho site
 ```php
 $db->query("DELETE FROM " . $db_config['prefix'] . "_config WHERE `module` = 'global' AND  `config_name` = 'ssl_https_modules'");
 
@@ -117,7 +130,7 @@ $db->query("UPDATE `nv4_config` SET lang = 'sys', `module` = 'site' WHERE `modul
 $db->query("INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'verify_peer_ssl', '1')");
 $db->query("INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'verify_peer_name_ssl', '1')"); 
 ```
-## Module page: config alias auto lower string
+### Module page: config alias auto lower string
 ```php
 $language_query = $db->query('SELECT lang FROM ' . $db_config['prefix'] . '_setup_language WHERE setup = 1');
 while (list ($lang) = $language_query->fetch(3)) {
@@ -133,7 +146,7 @@ while (list ($lang) = $language_query->fetch(3)) {
     }
 }
 ```
-## Cho phép đính kèm, trình soạn thảo ở bình luận
+### Cho phép đính kèm, trình soạn thảo ở bình luận
 
 Code cập nhật:
 
@@ -212,7 +225,7 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 
 > Giao diện có nhiều thay đổi nên cần đối chiếu với giao diện mặc định để chỉnh sửa
 
-## Sửa giao diện module users
+### Sửa giao diện module users
 
 themes\default\modules\users\login_form.tpl
 
@@ -242,7 +255,7 @@ Thành
 $(a).css("z-index", "9998").datepicker('show');
 ```
 
-## Sửa lại header khi báo lỗi.
+### Sửa lại header khi báo lỗi.
 Thay vì viết 
 ```php
    header('HTTP/1.1 304 Not Modified');
@@ -252,7 +265,7 @@ Cần sửa lại thành:
    http_response_code(304);
 ```
 
-## Sửa lỗi Breadcrumbs trên PHP 7
+### Sửa lỗi Breadcrumbs trên PHP 7
 Tìm kiếm đoạn: 
 ```php
 sort($array_mod_title, SORT_NUMERIC);
@@ -262,7 +275,7 @@ Thay bằng:
 krsort($array_mod_title, SORT_NUMERIC);
 ```
 
-## Thêm tính năng sắp xếp bài viết của news, chạy đoạn code sau để nâng cấp CSDL
+### Thêm tính năng sắp xếp bài viết của news, chạy đoạn code sau để nâng cấp CSDL
 ```php
 // Duyệt tất cả các ngôn ngữ
 $language_query = $db->query('SELECT lang FROM ' . $db_config['prefix'] . '_setup_language WHERE setup = 1');
@@ -322,19 +335,7 @@ while (list ($lang) = $language_query->fetch(3)) {
 ```
 
 
-# Sửa code trong các module dùng class Encryption
+## Sửa code trong các module dùng class Encryption
 Với phiên bản NukeViet 4.3 sắp tới sẽ bỏ hai phương thức của class nukeviet\Encryption:
 aes_encrypt, aes_decrypt Nên nếu bạn còn dùng hãy chuyển nó sang encrypt, decrypt
-
-# Internet censorship in China
-Hiện tại trong nhân của hệ thống tích hợp một số tiện ích của Google, Facebook. Trong khi đó Trung Quốc áp dụng chính sách "Cấm cửa" trên môi trường mạng internet. Tất cả các tiện ích online của Google và một số mạng xã hội khác đều bị chặn, Vì vậy những site sử dụng NukeViet đều bị "đơ" khi xem từ IP của TQ.
-Vì vậy, tôi có thêm vào CHINA_CENSORSHIP, sẽ có giá trị true khi country = CN. Khi CHINA_CENSORSHIP == true thì không kết nối với các tiện ích của Google.
-Còn một số thứ liên quan đến Google nữa mà tôi chưa có điều kiện làm. Các bạn tiếp tục nhé.
-
-Tất cả các code có liên quan đến việc kết nối với các tiện ích của Google, Facebook cần cho vào trong khu vực:
-```php
-if (!defined('CHINA_CENSORSHIP')) {
-...
-}
-```
     
