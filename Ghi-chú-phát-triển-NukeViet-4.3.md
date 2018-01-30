@@ -4,6 +4,7 @@
 
 ```sql
 ALTER TABLE `nv4_language_file` CHANGE `langtype` `langtype` VARCHAR(50) NOT NULL DEFAULT 'lang_module';
+ALTER TABLE `nv4_language` ADD `langtype` VARCHAR(50) NOT NULL DEFAULT 'lang_module' AFTER `idfile`;
 ```
 
 ## Cập nhật keywords cho module news và các module ảo của nó.
