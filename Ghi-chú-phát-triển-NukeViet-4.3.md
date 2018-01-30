@@ -1,4 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.01
+
+## Phần quản lý ngôn ngữ giao diện
+
+```sql
+ALTER TABLE `nv4_language_file` CHANGE `langtype` `langtype` VARCHAR(50) NOT NULL DEFAULT 'lang_module';
+```
+
 ## Cập nhật keywords cho module news và các module ảo của nó.
 ```mysql
 ALTER TABLE `nv4_vi_news_detail` ADD `keywords` VARCHAR(255) NOT NULL DEFAULT '' AFTER `bodyhtml`; 
