@@ -7,6 +7,8 @@ ALTER TABLE `nv4_language_file` CHANGE `langtype` `langtype` VARCHAR(50) NOT NUL
 ALTER TABLE `nv4_language` ADD `langtype` VARCHAR(50) NOT NULL DEFAULT 'lang_module' AFTER `idfile`;
 ```
 
+Chạy cập nhật các trường langtype bảng nv4_language_file sang cho bảng nv4_language
+
 ## Cập nhật keywords cho module news và các module ảo của nó.
 ```mysql
 ALTER TABLE `nv4_vi_news_detail` ADD `keywords` VARCHAR(255) NOT NULL DEFAULT '' AFTER `bodyhtml`; 
