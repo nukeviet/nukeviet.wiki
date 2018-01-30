@@ -2,6 +2,7 @@
 ## Cập nhật keywords cho module news và các module ảo của nó.
 ```mysql
 ALTER TABLE `nv4_vi_news_detail` ADD `keywords` VARCHAR(255) NOT NULL DEFAULT '' AFTER `bodyhtml`; 
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'keywords_tag', '1');
 ```
 Nếu site nào quá nhiều bài viết thì cần chạy câu lệnh này trước khi tiến hành nâng cấp.(Trong quá trình nâng cấp sẽ không đăng được bài mới)
 
