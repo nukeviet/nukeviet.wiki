@@ -1,3 +1,11 @@
+# Ghi chú phát triển NukeViet 4.3.02
+
+## Chức năng xem trước giao diện
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', NULL);
+```
+
 # Ghi chú phát triển NukeViet 4.3.01
 
 ## Phần quản lý ngôn ngữ giao diện
