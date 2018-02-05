@@ -3,7 +3,7 @@
 ## Chức năng xem trước giao diện
 
 ```sql
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', NULL);
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', '');
 ```
 
 # Ghi chú phát triển NukeViet 4.3.01
