@@ -6,7 +6,7 @@
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', '');
 ```
 **Sửa giao diện để xem được số lượt share facebook:**
-Sửa file: /themes/989me/modules/news/detail.tpl
+Sửa file: /themes/my_theme/modules/news/detail.tpl
 
 Tìm đến dòng
 ```html
