@@ -6,9 +6,8 @@
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', '');
 ```
 **Sửa giao diện để xem được số lượt share facebook:**
-Sửa file: /themes/my_theme/modules/news/detail.tpl
 
-Tìm đến dòng
+Sửa file: /themes/my_theme/modules/news/detail.tpl Tìm đến dòng
 ```html
 <div class="fb-like" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true">&nbsp;</div>
 ```
@@ -17,7 +16,17 @@ Sửa thành
 ```html
 <div class="fb-like" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="false">&nbsp;</div>
 <div class="fb-share-button"  data-href="{SELFURL}" data-layout="button_count" data-size="small"></div>					
+```
 
+**Sửa menu bootstrap **
+file themes/my_theme/modules/menu/global.bootstrap.tpl Tìm đến đoạn
+```html
+<li {TOP_MENU.current} rol="presentation">
+```
+
+Sửa thành
+```html
+<li {TOP_MENU.current} role="presentation">
 ```
 
 # Ghi chú phát triển NukeViet 4.3.01
