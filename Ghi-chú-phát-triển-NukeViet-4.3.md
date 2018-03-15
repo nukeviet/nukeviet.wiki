@@ -4,7 +4,7 @@
 
 ```sql
 RENAME TABLE `nv4_banip` TO `nv4_ips`;
-ALTER TABLE `nv4_ips` ADD `type` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `id`;
+ALTER TABLE `nv4_ips` ADD `type` tinyint(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `id`;
 ```
 
 ### Chức năng xem trước giao diện
