@@ -1,6 +1,13 @@
 # Ghi chú phát triển NukeViet 4.3.02
 
-## Chức năng xem trước giao diện
+### 
+
+```sql
+RENAME TABLE `nv4_banip` TO `nv4_ips`;
+ALTER TABLE `nv4_ips` ADD `type` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `id`;
+```
+
+### Chức năng xem trước giao diện
 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'preview_theme', '');
