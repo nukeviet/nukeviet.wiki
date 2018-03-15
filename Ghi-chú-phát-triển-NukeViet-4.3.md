@@ -1,6 +1,6 @@
 # Ghi chú phát triển NukeViet 4.3.02
 
-### 
+### Chức năng cấu hình IP ngoại trừ kiểm tra Flood
 
 ```sql
 RENAME TABLE `nv4_banip` TO `nv4_ips`;
