@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.02
 
+### Chức năng bật debug lỗi
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'define', 'nv_debug', '0');
+```
+
 ### Chức năng cấu hình IP ngoại trừ kiểm tra Flood
 
 ```sql
