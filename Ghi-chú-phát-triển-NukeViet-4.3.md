@@ -3,7 +3,7 @@
 ### Lưu lại thời gian xác nhận email của thành viên
 
 ```sql
-ALTER TABLE `nv4_users` ADD `email_verification_time` INT(11) NOT NULL DEFAULT '0' COMMENT '-2: Admin kích hoạt, -1 không cần kích hoạt, 0: Chưa xác minh, > 0 thời gian xác minh' AFTER `safekey`;
+ALTER TABLE `nv4_users` ADD `email_verification_time` INT(11) NOT NULL DEFAULT '-1' COMMENT '-3: Tài khoản sys, -2: Admin kích hoạt, -1 không cần kích hoạt, 0: Chưa xác minh, > 0 thời gian xác minh' AFTER `safekey`;
 ```
 
 > Chú ý module users có thể ảo hóa
