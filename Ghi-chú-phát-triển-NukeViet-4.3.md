@@ -12,6 +12,26 @@ Bổ sung luôn cấu hình nội dung thông báo vào CSDL (chạy try catch v
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'bodytext', '');
 ```
 
+Các giao diện nếu có tùy biến module contact cần sửa như sau: Mở form.tpl tìm
+
+```html
+        <div class="form-group">
+            <label><input type="checkbox" name="sendcopy" value="1" checked="checked" /><span>{LANG.sendcopy}</span></label>
+        </div>
+```
+
+Thêm lên trên:
+
+```html
+        <!-- BEGIN: sendcopy -->
+```
+
+Thêm xuống dưới:
+
+```html
+        <!-- END: sendcopy -->
+```
+
 ### Lưu lại thời gian xác nhận email của thành viên
 
 ```sql
