@@ -32,6 +32,8 @@ Thêm xuống dưới:
         <!-- END: sendcopy -->
 ```
 
+Nếu không thêm thì vẫn hoạt động bình thường, chỉ có điều tắt và bật phần gửi bản sao trong quản trị ngoài site vẫn hiển thị
+
 ### Lưu lại thời gian xác nhận email của thành viên
 
 ```sql
