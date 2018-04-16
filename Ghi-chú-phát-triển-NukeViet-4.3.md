@@ -1,5 +1,17 @@
 # Ghi chú phát triển NukeViet 4.3.02
 
+### Cấu hình đối tượng được gửi bản sao email liên hệ
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'sendcopymode', '0');
+```
+
+Bổ sung luôn cấu hình nội dung thông báo vào CSDL (chạy try catch và không quan tâm tới kết quả)
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'bodytext', '');
+```
+
 ### Lưu lại thời gian xác nhận email của thành viên
 
 ```sql
