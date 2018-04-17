@@ -1,4 +1,16 @@
 # Ghi chú phát triển NukeViet 4.3.02
+
+### Sửa lỗi lỗi url khi hết thời gian đăng nhập load không đúng.
+Tìm trong file: themes/my_theme/js/main.js
+Tìm: 
+```js
+window.location.href = location.reload()
+```
+Thay bằng: 
+```js
+location.reload();
+```
+
 ### Cấu hình giao diện cho từng quản trị
 ```sql
 ALTER TABLE `nv4_authors` ADD `admin_theme` VARCHAR(100) NOT NULL DEFAULT '' AFTER `main_module`; 
