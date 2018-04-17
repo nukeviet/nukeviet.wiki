@@ -1,4 +1,8 @@
 # Ghi chú phát triển NukeViet 4.3.02
+### Cấu hình giao diện cho từng quản trị
+```sql
+ALTER TABLE `nv4_authors` ADD `admin_theme` VARCHAR(100) NOT NULL DEFAULT '' AFTER `main_module`; 
+```
 
 ### Cấu hình đối tượng được gửi bản sao email liên hệ
 
