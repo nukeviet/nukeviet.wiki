@@ -1,5 +1,30 @@
+### Module comment ###
+Thêm tính năng ctrl + enter để phản hồi nội dung.
+
+Thêm cấu hình cho tất cả các module có dùng chức năng comment 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'allowautolink', '1');
+```
+
+Nếu giao diện có file themes/my_theme/js/comment.js
+Kiểm tra ở cuối file này nếu chưa có đoạn sau thì cần thêm vào:
+```js
+    // ctrl + enter post comment    
+    var data = $('#formcomment form').data();
+    if (data.editor) {
+        CKEDITOR.instances['commentcontent'].on('key', function(event) {
+            if (event.data.keyCode === 1114125) {
+                $('#buttoncontent').click();
+            }
+        });
+    } else {
+        $('#commentcontent').on("keydown", function(e) {
+            if (e.ctrlKey && e.keyCode == 13) {
+                $('#buttoncontent').click();
+            }
+        });
+
+    }
 ```
 ### Đối tượng được phép sử dụng chức năng gửi bản sao này cho tôi (contact)
 
