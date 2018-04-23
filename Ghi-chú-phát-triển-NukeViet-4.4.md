@@ -1,3 +1,6 @@
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'allowautolink', '1');
+```
 ### Đối tượng được phép sử dụng chức năng gửi bản sao này cho tôi (contact)
 
 ```sql
