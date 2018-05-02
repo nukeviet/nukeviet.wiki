@@ -42,11 +42,6 @@ Kiểm tra ở cuối file này nếu chưa có đoạn sau thì cần thêm và
 
     }
 ```
-### Đối tượng được phép sử dụng chức năng gửi bản sao này cho tôi (contact)
-
-```sql
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'sendcopy_mode', '2');
-```
 
 ### Ghi chú vào change log cho bản 4.4
 
