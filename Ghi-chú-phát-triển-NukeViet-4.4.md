@@ -1,3 +1,19 @@
+### Module news ###
+
+Sửa themes/ten-theme/modules/news/search.tpl
+
+Tìm
+
+```html
+			<h3><a href="{LINK}" title="{TITLEROW}" {TARGET_BLANK}>{TITLEROW}</a></h3>
+```
+
+Thay thành
+
+```html
+			<h3><a href="{LINK}" title="{TITLE}" {TARGET_BLANK}>{TITLEROW}</a></h3>
+```
+
 ### Module comment ###
 Thêm tính năng ctrl + enter để phản hồi nội dung.
 
