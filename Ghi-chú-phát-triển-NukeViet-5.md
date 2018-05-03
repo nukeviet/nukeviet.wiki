@@ -7,4 +7,7 @@ ALTER TABLE `nv4_plugin`
     ADD `plugin_module_all` TINYINT(1) NOT NULL DEFAULT '0' AFTER `plugin_module_name`;
 ALTER TABLE nv4_plugin DROP INDEX plugin_file;
 ALTER TABLE nv4_plugin ADD UNIQUE plugin (plugin_file, plugin_module_name);
+
+UPDATE nv4_plugin SET plugin_area='get_qr_code' WHERE plugin_file='qrcode.php';
+UPDATE nv4_plugin SET plugin_area='change_site_buffer' WHERE plugin_file='cdn_js_css_image.php';
 ```
