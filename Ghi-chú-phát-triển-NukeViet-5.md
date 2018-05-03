@@ -11,3 +11,5 @@ ALTER TABLE nv4_plugin ADD UNIQUE plugin (plugin_file, plugin_module_name);
 UPDATE nv4_plugin SET plugin_area='get_qr_code' WHERE plugin_file='qrcode.php';
 UPDATE nv4_plugin SET plugin_area='change_site_buffer' WHERE plugin_file='cdn_js_css_image.php';
 ```
+
+Đối với các plugin viết ngoài hệ thống cần tra danh sách hook index để cập nhật lại `plugin_area` phù hợp
