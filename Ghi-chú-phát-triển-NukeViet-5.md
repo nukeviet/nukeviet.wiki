@@ -8,6 +8,8 @@ ALTER TABLE `nv4_plugin`
 ALTER TABLE nv4_plugin DROP INDEX plugin_file;
 ALTER TABLE nv4_plugin ADD UNIQUE plugin (plugin_file, plugin_module_name);
 
+ALTER TABLE `nv4_plugin` ADD `hook_module` VARCHAR(50) NOT NULL DEFAULT '' AFTER `plugin_module_file`;
+
 UPDATE nv4_plugin SET plugin_area='get_qr_code' WHERE plugin_file='qrcode.php';
 UPDATE nv4_plugin SET plugin_area='change_site_buffer' WHERE plugin_file='cdn_js_css_image.php';
 ```
