@@ -1,6 +1,14 @@
 ## API
 
 ```sql
+CREATE TABLE nv4_authors_api_role (
+  role_id smallint(4) NOT NULL AUTO_INCREMENT,
+  role_title varchar(250) NOT NULL DEFAULT '',
+  role_description text NOT NULL,
+  role_data text NOT NULL,
+  PRIMARY KEY (role_id)
+) ENGINE=MyISAM;
+
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_api_access', '0');
 ```
 
