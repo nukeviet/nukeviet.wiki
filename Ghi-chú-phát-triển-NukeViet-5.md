@@ -1,3 +1,9 @@
+## API
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_api_access', '0');
+```
+
 ## Cập nhật plugin
 
 ```sql
