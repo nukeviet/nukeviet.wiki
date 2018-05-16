@@ -6,6 +6,8 @@ CREATE TABLE nv4_authors_api_role (
   role_title varchar(250) NOT NULL DEFAULT '',
   role_description text NOT NULL,
   role_data text NOT NULL,
+  addtime int(11) NOT NULL DEFAULT '0',
+  edittime int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (role_id)
 ) ENGINE=MyISAM;
 
