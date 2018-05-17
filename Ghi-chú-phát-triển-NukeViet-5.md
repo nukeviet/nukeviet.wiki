@@ -1,6 +1,9 @@
 ## API
 
 ```sql
+
+ALTER TABLE `nv4_authors` CHANGE `admin_id` `admin_id` INT(11) UNSIGNED NOT NULL;
+
 CREATE TABLE nv4_authors_api_role (
   role_id smallint(4) NOT NULL AUTO_INCREMENT,
   role_title varchar(250) NOT NULL DEFAULT '',
