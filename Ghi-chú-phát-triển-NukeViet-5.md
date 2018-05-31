@@ -1,3 +1,19 @@
+## Đổi tên các module phục vụ autoload 
+
+Đổi 
+
+```php
+require_once NV_ROOTDIR . '/modules/comment/comment.php';
+```
+
+Thành
+
+```php
+require_once NV_ROOTDIR . '/modules/Comment/comment.php';
+```
+
+Tìm với từ khóa `/modulefile` để đặt lại tên.
+
 ## API
 
 ```sql
