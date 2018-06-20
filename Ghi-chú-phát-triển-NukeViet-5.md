@@ -1,5 +1,13 @@
 ## Cập nhật phần siteinfo.php, notification.php
 
+Xóa bỏ các phần 
+
+```php
+$lang_siteinfo = nv_get_lang_module($mod);
+```
+
+Thay cách gọi lang $lang_siteinfo bằng lang mới
+
 ## Đổi tên các module phục vụ autoload 
 
 Đổi 
