@@ -1,3 +1,5 @@
+## Cập nhật phần siteinfo.php, notification.php
+
 ## Đổi tên các module phục vụ autoload 
 
 Đổi 
