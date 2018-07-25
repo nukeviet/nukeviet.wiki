@@ -3,6 +3,7 @@
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-ini
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-user-safemode
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-quote-comment
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-search-sys-logs
 
 ## Cập nhật phần siteinfo.php, notification.php
 
