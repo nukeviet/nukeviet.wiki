@@ -5,6 +5,7 @@
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-quote-comment
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-search-sys-logs
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-news-attach-file
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-banners-link
 
 ## Cập nhật phần siteinfo.php, notification.php
 
@@ -67,18 +68,4 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ## Cập nhật plugin
 
 ```sql
-ALTER TABLE `nv4_plugin` CHANGE `plugin_area` `plugin_area` VARCHAR(50) NOT NULL DEFAULT '';
-ALTER TABLE `nv4_plugin` 
-    ADD `plugin_module_name` VARCHAR(50) NOT NULL DEFAULT '' AFTER `plugin_area`, 
-    ADD `plugin_module_file` VARCHAR(50) NOT NULL DEFAULT '' AFTER `plugin_module_name`;
-ALTER TABLE nv4_plugin DROP INDEX plugin_file;
-ALTER TABLE nv4_plugin ADD UNIQUE plugin (plugin_file, plugin_module_name);
-
-ALTER TABLE `nv4_plugin` ADD `hook_module` VARCHAR(50) NOT NULL DEFAULT '' AFTER `plugin_module_file`;
-
-UPDATE nv4_plugin SET plugin_area='get_qr_code' WHERE plugin_file='qrcode.php';
-UPDATE nv4_plugin SET plugin_area='change_site_buffer' WHERE plugin_file='cdn_js_css_image.php';
-```
-
-- Đối với các plugin viết ngoài hệ thống cần tra danh sách hook index để cập nhật lại `plugin_area` phù hợp
-- Scan thư mục includes/plugin xóa hết các file `.ini`
+ALTER TABLE `nv4_plugin` CHANGE `plugin_area` `
