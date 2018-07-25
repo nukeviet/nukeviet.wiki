@@ -4,6 +4,7 @@
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-user-safemode
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-quote-comment
 - https://github.com/hoaquynhtim99/nukeviet/tree/fix-search-sys-logs
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-news-attach-file
 
 ## Cập nhật phần siteinfo.php, notification.php
 
