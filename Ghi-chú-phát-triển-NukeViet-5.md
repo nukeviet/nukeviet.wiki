@@ -1,11 +1,11 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-ini
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-user-safemode
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-quote-comment
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-search-sys-logs
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-news-attach-file
-- https://github.com/hoaquynhtim99/nukeviet/tree/fix-banners-link
+- https://github.com/nukeviet/nukeviet/pull/2694
+- https://github.com/nukeviet/nukeviet/pull/2695
+- https://github.com/nukeviet/nukeviet/pull/2697
+- https://github.com/nukeviet/nukeviet/pull/2700
+- https://github.com/nukeviet/nukeviet/pull/2701
+- https://github.com/nukeviet/nukeviet/pull/2698
 
 ## Cập nhật phần siteinfo.php, notification.php
 
