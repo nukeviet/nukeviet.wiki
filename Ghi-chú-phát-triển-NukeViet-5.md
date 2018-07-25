@@ -1,3 +1,9 @@
+## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
+
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-ini
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-user-safemode
+- https://github.com/hoaquynhtim99/nukeviet/tree/fix-quote-comment
+
 ## Cập nhật phần siteinfo.php, notification.php
 
 Xóa bỏ các phần 
