@@ -6,6 +6,7 @@
 - https://github.com/nukeviet/nukeviet/pull/2700
 - https://github.com/nukeviet/nukeviet/pull/2701
 - https://github.com/nukeviet/nukeviet/pull/2698
+- https://github.com/nukeviet/nukeviet/pull/2702
 
 ## Cập nhật phần siteinfo.php, notification.php
 
