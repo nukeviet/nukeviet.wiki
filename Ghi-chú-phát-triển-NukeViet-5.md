@@ -1,12 +1,6 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- https://github.com/nukeviet/nukeviet/pull/2694
-- https://github.com/nukeviet/nukeviet/pull/2695
-- https://github.com/nukeviet/nukeviet/pull/2697
-- https://github.com/nukeviet/nukeviet/pull/2700
-- https://github.com/nukeviet/nukeviet/pull/2701
-- https://github.com/nukeviet/nukeviet/pull/2698
-- https://github.com/nukeviet/nukeviet/pull/2702
+- https://github.com/nukeviet/nukeviet/pull/2707
 
 ## Cập nhật phần siteinfo.php, notification.php
 
