@@ -13,3 +13,7 @@
 
 **Dành cho người quản lý**
 * [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
+
+**Các tài liệu khác**
+* [[ Tạo gói cập nhật cho các module | Tạo-gói-cập-nhật-cho-các-module ]]
+* [ Hướng dẫn nâng cấp module và giao diện ](https://github.com/nukeviet/update/wiki)
