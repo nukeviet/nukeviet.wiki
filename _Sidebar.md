@@ -7,7 +7,9 @@
 * [Tài liệu lập trình NukeViet 5](https://wiki.nukeviet.vn/technical_manual5)
 
 **Các ghi chú phát triển**
-  * [[ NukeViet 5 | Ghi-chú-phát-triển-NukeViet-5 ]]
-  * [[ NukeViet 4.4 | Ghi-chú-phát-triển-NukeViet-4.4 ]]
-  * [[ NukeViet 4.3 | Ghi-chú-phát-triển-NukeViet-4.3 ]]
+* [[ NukeViet 5 | Ghi-chú-phát-triển-NukeViet-5 ]]
+* [[ NukeViet 4.4 | Ghi-chú-phát-triển-NukeViet-4.4 ]]
+* [[ NukeViet 4.3 | Ghi-chú-phát-triển-NukeViet-4.3 ]]
 
+**Dành cho người quản lý**
+* [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
