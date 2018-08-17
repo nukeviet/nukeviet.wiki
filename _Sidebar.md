@@ -2,8 +2,9 @@
 * [wiki.nukeviet.vn](https://wiki.nukeviet.vn/ "Thư viện tài liệu mở của NukeViet")
 
 **Làm việc với NukeViet 5**
-* [[ Cấu trúc kho code | Cấu-trúc-kho-code-NukeViet-5 ]]
+* [Cấu trúc kho code](https://wiki.nukeviet.vn/codex:directory-structure)
 * [Thiết lập hệ thống auto test](https://wiki.nukeviet.vn/codex:auto-test)
+* [Tài liệu lập trình NukeViet 5](https://wiki.nukeviet.vn/technical_manual5)
 
 **Các ghi chú phát triển**
   * [[ NukeViet 5 | Ghi-chú-phát-triển-NukeViet-5 ]]
