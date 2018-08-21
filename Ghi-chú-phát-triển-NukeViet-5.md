@@ -3,6 +3,10 @@
 - https://github.com/nukeviet/nukeviet/pull/2707
 - https://github.com/nukeviet/nukeviet/pull/2713
 
+## Thêm trường icon bảng nv5_authors_module
+
+Thêm trường icon, có unique, chạy cập nhật các module có sẵn
+
 ## Cập nhật phần siteinfo.php, notification.php
 
 Xóa bỏ các phần 
