@@ -3,7 +3,7 @@
 - https://github.com/nukeviet/nukeviet/pull/2707
 - https://github.com/nukeviet/nukeviet/pull/2713
 
-## Thêm trường icon bảng nv5_authors_module
+## Thêm trường icon bảng nv5_authors_module, nv5_vi_modules
 
 Thêm trường icon, có unique, chạy cập nhật các module có sẵn
 
