@@ -3,6 +3,8 @@
 - https://github.com/nukeviet/nukeviet/pull/2707
 - https://github.com/nukeviet/nukeviet/pull/2713
 
+Cấu hình mặc định captcha cao 48px
+
 ## Kiểm tra langkey sau khi xóa giao diện admin_default cũ
 
 ```
