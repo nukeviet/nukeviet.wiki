@@ -2,6 +2,7 @@
 
 - https://github.com/nukeviet/nukeviet/pull/2707
 - https://github.com/nukeviet/nukeviet/pull/2713
+- https://github.com/nukeviet/nukeviet/pull/2715
 
 Cấu hình mặc định captcha cao 48px
 
