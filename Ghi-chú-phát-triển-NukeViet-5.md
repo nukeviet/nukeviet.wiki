@@ -3,6 +3,12 @@
 - https://github.com/nukeviet/nukeviet/pull/2707
 - https://github.com/nukeviet/nukeviet/pull/2713
 
+## Kiểm tra langkey sau khi xóa giao diện admin_default cũ
+
+```
+adminlogininfo
+```
+
 ## Thêm trường icon bảng nv5_authors_module, nv5_vi_modules
 
 Thêm trường icon, có unique, chạy cập nhật các module có sẵn
