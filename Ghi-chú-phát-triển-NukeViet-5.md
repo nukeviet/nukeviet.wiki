@@ -2,6 +2,12 @@
 
 - Hết
 
+## Cấu hình giao diện cho từng tài khoản quản trị
+
+```sql
+ALTER TABLE `nv5_authors` ADD `config_theme` TEXT NOT NULL COMMENT 'Các thiết lập cho giao diện' AFTER `admin_theme`;
+```
+
 Cấu hình mặc định captcha cao 48px
 
 ## Kiểm tra langkey sau khi xóa giao diện admin_default cũ
