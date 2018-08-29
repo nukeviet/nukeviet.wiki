@@ -1,6 +1,7 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- Hết
+- https://github.com/nukeviet/nukeviet/pull/2717
+- https://github.com/nukeviet/nukeviet/pull/2715
 
 ## Cấu hình giao diện cho từng tài khoản quản trị
 
