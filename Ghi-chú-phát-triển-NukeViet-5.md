@@ -3,6 +3,12 @@
 - https://github.com/nukeviet/nukeviet/pull/2717
 - https://github.com/nukeviet/nukeviet/pull/2715
 
+## Hệ thống thông báo
+
+```sql
+ALTER TABLE `nv5_notification` ADD `is_new` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1' COMMENT 'Mới gửi đến' AFTER `view`;
+```
+
 ## Cấu hình giao diện cho từng tài khoản quản trị
 
 ```sql
