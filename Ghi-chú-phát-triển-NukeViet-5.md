@@ -1,6 +1,7 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- Hết
+- https://github.com/nukeviet/nukeviet/pull/2727
+- https://github.com/nukeviet/nukeviet/pull/2729
 
 ## Hệ thống thông báo
 
