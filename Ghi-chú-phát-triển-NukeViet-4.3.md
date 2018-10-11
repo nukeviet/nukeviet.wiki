@@ -2,6 +2,8 @@
 
 Đối với các module có tùy chỉnh Ckeditor phần upload cần chú ý response text phải là json https://ckeditor.com/docs/ckeditor4/latest/guide/dev_file_upload.html#response-file-uploaded-successfully
 
+Viết tool cập nhật site cần chạy nv_rewrite_change để build lại .htaccess do thay đổi site map
+
 # Ghi chú phát triển NukeViet 4.3.02
 
 ### Sửa lỗi lỗi url khi hết thời gian đăng nhập load không đúng.
