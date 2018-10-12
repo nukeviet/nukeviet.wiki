@@ -2,6 +2,7 @@
 
 - https://github.com/nukeviet/nukeviet/pull/2727
 - https://github.com/nukeviet/nukeviet/pull/2729
+- https://github.com/nukeviet/nukeviet/pull/2733
 
 ## Hệ thống thông báo
 
