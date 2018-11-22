@@ -1,3 +1,13 @@
+# Ghi chú phát triển NukeViet 4.3.05
+
+## Chức năng kiểm duyệt chỉnh sửa thông tin thành viên
+
+```php
+$sql_create_module[] = "INSERT IGNORE INTO " . $db_config['prefix'] . "_" . $module_data . "_config (config, content, edit_time) VALUES ('active_editinfo_censor', '0', " . NV_CURRENTTIME . ")";
+```
+
+> Chú ý: Users có thể ảo hóa
+
 # Ghi chú phát triển NukeViet 4.3.04
 
 Đối với các module có tùy chỉnh Ckeditor phần upload cần chú ý response text phải là json https://ckeditor.com/docs/ckeditor4/latest/guide/dev_file_upload.html#response-file-uploaded-successfully
