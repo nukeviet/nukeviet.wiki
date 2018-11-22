@@ -6,6 +6,16 @@
 $sql_create_module[] = "INSERT IGNORE INTO " . $db_config['prefix'] . "_" . $module_data . "_config (config, content, edit_time) VALUES ('active_editinfo_censor', '0', " . NV_CURRENTTIME . ")";
 ```
 
+```sql
+CREATE TABLE IF NOT EXISTS nv4_users_edit (
+    userid mediumint(8) unsigned NOT NULL,
+    lastedit int(11) unsigned NOT NULL DEFAULT '0',
+    info_basic text NOT NULL,
+    info_custom text NOT NULL,
+    PRIMARY KEY (userid)
+) ENGINE=MyISAM;
+```
+
 > Chú ý: Users có thể ảo hóa
 
 # Ghi chú phát triển NukeViet 4.3.04
