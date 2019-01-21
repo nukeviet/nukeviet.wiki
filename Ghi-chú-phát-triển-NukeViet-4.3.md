@@ -1,5 +1,26 @@
 # Ghi chú phát triển NukeViet 4.3.05
 
+## Sửa lỗi tùy biến dữ liệu đối với trường dữ liệu trình soạn thảo
+
+> Lưu ý: Cần sửa vào giao diện, nếu bạn có tùy biến dữ liệu trình soạn thảo mới cần làm, nếu không có thể bỏ qua để việc update được đơn giản.
+
+Nếu giao diện của bạn tồn tại file themes/ten_theme/js/users.js mở lên tìm
+
+```js
+function reg_validForm(a) {
+```
+
+Thêm xuống dưới
+
+```js
+    // Xử lý các trình soạn thảo
+    if (typeof CKEDITOR != "undefined") {
+        for (var instanceName in CKEDITOR.instances) {
+            $('#' + instanceName).val(CKEDITOR.instances[instanceName].getData());
+        }
+    }
+```
+
 ## Chức năng kiểm duyệt chỉnh sửa thông tin thành viên
 
 ```php
