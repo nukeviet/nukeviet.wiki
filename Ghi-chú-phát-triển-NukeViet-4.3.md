@@ -1,5 +1,40 @@
 # Ghi chú phát triển NukeViet 4.3.05
 
+## Xỏa bỏ tích hợp web Google+
+Tìm trong giao diện các file sau:
+1. themes/my_theme/modules/news/detail.tpl
+2. themes/my_theme/modules/page/main.tpl
+3. themes/mobile_my_theme/modules/news/detail.tpl
+để xóa bỏ đoạn: 
+```
+<div class="g-plusone" data-size="medium"></div>
+```
+
+Tìm trong giao diện các file sau:
+1. /themes/my_theme/js/main.js
+2. /themes/mobile_my_theme/js/main.js
+để xóa bỏ đoạn: 
+```
+0 < $(".g-plusone").length && (window.___gcfg = {
+        lang: nv_lang_data
+    }, function() {
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.async = !0;
+        a.src = "//apis.google.com/js/plusone.js";
+        var b = document.getElementsByTagName("script")[0];
+        b.parentNode.insertBefore(a, b);
+    }());
+```
+
+Chạy các câu lệnh SQL sau:
+```
+DROP TABLE nv4_googleplus;
+ALTER TABLE `nv4_vi_news_detail` DROP `gid`;
+ALTER TABLE `nv4_vi_page` DROP `gid`;
+```
+> Chú ý: news, page có thể ảo hóa
+
 ## Sửa lỗi tùy biến dữ liệu đối với trường dữ liệu trình soạn thảo
 
 > Lưu ý: Cần sửa vào giao diện, nếu bạn có tùy biến dữ liệu trình soạn thảo mới cần làm, nếu không có thể bỏ qua để việc update được đơn giản.
