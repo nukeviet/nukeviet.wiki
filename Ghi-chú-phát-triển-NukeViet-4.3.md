@@ -30,6 +30,7 @@ Tìm trong giao diện các file sau:
 Chạy các câu lệnh SQL sau:
 ```
 DROP TABLE nv4_googleplus;
+ALTER TABLE `nv4_vi_modules` DROP `gid`;
 ALTER TABLE `nv4_vi_news_detail` DROP `gid`;
 ALTER TABLE `nv4_vi_page` DROP `gid`;
 ```
