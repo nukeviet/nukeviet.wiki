@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.05
 
+## Tùy chỉnh kiểu lặp lại của cronjobs
+
+```sql
+ALTER TABLE `nv4_cronjobs` ADD `inter_val_type` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT '0: Lặp lại sau thời điểm bắt đầu thực tế, 1:lặp lại sau thời điểm bắt đầu trong CSDL' AFTER `inter_val`;
+```
+
 ## Xỏa bỏ tích hợp web Google+
 Tìm trong giao diện các file sau:
 1. themes/my_theme/modules/news/detail.tpl
