@@ -108,3 +108,42 @@ Thêm xuống dưới
     $gfonts = new NukeViet\Client\Gfonts();
     $gfonts->destroyAll();
 ```
+
+### Cập nhật Ckeditor ###
+- Truy cập https://ckeditor.com/cke4/builder
+- Chọn nút Upload build-config.js từ file /assets/editors/ckeditor/build-config.js
+- Kéo xuống cuối chọn nút Download CKEditor 4.x.y (Dùng tùy chọn Optimized để file có dung lượng ít nhất)
+- Xóa vợi các file không cần thiết trước khi copy đè vào thư mục /assets/editors, sử dụng https://www.autoitscript.com/site/autoit/downloads/
+```
+DirRemove(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\samples", 1)
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\CHANGES.md")
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\skins\moono\readme.md")
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\config.js")
+
+$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.css")
+While 1
+  $sFileName = FileFindNextFile($hSearch)
+  ; If there is no more file matching the search.
+  If @error Then ExitLoop
+   if $sFileName<> "github.css" then
+	 FileDelete ( @ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\"&$sFileName)
+   EndIf
+WEnd
+
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.png")
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.jpg")
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\*.md")
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\LICENSE")
+
+$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\*.js")
+While 1
+  $sFileName = FileFindNextFile($hSearch)
+  ; If there is no more file matching the search.
+  If @error Then ExitLoop
+   if $sFileName<> "vi.js" AND $sFileName<> "fr.js" AND $sFileName<> "en.js"  then
+	 FileDelete ( @ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\"&$sFileName)
+   EndIf
+WEnd
+
+FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\*.txt")
+``
