@@ -6,6 +6,8 @@
 ALTER TABLE `nv4_users` ADD active_obj varchar(50) NOT NULL DEFAULT '' COMMENT 'SYSTEM, EMAIL, OAUTH:xxxx, quản trị kích hoạt thì lưu userid' AFTER `email_verification_time`;
 ```
 
+> Lưu ý: Module users có thể ảo hóa.
+
 # Ghi chú phát triển NukeViet 4.3.05
 
 ## Tùy chỉnh kiểu lặp lại của cronjobs
