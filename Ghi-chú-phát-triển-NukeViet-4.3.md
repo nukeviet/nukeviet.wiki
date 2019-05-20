@@ -1,5 +1,9 @@
 # Ghi chú phát triển NukeViet 4.3.06
 
+## Gỡ bỏ Google MAP API
+
+Nếu ứng dụng (giao diện, module, block...) của bạn có dùng `$global_config['googleMapsAPI']` bạn cần thay lại thành API Key cố định của bạn. Biến này đã bị loại khỏi NukeViet 4.3.06
+
 ## Lưu lại đối tượng kích hoạt tài khoản
 
 ```sql
