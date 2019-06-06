@@ -4,6 +4,7 @@
 - https://github.com/nukeviet/nukeviet/pull/2794
 - https://github.com/nukeviet/nukeviet/pull/2800
 - https://github.com/nukeviet/nukeviet/pull/2809
+- https://github.com/nukeviet/nukeviet/pull/2810
 
 ## Hệ thống thông báo
 
