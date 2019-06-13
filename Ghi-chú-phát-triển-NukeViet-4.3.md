@@ -1,5 +1,13 @@
 # Ghi chú phát triển NukeViet 4.3.06
 
+## Hỗ trợ chuyển hướng bài viết khi đổi chuyên mục module news
+
+```sql 
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'identify_cat_change', '0');
+```
+
+> Chú ý ảo hóa và đa ngôn ngữ
+
 ## Gỡ bỏ Google MAP API
 
 Nếu ứng dụng (giao diện, module, block...) của bạn có dùng `$global_config['googleMapsAPI']` bạn cần thay lại thành API Key cố định của bạn. Biến này đã bị loại khỏi NukeViet 4.3.06.
