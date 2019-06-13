@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.06
 
+## Chuyển timestamp sang UNIX timestamp
+
+```php
+$db->query("UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value = '" . NV_CURRENTTIME . "' WHERE lang = 'sys' AND module = 'global' AND config_name = 'timestamp'");
+```
+
 ## Hỗ trợ chuyển hướng bài viết khi đổi chuyên mục module news
 
 ```sql 
