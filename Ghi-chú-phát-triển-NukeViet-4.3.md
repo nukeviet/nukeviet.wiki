@@ -1,5 +1,12 @@
 # Ghi chú phát triển NukeViet 4.3.06
 
+## CORS Settings
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'cors_restrict_domains', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'cors_valid_domains', '');
+```
+
 ## Chuyển timestamp sang UNIX timestamp
 
 ```php
