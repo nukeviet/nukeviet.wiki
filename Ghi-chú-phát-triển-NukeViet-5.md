@@ -1,7 +1,5 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- https://github.com/nukeviet/nukeviet/pull/2798
-- https://github.com/nukeviet/nukeviet/pull/2794
 - https://github.com/nukeviet/nukeviet/pull/2800
 - https://github.com/nukeviet/nukeviet/pull/2809
 - https://github.com/nukeviet/nukeviet/pull/2810
