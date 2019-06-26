@@ -1,3 +1,11 @@
+# Ghi chú phát triển NukeViet 4.3.07
+
+## Bật tắt tiện ích kiểm tra, thống kê đường dẫn đến site
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'referer_blocker', '1');
+```
+
 # Ghi chú phát triển NukeViet 4.3.06
 
 ## CORS Settings
