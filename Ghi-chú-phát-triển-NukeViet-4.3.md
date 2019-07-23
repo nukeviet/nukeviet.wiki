@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.07
 
+## Sửa banners
+
+```sql
+ALTER TABLE nv4_banners_click CHANGE click_ip click_ip VARCHAR(46) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL;
+```
+
 ## Bật tắt tiện ích kiểm tra, thống kê đường dẫn đến site
 
 ```sql
