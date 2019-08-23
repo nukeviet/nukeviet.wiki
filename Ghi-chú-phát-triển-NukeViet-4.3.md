@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.07
 
+## Ghi nhận thời gian tham gia nhóm thành viên
+
+```sql
+ALTER TABLE `nv4_users_groups_users` ADD `time_requested` INT(11) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Thời gian yêu cầu tham gia' AFTER `data`, ADD `time_approved` INT(11) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Thời gian duyệt yêu cầu tham gia' AFTER `time_requested`;
+```
+
 ## Sửa banners
 
 ```sql
