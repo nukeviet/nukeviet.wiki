@@ -10,7 +10,7 @@ ALTER TABLE `nv4_users_groups_users` ADD `time_requested` INT(11) UNSIGNED NOT N
 
 ```sql
 ALTER TABLE nv4_banners_click CHANGE click_ip click_ip VARCHAR(46) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL;
-ALTER TABLE nv4_banners_click ADD id INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (id);
+ALTER TABLE nv4_banners_click ADD id INT(11) unsigned NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (id);
 ```
 
 ## Bật tắt tiện ích kiểm tra, thống kê đường dẫn đến site
