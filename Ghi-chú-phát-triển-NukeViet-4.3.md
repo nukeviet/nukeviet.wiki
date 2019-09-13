@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.07
 
+## Sửa lỗi module users trên MySQL 8
+
+```sql
+ALTER TABLE `nv4_users_field` CHANGE `system` `is_system` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0';
+```
+
 ## Ghi nhận thời gian tham gia nhóm thành viên
 
 ```sql
