@@ -4,6 +4,10 @@
 
 Vào phần Công cụ SEO => Quản lý Meta-Tags (/admin/index.php?language=vi&nv=seotools&op=metatags) xóa các meta robots, googlebot, msnbot
 
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'private_site', '0');
+```
+
 # Ghi chú phát triển NukeViet 4.3.07
 
 ## Sửa lỗi module users trên MySQL 8
