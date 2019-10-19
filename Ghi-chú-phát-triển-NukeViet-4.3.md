@@ -1,3 +1,9 @@
+# Ghi chú phát triển NukeViet 4.3.08
+
+### Cập nhật phần quản lý metatags
+
+Vào phần Công cụ SEO => Quản lý Meta-Tags (/admin/index.php?language=vi&nv=seotools&op=metatags) xóa các meta robots, googlebot, msnbot
+
 # Ghi chú phát triển NukeViet 4.3.07
 
 ## Sửa lỗi module users trên MySQL 8
