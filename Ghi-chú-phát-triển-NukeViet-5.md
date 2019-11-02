@@ -7,6 +7,7 @@
 - https://github.com/nukeviet/nukeviet/pull/2848
 - https://github.com/nukeviet/nukeviet/pull/2864
 - https://github.com/nukeviet/nukeviet/pull/2860
+- https://github.com/nukeviet/nukeviet/pull/2869
 
 ## Hệ thống thông báo
 
