@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.08
 
+### Ghi lại thời điểm sửa thông tin tài khoản lần cuối
+
+```sql
+ALTER TABLE `nv4_users` ADD `last_update` INT(11) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Thời điểm cập nhật thông tin lần cuối' AFTER `last_openid`;
+```
+
 ### Cập nhật phần quản lý metatags
 
 Vào phần Công cụ SEO => Quản lý Meta-Tags (/admin/index.php?language=vi&nv=seotools&op=metatags) xóa các meta robots, googlebot, msnbot
