@@ -6,6 +6,8 @@
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'user_allowed_theme', '');
 ```
 
+> Lưu ý: Nhiều ngôn ngữ
+
 ### Ghi lại thời điểm sửa thông tin tài khoản lần cuối
 
 ```sql
