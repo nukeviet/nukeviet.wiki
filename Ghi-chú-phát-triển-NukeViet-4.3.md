@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.08
 
+### Chức năng cấu hình các giao diện người dùng ngoài site 
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'user_allowed_theme', '');
+```
+
 ### Ghi lại thời điểm sửa thông tin tài khoản lần cuối
 
 ```sql
