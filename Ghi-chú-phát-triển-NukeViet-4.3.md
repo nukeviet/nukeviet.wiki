@@ -1,3 +1,11 @@
+# Ghi chú phát triển NukeViet 4.3.09
+
+### Chức năng thông báo
+
+```sql
+ALTER TABLE `nv4_notification` CHANGE `send_to` `send_to` VARCHAR(250) NOT NULL DEFAULT '' COMMENT 'danh sách id người nhận, phân cách bởi dấu phảy';
+```
+
 # Ghi chú phát triển NukeViet 4.3.08
 
 ### Chức năng cấu hình các giao diện người dùng ngoài site 
