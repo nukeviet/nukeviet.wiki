@@ -4,6 +4,7 @@
 
 ```sql
 ALTER TABLE `nv4_notification` CHANGE `send_to` `send_to` VARCHAR(250) NOT NULL DEFAULT '' COMMENT 'danh sách id người nhận, phân cách bởi dấu phảy';
+ALTER TABLE `nv4_notification` ADD INDEX `send_to` (`send_to`);
 ```
 
 # Ghi chú phát triển NukeViet 4.3.08
