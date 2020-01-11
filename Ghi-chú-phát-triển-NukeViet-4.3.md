@@ -1,5 +1,12 @@
 # Ghi chú phát triển NukeViet 4.3.09
 
+### Xác thực bằng google, facebook khi login admin
+
+```
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_2step_opt', 'code');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_2step_default', 'code');
+```
+
 ### Chức năng thông báo
 
 ```sql
