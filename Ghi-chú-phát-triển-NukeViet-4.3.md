@@ -15,14 +15,15 @@ ADD pre_last_agent varchar(255) DEFAULT '' AFTER pre_last_ip;
 ALTER TABLE `nv4_authors` CHANGE `admin_id` `admin_id` INT(11) UNSIGNED NOT NULL;
 
 CREATE TABLE nv4_authors_oauth (
+  id mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
   admin_id int(11) unsigned NOT NULL COMMENT 'ID của quản trị',
-  oauth_server varchar(100) NOT NULL COMMENT 'Eg: facebook, google...',
-  oauth_uid varchar(50) NOT NULL COMMENT 'ID duy nhất',
+  oauth_server varchar(50) NOT NULL COMMENT 'Eg: facebook, google...',
+  oauth_uid varchar(50) NOT NULL COMMENT 'ID duy nhất ứng với server',
   oauth_email varchar(50) NOT NULL COMMENT 'Email',
   addtime int(11) unsigned NOT NULL DEFAULT '0',
-  KEY admin_id (admin_id),
-  KEY oauth_email (oauth_email),
-  PRIMARY KEY (oauth_uid)
+  PRIMARY KEY (id),
+  UNIQUE KEY admin_id (admin_id, oauth_server, oauth_uid),
+  KEY oauth_email (oauth_email)
 ) ENGINE=MyISAM COMMENT 'Bảng lưu xác thực 2 bước từ oauth của admin';
 ```
 
