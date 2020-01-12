@@ -13,6 +13,17 @@ ADD pre_last_ip varchar(45) DEFAULT '' AFTER pre_last_login,
 ADD pre_last_agent varchar(255) DEFAULT '' AFTER pre_last_ip;
 
 ALTER TABLE `nv4_authors` CHANGE `admin_id` `admin_id` INT(11) UNSIGNED NOT NULL;
+
+CREATE TABLE nv4_authors_oauth (
+  admin_id int(11) unsigned NOT NULL COMMENT 'ID của quản trị',
+  oauth_server varchar(100) NOT NULL COMMENT 'Eg: facebook, google...',
+  oauth_uid varchar(50) NOT NULL COMMENT 'ID duy nhất',
+  oauth_email varchar(50) NOT NULL COMMENT 'Email',
+  addtime int(11) unsigned NOT NULL DEFAULT '0',
+  KEY admin_id (admin_id),
+  KEY oauth_email (oauth_email),
+  PRIMARY KEY (oauth_uid)
+) ENGINE=MyISAM COMMENT 'Bảng lưu xác thực 2 bước từ oauth của admin';
 ```
 
 ### Chức năng thông báo
