@@ -11,6 +11,8 @@ ADD pre_check_num varchar(40) NOT NULL DEFAULT '' AFTER susp_reason,
 ADD pre_last_login int(11) unsigned NOT NULL DEFAULT '0' AFTER pre_check_num,
 ADD pre_last_ip varchar(45) DEFAULT '' AFTER pre_last_login,
 ADD pre_last_agent varchar(255) DEFAULT '' AFTER pre_last_ip;
+
+ALTER TABLE `nv4_authors` CHANGE `admin_id` `admin_id` INT(11) UNSIGNED NOT NULL;
 ```
 
 ### Chức năng thông báo
