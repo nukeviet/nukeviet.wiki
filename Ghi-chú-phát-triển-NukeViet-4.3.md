@@ -33,6 +33,7 @@ CREATE TABLE nv4_authors_oauth (
 ALTER TABLE `nv4_notification` CHANGE `send_to` `send_to` VARCHAR(250) NOT NULL DEFAULT '' COMMENT 'danh sách id người nhận, phân cách bởi dấu phảy';
 ALTER TABLE `nv4_notification` ADD INDEX `send_to` (`send_to`);
 ALTER TABLE `nv4_notification` ADD `admin_view_allowed` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Cấp quản trị được xem: 0,1,2' AFTER `id`, ADD INDEX `admin_view_allowed` (`admin_view_allowed`);
+ALTER TABLE `nv4_notification` ADD `logic_mode` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT '0: Cấp trên xem được cấp dưới, 1: chỉ cấp hoặc người được chỉ định' AFTER `admin_view_allowed`, ADD INDEX `logic_mode` (`logic_mode`);
 UPDATE `nv4_notification` SET `send_to`='' WHERE `send_to`=0;
 ```
 
