@@ -1,13 +1,6 @@
 ## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
 
-- https://github.com/nukeviet/nukeviet/pull/2878
-- https://github.com/nukeviet/nukeviet/pull/2880
-- https://github.com/nukeviet/nukeviet/pull/2881
-- https://github.com/nukeviet/nukeviet/pull/2882
-- https://github.com/nukeviet/nukeviet/pull/2887
-- https://github.com/nukeviet/nukeviet/pull/2893
-- https://github.com/nukeviet/nukeviet/pull/2898
-- https://github.com/nukeviet/nukeviet/pull/2901
+Hết!
 
 ## Hệ thống thông báo
 
