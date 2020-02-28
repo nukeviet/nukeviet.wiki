@@ -1,5 +1,11 @@
 # Ghi chú phát triển NukeViet 4.3.09
 
+### Thay đổi múi giờ
+
+```sql
+UPDATE `nv4_config` SET `config_value`='Asia/Ho_Chi_Minh' WHERE `config_name`='Asia/Saigon' AND `lang`='sys' AND `module`='site';
+```
+
 ### Xác thực bằng google, facebook khi login admin
 
 ```sql
