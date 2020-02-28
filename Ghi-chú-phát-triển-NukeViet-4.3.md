@@ -3,7 +3,7 @@
 ### Thay đổi múi giờ
 
 ```sql
-UPDATE `nv4_config` SET `config_value`='Asia/Ho_Chi_Minh' WHERE `config_name`='Asia/Saigon' AND `lang`='sys' AND `module`='site';
+UPDATE `nv4_config` SET `config_value`='Asia/Ho_Chi_Minh' WHERE `config_value`='Asia/Saigon' AND `lang`='sys' AND `module`='site' AND `config_name`='statistics_timezone';
 ```
 
 ### Xác thực bằng google, facebook khi login admin
