@@ -4,6 +4,7 @@
 
 ```sql
 ALTER TABLE `nv4_vi_comment` CHANGE `post_ip` `post_ip` VARCHAR(39) NOT NULL DEFAULT '';
+ALTER TABLE `nv4_vi_contact_send` CHANGE `sender_ip` `sender_ip` VARCHAR(39) NOT NULL DEFAULT '';
 ```
 
 ### Module news ###
