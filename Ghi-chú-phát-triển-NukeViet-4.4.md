@@ -1,3 +1,11 @@
+## Phát triển 4.4.00
+
+### Mở giới hạn trường dữ liệu cho IPv6
+
+```sql
+ALTER TABLE `nv4_vi_comment` CHANGE `post_ip` `post_ip` VARCHAR(39) NOT NULL DEFAULT '';
+```
+
 ### Module news ###
 
 Sửa themes/ten-theme/modules/news/search.tpl
