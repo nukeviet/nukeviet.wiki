@@ -1,5 +1,11 @@
 ## Phát triển 4.4.00
 
+### Upload file vượt quá cấu hình của PHP
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'nv_overflow_size', '0');
+```
+
 ### Mở giới hạn trường dữ liệu cho IPv6
 
 ```sql
