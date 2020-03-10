@@ -1,5 +1,16 @@
 ## Phát triển 4.4.00
 
+### Cấu hình gửi mail
+
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'sender_name', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'sender_email', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'reply_name', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'reply_email', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'force_sender', '0');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'force_reply', '0');
+```
+
 ### Upload file vượt quá cấu hình của PHP
 
 ```sql
