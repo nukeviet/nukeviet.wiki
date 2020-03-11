@@ -9,6 +9,7 @@ INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'reply_email', '');
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'force_sender', '0');
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'force_reply', '0');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'notify_email_error', '0');
 ```
 
 ### Upload file vượt quá cấu hình của PHP
