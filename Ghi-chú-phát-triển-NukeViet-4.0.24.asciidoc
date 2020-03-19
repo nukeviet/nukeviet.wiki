@@ -5,6 +5,7 @@ NukeViet 4.0.24 chỉ chạy được từ PHP >5.4. (Nếu bạn có ép nó xu
 ```
 ALTER TABLE `nv4_vi_blocks_groups` ADD `act` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1' AFTER `active`;
 ALTER TABLE `nv4_vi_contact_department` ADD `address` VARCHAR(255) NOT NULL AFTER `email`;
+ALTER TABLE `nv4_vi_contact_department` ADD `image` VARCHAR(255) NOT NULL DEFAULT '' AFTER `alias`;
 ```
 
 ## Nâng cấp files:
