@@ -1,5 +1,9 @@
 ## Phát triển 4.4.00
 
+### Gỡ bỏ hỗ trợ quảng cáo Flash trong banner
+
+- Viết tool cập nhật hết các khối quảng cáo trong bảng `nv4_banners_plans` trường `uploadtype`, bỏ đi giá trị `flash`
+
 ### Cấu hình gửi mail
 
 ```sql
