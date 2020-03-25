@@ -27,6 +27,8 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ```sql
 ALTER TABLE `nv4_vi_comment` CHANGE `post_ip` `post_ip` VARCHAR(39) NOT NULL DEFAULT '';
 ALTER TABLE `nv4_vi_contact_send` CHANGE `sender_ip` `sender_ip` VARCHAR(39) NOT NULL DEFAULT '';
+
+ALTER TABLE `nv4_ips` CHANGE `ip` `ip` VARCHAR(39) NOT NULL DEFAULT '';
 ```
 
 ### Module news ###
