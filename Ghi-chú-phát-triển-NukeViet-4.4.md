@@ -1,5 +1,9 @@
 ## Phát triển 4.4.00
 
+### Thay đổi khác:
+
+- Viết tool cập nhật xóa các file config_ini.xxx trong thư mục data/config để hệ thống ghi lại lúc cần thiết
+
 ### Gỡ bỏ hỗ trợ quảng cáo Flash trong banner
 
 - Viết tool cập nhật hết các khối quảng cáo trong bảng `nv4_banners_plans` trường `uploadtype`, bỏ đi giá trị `flash`
