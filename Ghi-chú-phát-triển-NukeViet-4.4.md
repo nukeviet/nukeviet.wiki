@@ -34,6 +34,9 @@ ALTER TABLE `nv4_vi_contact_send` CHANGE `sender_ip` `sender_ip` VARCHAR(39) NOT
 
 ALTER TABLE `nv4_ips` CHANGE `ip` `ip` VARCHAR(39) NOT NULL DEFAULT '';
 ALTER TABLE `nv4_ips` CHANGE `mask` `mask` TINYINT(4) UNSIGNED NOT NULL DEFAULT '0';
+
+ALTER TABLE `nv4_authors_config` CHANGE `keyname` `keyname` VARCHAR(39) NOT NULL DEFAULT '';
+ALTER TABLE `nv4_authors_config` CHANGE `mask` `mask` TINYINT(4) UNSIGNED NOT NULL DEFAULT '0';
 ```
 
 ### Module news ###
