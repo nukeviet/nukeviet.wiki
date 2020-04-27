@@ -1,5 +1,13 @@
 ## Phát triển 4.4.00
 
+### Thêm cấu hình tài khoản
+
+```php
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'site', 'max_user_admin', 0)";
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'site', 'max_user_number', 0)";
+$sql_create_table[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'users_special', '0')";
+```
+
 ### Thay đổi khác:
 
 - Viết tool cập nhật xóa các file config_ini.xxx trong thư mục data/config để hệ thống ghi lại lúc cần thiết
