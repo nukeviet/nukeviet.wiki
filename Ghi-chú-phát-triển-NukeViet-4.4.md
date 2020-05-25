@@ -1,3 +1,11 @@
+## Phát triển 4.4.01
+
+### Chức năng cấu hình quyền xem danh sách tài khoản trong quản trị
+
+- Cần viết tool cập nhật lại `access_admin` trong bảng `nv4_users_config` để thêm cái `access_viewlist` bằng 1 nếu không thì không xem được danh sách thành viên
+
+Lưu ý module users có thể ảo hóa
+
 ## Phát triển 4.4.00
 
 ### Thêm cấu hình tài khoản
