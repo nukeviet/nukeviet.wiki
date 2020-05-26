@@ -10,7 +10,7 @@ foreach ($array_sitelang as $lang) {
     $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file='users'");
     while (list ($mod, $mod_data) = $mquery->fetch(3)) {
         $sql = "SELECT content FROM " . $db_config['prefix'] . "_" . $mod_data . "_config WHERE config='access_admin'";
-        $access_admin = $db->query($sql)->fetch();
+        $access_admin = $db->query($sql)->fetchColumn();
         if (!empty($access_admin)) {
             $access_admin = (array) unserialize($access_admin);
             if (!isset($access_admin['access_viewlist'])) {
