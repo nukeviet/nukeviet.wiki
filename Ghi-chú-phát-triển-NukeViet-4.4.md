@@ -4,6 +4,31 @@
 
 - Cần viết tool cập nhật lại `access_admin` trong bảng `nv4_users_config` để thêm cái `access_viewlist` bằng 1 nếu không thì không xem được danh sách thành viên
 
+```php
+foreach ($array_sitelang as $lang) {
+    // Lấy tất cả các module và module ảo của nó
+    $mquery = $db->query("SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $lang . "_modules WHERE module_file='users'");
+    while (list ($mod, $mod_data) = $mquery->fetch(3)) {
+        $sql = "SELECT content FROM " . $db_config['prefix'] . "_" . $mod_data . "_config WHERE config='access_admin'";
+        $access_admin = $db->query($sql)->fetch();
+        if (!empty($access_admin)) {
+            $access_admin = (array) unserialize($access_admin);
+            if (!isset($access_admin['access_viewlist'])) {
+                $access_admin['access_viewlist'] = [
+                    1 => 1,
+                    2 => 1,
+                    3 => 1
+                ];
+                $access_admin = serialize($access_admin);
+
+                $sql = "UPDATE " . $db_config['prefix'] . "_" . $mod_data . "_config SET content=" . $db->quote($access_admin) . " WHERE config='access_admin'";
+                $db->query($sql);
+            }
+        }
+    }
+}
+```
+
 Lưu ý module users có thể ảo hóa
 
 ## Phát triển 4.4.00
