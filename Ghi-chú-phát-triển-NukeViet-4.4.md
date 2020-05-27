@@ -1,5 +1,11 @@
 ## Phát triển 4.4.01
 
+### Cập nhật users
+
+```sql
+ALTER TABLE `nv4_users_reg` ADD `idsite` MEDIUMINT NOT NULL DEFAULT '0' AFTER `openid_info`, ADD INDEX (`idsite`);
+```
+
 ### Chức năng cấu hình quyền xem danh sách tài khoản trong quản trị
 
 - Cần viết tool cập nhật lại `access_admin` trong bảng `nv4_users_config` để thêm cái `access_viewlist` bằng 1 nếu không thì không xem được danh sách thành viên
