@@ -3,12 +3,21 @@
 ### Thêm một số cấu hình an ninh
 
 ```sql
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'valid_cross_domains', '');
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'valid_cross_adminip', '');
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'valid_cross_siteip', '');
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_block_link', '1');
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_admin_block', '1');
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_site_block', '1');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_restrict', '1');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_valid_domains', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_valid_ips', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crossadmin_restrict', '1');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crossadmin_valid_domains', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crossadmin_valid_ips', '');
+
+UPDATE `nv4_config` SET config_value=(SELECT `config_value` FROM nv4_config WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_restrict_domains') WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'crosssite_restrict';
+UPDATE `nv4_config` SET config_value=(SELECT `config_value` FROM nv4_config WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_restrict_domains') WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'crossadmin_restrict';
+
+UPDATE `nv4_config` SET config_value=(SELECT `config_value` FROM nv4_config WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_valid_domains') WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'crosssite_valid_domains';
+UPDATE `nv4_config` SET config_value=(SELECT `config_value` FROM nv4_config WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_valid_domains') WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'crossadmin_valid_domains';
+
+DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_restrict_domains';
+DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'cors_valid_domains';
 ```
 
 ### Query sửa lỗi khi cập nhật lên 4.4.00
