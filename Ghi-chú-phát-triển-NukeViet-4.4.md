@@ -1,5 +1,13 @@
 ## Phát triển 4.4.01
 
+### Thêm một số cấu hình an ninh
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_valid_domains', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_post_block', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_block', '1');
+```
+
 ### Query sửa lỗi khi cập nhật lên 4.4.00
 
 ```sql
