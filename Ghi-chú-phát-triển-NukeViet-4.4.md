@@ -20,7 +20,7 @@ UPDATE nv4_config SET config_value='mail' WHERE config_name='mailer_mode' AND la
 ### Cập nhật users
 
 ```sql
-ALTER TABLE `nv4_users_reg` ADD `idsite` MEDIUMINT NOT NULL DEFAULT '0' AFTER `openid_info`, ADD INDEX (`idsite`);
+ALTER TABLE `nv4_users_reg` ADD `idsite` mediumint(8) unsigned NOT NULL DEFAULT '0' AFTER `openid_info`, ADD INDEX (`idsite`);
 ```
 
 ### Chức năng cấu hình quyền xem danh sách tài khoản trong quản trị
