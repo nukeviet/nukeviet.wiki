@@ -4,7 +4,7 @@
 
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'domains_restrict', '1');
-INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'domains_whitelist', '');
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'domains_whitelist', '["youtube.com","www.youtube.com","google.com","www.google.com","drive.google.com"]');
 
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_restrict', '1');
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_valid_domains', '');
