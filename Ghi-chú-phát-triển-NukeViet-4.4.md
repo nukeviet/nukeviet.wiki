@@ -3,6 +3,7 @@
 ### Thêm một số cấu hình an ninh
 
 ```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'domains_restrict', '1');
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'domains_whitelist', '');
 
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'crosssite_restrict', '1');
