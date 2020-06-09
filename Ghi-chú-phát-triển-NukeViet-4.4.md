@@ -26,7 +26,7 @@ DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_
 ### Query sửa lỗi khi cập nhật lên 4.4.00
 
 ```sql
-UPDATE nv4_config SET config_value='mail' WHERE config_name='mailer_mode' AND lang='sys' AND module='site';
+UPDATE nv4_config SET config_value='mail' WHERE config_name='mailer_mode' AND lang='sys' AND module='site' AND config_value='';
 ```
 
 ### Cập nhật users
