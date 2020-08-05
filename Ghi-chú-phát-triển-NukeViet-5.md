@@ -2,6 +2,12 @@
 
 Hết!
 
+### Bật tắt Log Remote API 
+
+```sql
+INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_api_log', '1');
+```
+
 ## Hệ thống thông báo
 
 ```sql
