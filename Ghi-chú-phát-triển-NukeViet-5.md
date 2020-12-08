@@ -2,6 +2,10 @@
 
 Hết!
 
+```
+ALTER TABLE `nv5_emailtemplates` ADD `is_selftemplate` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT '1 thì không dùng template của giao diện, 0 thì dùng' AFTER `is_disabled`;
+```
+
 ### Bật tắt Log Remote API 
 
 ```sql
