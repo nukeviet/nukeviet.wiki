@@ -1,3 +1,13 @@
+## Phát triển 4.4.03
+
+### Thêm cấu hình login oauth
+
+```sql
+INSERT IGNORE INTO `nv4_users_config` (`config`, `content`, `edit_time`) VALUES ('auto_assign_oauthuser', '0', '0');
+```
+
+> Users có thể ảo hóa
+
 ## Phát triển 4.4.01
 
 ### Thêm một số cấu hình an ninh
