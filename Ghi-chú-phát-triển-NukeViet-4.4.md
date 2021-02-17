@@ -1,5 +1,9 @@
 ## Phát triển 4.4.03
 
+### Chỉnh sửa giao diện news
+
+https://github.com/nukeviet/nukeviet/pull/3027/files
+
 ### Thêm cấu hình login oauth
 
 ```sql
