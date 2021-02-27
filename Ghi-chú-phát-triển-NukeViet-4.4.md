@@ -1,5 +1,11 @@
 ## Phát triển 4.4.03
 
+### Chức năng đánh dấu đã xử lý module contact
+
+```sql
+ALTER TABLE `nv4_vi_contact_send` ADD `is_processed` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' AFTER `is_reply`, ADD `processed_by` INT(11) UNSIGNED NOT NULL DEFAULT '0' AFTER `is_processed`, ADD `processed_time` INT(11) UNSIGNED NOT NULL DEFAULT '0' AFTER `processed_by`;
+```
+
 ### Chỉnh sửa giao diện news
 
 https://github.com/nukeviet/nukeviet/pull/3027/files
