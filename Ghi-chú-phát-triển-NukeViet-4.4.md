@@ -1,5 +1,11 @@
 ## Phát triển 4.4.03
 
+### Chức năng thành viên chỉnh bình chọn một lần
+
+```sql
+ALTER TABLE `nv4_vi_voting` ADD `vote_one` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT '0 cho phép vote nhiều lần 1 cho phép vote 1 lần' AFTER `act`;
+```
+
 ### Chức năng đánh dấu đã xử lý module contact
 
 ```sql
