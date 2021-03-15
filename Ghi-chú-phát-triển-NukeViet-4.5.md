@@ -17,8 +17,6 @@ CREATE TABLE nv4_authors_api_credential (
   KEY admin_id (admin_id)
 ) ENGINE=MyISAM;
 
-ALTER TABLE `nv4_authors` CHANGE `admin_id` `admin_id` INT(11) UNSIGNED NOT NULL;
-
 CREATE TABLE nv4_authors_api_role (
   role_id smallint(4) NOT NULL AUTO_INCREMENT,
   role_title varchar(250) NOT NULL DEFAULT '',
@@ -30,6 +28,7 @@ CREATE TABLE nv4_authors_api_role (
 ) ENGINE=MyISAM;
 
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_api_access', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'remote_api_log', '1');
 ```
 
 ### Chức năng thành viên chỉnh bình chọn một lần
