@@ -1,5 +1,11 @@
 ## Phát triển 4.5.00
 
+### Cho phép Origin = null làm việc với phương thức POST
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'allow_null_origin', '0');
+```
+
 ### API
 
 ```sql
