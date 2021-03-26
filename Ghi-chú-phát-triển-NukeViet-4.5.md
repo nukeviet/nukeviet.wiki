@@ -1,6 +1,6 @@
 ## Phát triển 4.5.00
 
-### Cập nhật giao diện [#3066](https://github.com/nukeviet/nukeviet/pull/3066)
+### Cập nhật giao diện [#3066](https://github.com/nukeviet/nukeviet/commit/43f3219a1877df0ca8100e1652aa99977516dcb8)
 
 **themes/tên_theme/theme.php**
 Tìm:
