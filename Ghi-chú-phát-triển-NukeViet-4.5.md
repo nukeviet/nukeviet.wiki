@@ -1,5 +1,32 @@
 ## Phát triển 4.5.00
 
+### Cập nhật giao diện
+
+**themes/tên_theme/theme.php**
+Tìm:
+```php
+if (! defined('NV_SYSTEM') or ! defined('NV_MAINFILE')) {
+    die('Stop!!!');
+}
+```
+Thêm xuống dưới:
+```php
+
+$theme_config = [
+    'pagination' => [
+        // Nếu dùng bootstrap 3: 'pagination'
+        // Nếu dùng bootstrap 4/5: 'pagination justify-content-center'
+        'ul_class' => 'pagination',
+        // Nếu dùng bootstrap 3: '',
+        // Nếu dùng bootstrap 4/5: 'page-item'
+        'li_class' => '',
+        // Nếu dùng bootstrap 3: '',
+        // Nếu dùng bootstrap 4/5: 'page-link'
+        'a_class' => ''
+    ]
+];
+```
+
 ### Cho phép Origin = null làm việc với phương thức POST
 
 ```sql
