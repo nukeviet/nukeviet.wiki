@@ -12,7 +12,7 @@ Thay bằng:
                     <span id="hover-test" style="margin: 0 0 0 20px;">{LANG.star_note}</span>
 ```
 Tìm đến (từ dòng 174):
-```html
+```js
         $(function() {
             var sr = 0;
             $(".hover-star").rating({
@@ -36,7 +36,7 @@ Tìm đến (từ dòng 174):
         })
 ```
 Thay bằng:
-```html
+```js
         $(function() {
             var isDisable = false;
             $('.hover-star').rating({
