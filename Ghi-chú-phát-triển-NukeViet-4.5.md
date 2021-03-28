@@ -1,4 +1,72 @@
 ## Phát triển 4.5.00
+### Cập nhật giao diện [#3069](https://github.com/nukeviet/nukeviet/commit/66030fbc9e317cc3c832e83b795b4fe7e4b05639)
+**themes/default/modules/news/detail.tpl**
+Tìm dòng 168:
+```html
+                    <input class="hover-star" type="radio" value="1" title="{LANGSTAR.verypoor}" /><input class="hover-star" type="radio" value="2" title="{LANGSTAR.poor}" /><input class="hover-star" type="radio" value="3" title="{LANGSTAR.ok}" /><input class="hover-star" type="radio" value="4" title="{LANGSTAR.good}" /><input class="hover-star" type="radio" value="5" title="{LANGSTAR.verygood}" /><span id="hover-test" style="margin: 0 0 0 20px;">{LANGSTAR.note}</span>
+```
+Thay bằng:
+```html
+                    <!-- BEGIN: star --><input class="hover-star required" type="radio" value="{STAR.val}" title="{STAR.title}"{STAR.checked}/><!-- END: star -->
+                    <span id="hover-test" style="margin: 0 0 0 20px;">{LANG.star_note}</span>
+```
+Tìm đến (từ dòng 174):
+```html
+        $(function() {
+            var sr = 0;
+            $(".hover-star").rating({
+                focus: function(b, c) {
+                    var a = $("#hover-test");
+                    2 != sr && (a[0].data = a[0].data || a.html(), a.html(c.title || "value: " + b), sr = 1)
+                },
+                blur: function(b, c) {
+                    var a = $("#hover-test");
+                    2 != sr && ($("#hover-test").html(a[0].data || ""), sr = 1)
+                },
+                callback: function(b, c) {
+                    1 == sr && (sr = 2, $(".hover-star").rating("disable"), sendrating("{NEWSID}", b, "{NEWSCHECKSS}"))
+                }
+            });
+            $(".hover-star").rating("select", "{NUMBERRATING}");
+            <!-- BEGIN: disablerating -->
+            $(".hover-star").rating('disable');
+            sr = 2;
+            <!-- END: disablerating -->
+        })
+```
+Thay bằng:
+```html
+        $(function() {
+            var isDisable = false;
+            $('.hover-star').rating({
+                focus : function(value, link) {
+                    var tip = $('#hover-test');
+                    if (!isDisable) {
+                        tip[0].data = tip[0].data || tip.html();
+                        tip.html(link.title || 'value: ' + value)
+                    }
+                },
+                blur : function(value, link) {
+                    var tip = $('#hover-test');
+                    if (!isDisable) {
+                        $('#hover-test').html(tip[0].data || '')
+                    }
+                },
+                callback : function(value, link) {
+                    if (!isDisable) {
+                        isDisable = true;
+                        $('.hover-star').rating('disable');
+                        sendrating('{NEWSID}', value, '{NEWSCHECKSS}');
+                    }
+                }
+            });
+            <!-- BEGIN: disablerating -->
+            $(".hover-star").rating('disable');
+            isDisable = true;
+            <!-- END: disablerating -->
+        })
+```
+
 
 ### Cập nhật giao diện [#3066](https://github.com/nukeviet/nukeviet/commit/43f3219a1877df0ca8100e1652aa99977516dcb8)
 
