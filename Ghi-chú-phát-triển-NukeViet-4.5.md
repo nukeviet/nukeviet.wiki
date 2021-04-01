@@ -48,7 +48,7 @@ Thay bằng:
 - Thay đổi các functions: tipShow, ftipShow, change_captcha, modalShow
 - Thêm functions: grecaptchaExecute, reCaptchaApiLoad
 - Thay đổi nội dung $(window).on('load', function() {...})
-Tham khảo https://github.com/nukeviet/nukeviet/blob/2cf6103243b0d9ed210a952528656cacd6aa1ce1/themes/default/js/main.js
+Tham khảo [Tại đây](https://github.com/nukeviet/nukeviet/blob/2cf6103243b0d9ed210a952528656cacd6aa1ce1/themes/default/js/main.js)
 
 
 ### Cập nhật giao diện [#3069](https://github.com/nukeviet/nukeviet/commit/66030fbc9e317cc3c832e83b795b4fe7e4b05639)
