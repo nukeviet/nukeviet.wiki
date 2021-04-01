@@ -1,6 +1,7 @@
 ## Phát triển 4.5.00
 ### Tích hợp reCaptcha v3
 Nguyên tắc sửa:
+
 **Khu vực xác thực captcha, thường ở trong các file kiểu như modules/tên_module/funcs/tên_file.php**
 
 Chỗ nào có:
@@ -11,6 +12,7 @@ Thay bằng:
 ```php
 ($global_config['captcha_type'] == 2 or $global_config['captcha_type'] == 3)
 ```
+
 **Khu vực quản lý hiển thị captcha, thường ở trong các file kiểu như modules/tên_module/theme.php**
 
 Chỗ nào có:
@@ -29,7 +31,9 @@ if ($global_config['captcha_type'] == 3) {
     $xtpl->parse('main.recaptcha');
 }
 ```
+
 **Các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl**
+
 Tìm đến form có chứa mã hiển thị captcha (có chứa các dòng như BEGIN: captcha, BEGIN: recaptcha)
 ```html
 <form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate>
