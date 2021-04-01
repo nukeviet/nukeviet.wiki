@@ -29,7 +29,7 @@ if ($global_config['captcha_type'] == 3) {
     $xtpl->parse('main.recaptcha');
 }
 ```
-**Các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_.tpl**
+**Các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl**
 Tìm đến form có chứa mã hiển thị captcha (có chứa các dòng như <!-- BEGIN: captcha -->, <!-- BEGIN: recaptcha -->)
 ```html
 <form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate>
