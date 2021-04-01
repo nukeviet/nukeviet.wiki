@@ -1,4 +1,44 @@
 ## Phát triển 4.5.00
+### Tích hợp reCaptcha v3
+Nguyên tắc sửa:
+**Khu vực xác thực captcha, thường ở trong các file kiểu như modules/tên_module/funcs/tên_file.php**
+
+Chỗ nào có:
+```php
+$global_config['captcha_type'] == 2
+```
+Thay bằng:
+```php
+($global_config['captcha_type'] == 2 or $global_config['captcha_type'] == 3)
+```
+**Khu vực quản lý hiển thị captcha, thường ở trong các file kiểu như modules/tên_module/theme.php**
+
+Chỗ nào có:
+```php
+if ($global_config['captcha_type'] == 2) {
+    ...
+    $xtpl->parse('main.recaptcha');
+}
+```
+Thay bằng:
+```php
+if ($global_config['captcha_type'] == 3) {
+    $xtpl->parse('main.recaptcha3');
+} elseif ($global_config['captcha_type'] == 2) {
+    ...
+    $xtpl->parse('main.recaptcha');
+}
+```
+**Các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_.tpl**
+Tìm đến form có chứa mã hiển thị captcha (có chứa các dòng như <!-- BEGIN: captcha -->, <!-- BEGIN: recaptcha -->)
+```html
+<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate>
+```
+Thay bằng:
+```html
+<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+
 ### Cập nhật giao diện [#3069](https://github.com/nukeviet/nukeviet/commit/66030fbc9e317cc3c832e83b795b4fe7e4b05639)
 **themes/default/modules/news/detail.tpl**
 
