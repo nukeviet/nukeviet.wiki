@@ -1,4 +1,16 @@
 ## Phát triển 4.5.00
+### Máy chủ chứa các tệp tĩnh
+Lưu ý về hosting chứa các tệp tĩnh:
+Hosting chứa các tập tin tĩnh phải cấu hình hỗ trợ Access-Control-Allow-Origin, trong đó phải liệt kê tên của site được phép gọi các tệp tin hoặc có giá trị là *.
+Ví dụ với máy chủ apache:
+```text
+		SetEnvIf Origin "http(s)?://(www\.)?(nukeviet.site|nukeviet.tk)$" AccessControlAllowOrigin=$0
+		Header add Access-Control-Allow-Origin %{AccessControlAllowOrigin}e env=AccessControlAllowOrigin
+		Header add Access-Control-Allow-Headers "origin, x-requested-with, content-type"
+		Header add Access-Control-Allow-Methods "PUT, GET, POST, DELETE, OPTIONS"
+```
+
+
 ### Tích hợp reCaptcha v3
 Nguyên tắc sửa:
 
