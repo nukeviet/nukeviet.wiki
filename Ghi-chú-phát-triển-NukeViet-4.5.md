@@ -1,5 +1,9 @@
 ## Phát triển 4.5.00
 ### Máy chủ chứa các tệp tĩnh
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'nv_static_url', '');
+```
+
 Lưu ý về hosting chứa các tệp tĩnh:
 
 Hosting chứa các tập tin tĩnh phải cấu hình hỗ trợ Access-Control-Allow-Origin, trong đó phải liệt kê tên của site được phép gọi các tệp tin hoặc có giá trị là *.
