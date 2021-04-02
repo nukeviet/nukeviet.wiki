@@ -6,7 +6,8 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 
 Lưu ý về hosting chứa các tệp tĩnh:
 
-Hosting chứa các tập tin tĩnh phải cấu hình hỗ trợ Access-Control-Allow-Origin, trong đó phải liệt kê tên của site được phép gọi các tệp tin hoặc có giá trị là *.
+- Hosting chứa các tập tin tĩnh phải hỗ trợ giao thức truyền tải siêu văn bản (http/https) giống với giao thức của site kết nối đến.
+- Hosting chứa các tập tin tĩnh phải cấu hình hỗ trợ Access-Control-Allow-Origin, trong đó phải liệt kê tên của site được phép gọi các tệp tin hoặc có giá trị là *.
 Ví dụ, site của tôi là nukeviet.site (hoặc nukeviet.tk), máy chủ chứa các tập tin tĩnh là nukeviet.host dùng apache. Trong cấu hình site nukeviet.host cần có đoạn sau:
 ```text
 		SetEnvIf Origin "http(s)?://(www\.)?(nukeviet.site|nukeviet.tk)$" AccessControlAllowOrigin=$0
