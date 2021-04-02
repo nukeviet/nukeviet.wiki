@@ -1,4 +1,10 @@
 ## Phát triển 4.5.00
+### Tích hợp Google Analytics 4
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'googleAnalytics4ID', '');
+```
+
+
 ### Máy chủ chứa các tệp tĩnh
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'nv_static_url', '');
