@@ -1,4 +1,9 @@
 ## Phát triển 4.5.00
+### Thêm vào cấu hình module News chế độ: "Phương án thể hiện trang chủ ở giao diện mobile"
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'mobile_indexfile', 'viewcat_page_new');
+```
+
 ### Tích hợp Google Analytics 4
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'googleAnalytics4ID', '');
