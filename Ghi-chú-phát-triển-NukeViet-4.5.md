@@ -1,4 +1,13 @@
 ## Phát triển 4.5.00
+
+### Thêm tiêu đề cho tag của module news
+
+```sql
+ALTER TABLE `nv4_vi_news_tags` ADD `title` VARCHAR(250) NOT NULL DEFAULT '' AFTER `numnews`;
+```
+
+> Lưu ý: Module news có thể ảo hóa
+
 ### Thêm vào cấu hình module News chế độ: "Phương án thể hiện trang chủ ở giao diện mobile"
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'mobile_indexfile', 'viewcat_page_new');
