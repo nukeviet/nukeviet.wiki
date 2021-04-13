@@ -1,4 +1,8 @@
 ## Phát triển 4.5.00
+### Thêm tiêu đề phản hồi "Retry-After" khi trang web ở trạng thái đóng
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'site_reopening_time', '0');
+```
 
 ### Thêm tiêu đề cho tag của module news
 
