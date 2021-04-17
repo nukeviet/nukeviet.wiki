@@ -1,4 +1,34 @@
 ## Phát triển 4.5.00
+### Thêm quản lý tác giả bài viết
+```sql
+CREATE TABLE `nv4_vi_news_author` (
+	`id` MEDIUMINT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`uid` INT(11) UNSIGNED NOT NULL,
+	`alias` VARCHAR(100) NOT NULL DEFAULT '',
+	`pseudonym` VARCHAR(100) NOT NULL DEFAULT '',
+	`image` VARCHAR(255) NULL DEFAULT '',
+	`description` TEXT NULL DEFAULT NULL,
+	`add_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`edit_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`active` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1',
+	`numnews` MEDIUMINT(8) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`),
+	UNIQUE KEY `uid` (`uid`),
+	UNIQUE KEY `alias` (`alias`)
+);
+
+CREATE TABLE `nv4_vi_news_authorlist` (
+	`id` INT(11) NOT NULL,
+	`aid` MEDIUMINT(8) NOT NULL,
+	`alias` VARCHAR(100) NOT NULL DEFAULT '',
+	`pseudonym` VARCHAR(100) NOT NULL DEFAULT '',
+	UNIQUE KEY `id_aid` (`id`, `aid`),
+	KEY `aid` (`aid`),
+	KEY `alias` (`alias`)
+);
+```
+
+
 ### Thêm tiêu đề phản hồi "Retry-After" khi trang web ở trạng thái đóng
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'site_reopening_time', '0');
