@@ -26,6 +26,12 @@ CREATE TABLE `nv4_vi_news_authorlist` (
 	KEY `aid` (`aid`),
 	KEY `alias` (`alias`)
 );
+
+INSERT INTO `nv4_vi_modfuncs` (`func_name`, `alias`, `func_custom_name`, `in_module`, `show_func`, `subweight`) VALUES ('author', 'author', 'Author', 'news', '1', '10');
+
+INSERT INTO `nv4_vi_modthemes` (`func_id`, `layout`, `theme`) VALUES ((SELECT `func_id` FROM `nv4_vi_modfuncs` WHERE `alias` = 'author'), 'left-main-right', 'default');
+
+INSERT INTO `nv4_vi_modthemes` (`func_id`, `layout`, `theme`) VALUES ((SELECT `func_id` FROM `nv4_vi_modfuncs` WHERE `alias` = 'author'), 'main', 'mobile_default');
 ```
 
 
