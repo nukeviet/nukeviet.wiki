@@ -1,4 +1,77 @@
 ## Phát triển 4.5.00
+### Thay đổi cách quản lý các nút công cụ mạng xã hội
+```sql
+INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES ('site', 'zaloOfficialAccountID', '');
+INSERT INTO `nv4_vi_page_config` (`config_name`, `config_value`) VALUES ('socialbutton', 'facebook,twitter');
+INSERT INTO `nv4_vi_about_config` (`config_name`, `config_value`) VALUES ('socialbutton', 'facebook,twitter');
+INSERT INTO `nv4_vi_siteterms_config` (`config_name`, `config_value`) VALUES ('socialbutton', 'facebook,twitter');
+```
+**themes/ten_theme/js/main.js**
+
+tìm đến:
+```js
+    0 < $(".twitter-share-button").length && function() {
+            var a = document.createElement("script");
+            a.type = "text/javascript";
+            a.src = "//platform.twitter.com/widgets.js";
+            var b = document.getElementsByTagName("script")[0];
+            b.parentNode.insertBefore(a, b);
+    }();
+```
+thêm xuống dưới:
+```js
+    0 < $(".zalo-share-button, .zalo-follow-only-button, .zalo-follow-button, .zalo-chat-widget").length && function() {
+            var a = document.createElement("script");
+            a.type = "text/javascript";
+            a.src = "//sp.zalo.me/plugins/sdk.js";
+            var b = document.getElementsByTagName("script")[0];
+            b.parentNode.insertBefore(a, b);
+    }();
+```
+**themes/ten_theme/modules/news/detail.tpl**
+
+Tìm đến:
+```html
+        <div class="socialicon clearfix">
+            <div class="fb-like" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true">&nbsp;</div>
+            <a href="http://twitter.com/share" class="twitter-share-button">Tweet</a>
+        </div>
+```
+Thay bằng:
+```html
+        <div style="display:flex;align-items:flex-start;">
+            <!-- BEGIN: facebook --><div class="margin-right"><div class="fb-like" style="float:left!important;margin-right:0!important" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true"></div></div><!-- END: facebook -->
+            <!-- BEGIN: twitter --><div class="margin-right"><a href="http://twitter.com/share" class="twitter-share-button">Tweet</a></div><!-- END: twitter -->
+            <!-- BEGIN: zalo --><div><div class="zalo-share-button" data-href="" data-oaid="{ZALO_OAID}" data-layout="1" data-color="blue" data-customize=false></div></div><!-- END: zalo -->
+        </div>
+```
+**themes/default/modules/page/main.tpl**
+
+Tìm đến:
+```html
+        <div class="well well-sm">
+            <ul class="nv-social-share">
+                <li class="facebook">
+                    <div class="fb-like" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true">&nbsp;</div>
+                </li>
+                <li>
+                    <a href="http://twitter.com/share" class="twitter-share-button">Tweet</a>
+                </li>
+            </ul>
+        </div>
+```
+Thay bằng:
+```html
+        <div class="margin-bottom">
+            <div style="display:flex;align-items:flex-start;">
+                <!-- BEGIN: facebook --><div class="margin-right"><div class="fb-like" style="float:left!important;margin-right:0!important" data-href="{SELFURL}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true"></div></div><!-- END: facebook -->
+                <!-- BEGIN: twitter --><div class="margin-right"><a href="http://twitter.com/share" class="twitter-share-button">Tweet</a></div><!-- END: twitter -->
+                <!-- BEGIN: zalo --><div><div class="zalo-share-button" data-href="" data-oaid="{ZALO_OAID}" data-layout="1" data-color="blue" data-customize=false></div></div><!-- END: zalo -->
+            </div>
+        </div>
+```
+
+
 ### Thêm quản lý tác giả bài viết
 ```sql
 CREATE TABLE `nv4_vi_news_author` (
