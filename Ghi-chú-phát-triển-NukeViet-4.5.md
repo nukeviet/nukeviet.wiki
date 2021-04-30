@@ -1,4 +1,44 @@
 ## Phát triển 4.5.00
+### Trình bày lại module Users + chức năng đăng ký và quản lý nhóm
+```sql
+UPDATE IGNORE `nv4_vi_modthemes` SET `layout`='left-main' WHERE `func_id` IN (SELECT `func_id` FROM `nv4_vi_modfuncs` WHERE `in_module` = 'users') AND `theme`='default';
+UPDATE `nv4_vi_modfuncs` SET `in_submenu`='1' WHERE `alias`='groups' AND `in_module`='users';
+
+CREATE TABLE `nv4_users_groups_detail` (
+	`group_id` SMALLINT(5) UNSIGNED NOT NULL DEFAULT '0',
+	`lang` CHAR(2) NOT NULL DEFAULT '',
+	`title` VARCHAR(240) NOT NULL,
+	`description` VARCHAR(240) NOT NULL DEFAULT '',
+	`content` TEXT,
+	UNIQUE INDEX `group_id_lang` (`lang`, `group_id`)
+);
+
+DROP PROCEDURE IF EXISTS ROWPERROW;
+DELIMITER ;;
+CREATE PROCEDURE ROWPERROW()
+BEGIN
+DECLARE i INT DEFAULT 0;
+SELECT @count := COUNT(*) FROM `nv4_users_groups`;
+SET i=0;
+WHILE i < @count DO 
+  SELECT @group_id := `group_id`, @title := `title`, @description := `description`, @content := `content` FROM `nv4_users_groups` LIMIT i,1;
+  INSERT INTO `nv4_users_groups_detail`(`lang`, `group_id`, `title`, `description`, `content`) VALUES ('vi', @group_id, @title, @description, @content);
+  SET i = i + 1;
+END WHILE;
+End;
+;;
+DELIMITER ;
+CALL ROWPERROW();
+
+UPDATE `nv4_users_groups` SET `title` = REPLACE(`title`, ' ', '-') WHERE `title` REGEXP ' ';
+ALTER TABLE `nv4_users_groups`
+	CHANGE COLUMN `title` `alias` VARCHAR(240) NOT NULL AFTER `group_id`,
+	DROP COLUMN `description`,
+	DROP COLUMN `content`,
+	DROP INDEX `ktitle`,
+	ADD UNIQUE INDEX `kalias` (`alias`, `idsite`);
+```
+
 ### Thay đổi cách quản lý các nút công cụ mạng xã hội
 ```sql
 INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES ('site', 'zaloOfficialAccountID', '');
