@@ -1,5 +1,5 @@
 ## Phát triển 4.5.00
-### Trình bày lại module Users + chức năng đăng ký và quản lý nhóm
+### Trình bày lại module Users + chức năng đăng ký và quản lý nhóm [Commit](https://github.com/nukeviet/nukeviet/commit/f1fbad32115db7a56959cda8f6d0c5ea5fb28b9e)
 ```sql
 UPDATE IGNORE `nv4_vi_modthemes` SET `layout`='left-main' WHERE `func_id` IN (SELECT `func_id` FROM `nv4_vi_modfuncs` WHERE `in_module` = 'users') AND `theme`='default';
 UPDATE `nv4_vi_modfuncs` SET `in_submenu`='1' WHERE `alias`='groups' AND `in_module`='users';
