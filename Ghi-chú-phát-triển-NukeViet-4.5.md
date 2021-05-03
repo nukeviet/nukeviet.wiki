@@ -25,7 +25,7 @@ Thay bằng:
 ```html
 id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha" data-pnum="4" data-btnselector="[type=submit]"
 ```
-Trong dó giá trị data-pnum bằng pnum của nv_recaptcha_elements.push ngay dưới,
+Trong đó giá trị data-pnum bằng pnum của nv_recaptcha_elements.push ngay dưới,
 data-btnselector bằng giá trị btnselector của nv_recaptcha_elements.push ngay dưới.
 Xóa toàn bộ đoạn js chứa nv_recaptcha_elements.push.
 
