@@ -1,4 +1,34 @@
 ## Phát triển 4.5.00
+### Di chuyển việc quản lý captcha đến từng function [Commit](https://github.com/nukeviet/nukeviet/commit/dff52a7be5ae4e4f686f2fc30db3e327312a8cc0)
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'ucaptcha_area', 'r,m,p');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'ucaptcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'banners', 'captcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'captcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'ucaptcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'scaptcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'voting', 'captcha_type', 'captcha');
+UPDATE `nv4_config` SET `config_name`='captcha_area_comm' WHERE  `lang`='vi' AND `module` IN ('about','news','page','siteterms') AND `config_name`='captcha';
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'about', 'captcha_type_comm', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'captcha_type_comm', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'page', 'captcha_type_comm', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'siteterms', 'captcha_type_comm', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'recaptcha_ver', '2');
+DELETE FROM `nv4_config` WHERE  `lang`='sys' AND `module`='global' AND `config_name` IN ('captcha_type','gfx_chk');
+```
+Tìm trong các file TPL:
+```html
+id="{RECAPTCHA_ELEMENT}"
+```
+
+Thay bằng:
+```html
+id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha" data-pnum="4" data-btnselector="[type=submit]"
+```
+Trong dó giá trị data-pnum bằng pnum của nv_recaptcha_elements.push ngay dưới,
+data-btnselector bằng giá trị btnselector của nv_recaptcha_elements.push ngay dưới.
+Xóa toàn bộ đoạn js chứa nv_recaptcha_elements.push.
+
 ### Trình bày lại module Users + chức năng đăng ký và quản lý nhóm [Commit](https://github.com/nukeviet/nukeviet/commit/f1fbad32115db7a56959cda8f6d0c5ea5fb28b9e)
 ```sql
 UPDATE IGNORE `nv4_vi_modthemes` SET `layout`='left-main' WHERE `func_id` IN (SELECT `func_id` FROM `nv4_vi_modfuncs` WHERE `in_module` = 'users') AND `theme`='default';
