@@ -1,4 +1,56 @@
 ## Phát triển 4.5.00
+### Thêm popup thông báo về việc sử dụng cookie khi người dùng truy cập website lần đầu
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_notice_popup', '0');
+```
+Thêm vào file themes/ten_theme/js/main.js
+```js
+// Hide Cookie Notice Popup
+function cookie_notice_hide() {
+    nv_setCookie(nv_cookie_prefix + '_cn', '1', 365);
+    $(".cookie-notice").hide()
+}
+```
+Thêm vào file themes/ten_theme/css/style.css
+```css
+/*cookie-notice popup*/
+.cookie-notice {
+    position:fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 350px;
+    z-index:99999999999999;
+    background-color: #eee;
+    border: solid 1px #dedede;
+    border-radius: 4px;
+    box-shadow:0 0 4px rgba(0,0,0,0.15);
+}
+
+.cookie-notice a {
+    color: #1a3f5e;
+    text-decoration: underline;
+}
+
+.cookie-notice div {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    color: #333;
+}
+
+.cookie-notice button {
+    float: right;
+    margin-top: -20px;
+    margin-right: -20px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    font-size: 24px;
+}
+```
+
 ### Di chuyển việc quản lý captcha đến từng function [Commit](https://github.com/nukeviet/nukeviet/commit/dff52a7be5ae4e4f686f2fc30db3e327312a8cc0)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'ucaptcha_area', 'r,m,p');
