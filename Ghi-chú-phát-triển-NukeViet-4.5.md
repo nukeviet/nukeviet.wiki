@@ -3,6 +3,10 @@
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_notice_popup', '0');
 ```
+Thêm vào file theme/ten_theme/layout/footer_only.tpl:
+```html
+<!-- BEGIN: cookie_notice --><div class="cookie-notice"><div><button onclick="cookie_notice_hide();">&times;</button>{COOKIE_NOTICE}</div></div><!-- END: cookie_notice -->
+```
 Thêm vào file themes/ten_theme/js/main.js
 ```js
 // Hide Cookie Notice Popup
