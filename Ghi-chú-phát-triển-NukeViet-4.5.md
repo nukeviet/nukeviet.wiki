@@ -1,4 +1,9 @@
 ## Phát triển 4.5.00
+### Thông báo bảo trì site
+```sql
+UPDATE `nv4_config` SET `module`='global' WHERE `lang`='sys' AND `module`='site' AND `config_name` IN ('closed_site','site_reopening_time');
+```
+
 ### Thêm popup thông báo về việc sử dụng cookie khi người dùng truy cập website lần đầu
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_notice_popup', '0');
