@@ -1,4 +1,11 @@
 ## Phát triển 4.5.00
+### Đính kèm thư chữ ký số DKIM và chứng chỉ S/MIME
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'dkim_included', 'sendmail,mail');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'smime_included', 'sendmail,mail');
+```
+
+
 ### Thông báo bảo trì site
 ```sql
 UPDATE `nv4_config` SET `module`='global' WHERE `lang`='sys' AND `module`='site' AND `config_name` IN ('closed_site','site_reopening_time');
