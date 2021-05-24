@@ -1,4 +1,9 @@
 ## Phát triển 4.5.00
+### Chế độ hình ảnh cho mobile
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'define', 'nv_mobile_mode_img', '480');
+```
+
 ### Đính kèm thư chữ ký số DKIM và chứng chỉ S/MIME
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'dkim_included', 'sendmail,mail');
