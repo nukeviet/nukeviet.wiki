@@ -1,4 +1,10 @@
 ## Phát triển 4.5.00
+### Tạo và quản lý header Referrer-Policy
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_rp_act', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_rp', 'no-referrer-when-downgrade, strict-origin-when-cross-origin');
+```
+
 ### Thêm rel="noopener noreferrer nofollow" vào các liên kết bên ngoài
 Mở file theme/ten_theme/js/main.js, tìm đến khu vực $(function() {...} và thêm như sau:
 ```js
