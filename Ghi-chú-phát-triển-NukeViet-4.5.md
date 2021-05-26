@@ -1,4 +1,15 @@
 ## Phát triển 4.5.00
+### Thêm rel="noopener noreferrer nofollow" vào các liên kết bên ngoài
+Mở file theme/ten_theme/js/main.js, tìm đến khu vực $(function() {...} và thêm như sau:
+```js
+$(function() {
+    // Add rel="noopener noreferrer nofollow" to all external links
+    $('a[href^="http"]').not('a[href*="' + location.hostname + '"]').not('[rel*=dofollow]').attr({target: "_blank", rel: "noopener noreferrer nofollow"});
+    ...
+}
+```
+Lưu ý: Nếu chỗ nào không muốn thêm rel="noopener noreferrer nofollow", chỗ đó cần thêm rel="dofollow".
+
 ### Thêm cấu hình hình ảnh mặc định cho thẻ Open Graph
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'ogp_image', '');
