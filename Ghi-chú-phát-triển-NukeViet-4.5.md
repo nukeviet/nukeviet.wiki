@@ -1,10 +1,4 @@
 ## Phát triển 4.5.00
-### Fix ssl_https error
-```sql
-UPDATE `nv4_config` SET `module`='global' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='ssl_https';
-```
-Lưu ý: Cần vào ACP và lưu lại cấu hình chung.
-
 ### Tạo và quản lý header Referrer-Policy
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_rp_act', '1');
