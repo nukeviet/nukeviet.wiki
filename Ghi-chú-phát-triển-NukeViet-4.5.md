@@ -1,4 +1,9 @@
 ## Phát triển 4.5.00
+### Thêm nút bật/tắt cấp module cho chức năng đánh giá bài viết
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'allowed_rating', '1');
+```
+
 ### Tạo và quản lý header Referrer-Policy
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_rp_act', '1');
