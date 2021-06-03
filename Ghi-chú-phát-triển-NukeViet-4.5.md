@@ -18,7 +18,7 @@ chỗ nào dùng $client_info['selfurl'] để hiển thị trong html-output - 
 ```php
 global $page_url;
 // $current_page_url thay cho $client_info['selfurl']
-$current_page_url = NV_MAIN_DOMAIN . nv_url_rewrite(page_url, true);
+$current_page_url = NV_MAIN_DOMAIN . nv_url_rewrite($page_url, true);
 ```
 
 ### Thêm nút bật/tắt cấp module cho chức năng đánh giá bài viết (module News)
