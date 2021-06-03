@@ -1,4 +1,26 @@
 ## Phát triển 4.5.00
+### Lỗi Cross-site Scripting (XSS) tiềm ẩn
+Trong tất cả các file ở thư mục modules/ten_module/func/ cần thêm vào biến $page_url (Nơi nào định nghĩa biến $canonicalUrl - nơi đó thêm lên trên $page_url), ví dụ:
+```php
+$page_url = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $op;
+$canonicalUrl = NV_MAIN_DOMAIN . nv_url_rewrite($page_url, true);
+```
+Tìm ở các nơi:
+```php
+nv_rss_generate($channel, $items)
+```
+Thay bằng:
+```php
+$atomlink = NV_BASE_SITEURL . "index.php?" . NV_LANG_VARIABLE . "=" . NV_LANG_DATA . "&amp;" . NV_NAME_VARIABLE . "=" . $module_name . "&amp;" . NV_OP_VARIABLE . "=" . $module_info['alias']['rss'];
+nv_rss_generate($channel, $items, $atomlink);
+```
+chỗ nào dùng $client_info['selfurl'] để hiển thị trong html-output - chỗ đó cần thay bằng:
+```php
+global page_url;
+// $current_page_url thay cho $client_info['selfurl']
+$current_page_url = NV_MAIN_DOMAIN . nv_url_rewrite(page_url, true);
+```
+
 ### Thêm nút bật/tắt cấp module cho chức năng đánh giá bài viết (module News)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'allowed_rating', '1');
