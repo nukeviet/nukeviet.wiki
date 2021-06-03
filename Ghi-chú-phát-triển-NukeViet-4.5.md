@@ -16,7 +16,7 @@ nv_rss_generate($channel, $items, $atomlink);
 ```
 chỗ nào dùng $client_info['selfurl'] để hiển thị trong html-output - chỗ đó cần thay bằng:
 ```php
-global page_url;
+global $page_url;
 // $current_page_url thay cho $client_info['selfurl']
 $current_page_url = NV_MAIN_DOMAIN . nv_url_rewrite(page_url, true);
 ```
