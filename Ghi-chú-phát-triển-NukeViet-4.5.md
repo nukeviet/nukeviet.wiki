@@ -1,4 +1,10 @@
 ## Phát triển 4.5.00
+### Fix error "Email Hyperlink Injection"
+```sql
+ALTER TABLE `nv4_users_field` CHANGE COLUMN `match_type` `match_type` ENUM('none','alphanumeric','unicodename','email','url','regex','callback') NOT NULL DEFAULT 'none' AFTER `sql_choices`;
+UPDATE `nv4_users_field` SET `match_type`='unicodename' WHERE  `field` IN ('first_name','last_name');
+```
+
 ### Lỗi Cross-site Scripting (XSS) tiềm ẩn
 Trong tất cả các file ở thư mục modules/ten_module/func/ cần thêm vào biến $page_url (Nơi nào định nghĩa biến $canonicalUrl - nơi đó thêm lên trên $page_url), ví dụ:
 ```php
