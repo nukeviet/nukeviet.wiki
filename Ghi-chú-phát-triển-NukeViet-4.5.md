@@ -9,7 +9,7 @@ UPDATE `nv4_users_field` SET `match_type`='unicodename' WHERE  `field` IN ('firs
 Trong tất cả các file ở thư mục modules/ten_module/func/ cần thêm vào biến $page_url (Nơi nào định nghĩa biến $canonicalUrl - nơi đó thêm lên trên $page_url), ví dụ:
 ```php
 $page_url = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $op;
-$canonicalUrl = NV_MAIN_DOMAIN . nv_url_rewrite($page_url, true);
+$canonicalUrl = getCanonicalUrl($page_url, true, true);
 ```
 Tìm ở các nơi:
 ```php
