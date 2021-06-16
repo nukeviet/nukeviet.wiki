@@ -1,4 +1,9 @@
 ## Phát triển 4.5.00
+### Thêm thuộc tính SameSite vào cookie
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_SameSite', 'Lax');
+```
+
 ### Fix error "Email Hyperlink Injection"
 ```sql
 ALTER TABLE `nv4_users_field` CHANGE COLUMN `match_type` `match_type` ENUM('none','alphanumeric','unicodename','email','url','regex','callback') NOT NULL DEFAULT 'none' AFTER `sql_choices`;
