@@ -15,7 +15,7 @@ require NV_ROOTDIR . '/includes/mainfile.php';
 //git log --pretty=format:"%h#@#%ct#@#%ae#@#%ce#@#%s" >t4.txt
 $string = file_get_contents(NV_ROOTDIR . '/change.txt');
 $array_expression = explode("\n", $string);
-$t1 = mktime(0, 0, 0, 4, 24, 2017);
+$t1 = mktime(16, 0, 1, 6, 22, 2021);
 echo '<pre>';
 $array_author = array();
 foreach ($array_expression as $string) {
