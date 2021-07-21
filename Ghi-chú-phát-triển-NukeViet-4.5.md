@@ -1,4 +1,7 @@
 ## Phát triển 4.5.00
+########################
+Cho 4.5.01
+########################
 ### Thêm quản lý thay đổi mật khẩu đăng nhập
 ```sql
 ALTER TABLE `nv4_users`
@@ -16,6 +19,10 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'oldpass_num', '5');
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'send_pass', '1');
 ```
+
+########################
+Cho 4.5.00
+########################
 
 ### Thêm thuộc tính SameSite vào cookie
 ```sql
