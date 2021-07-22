@@ -25,3 +25,23 @@ Sửa giao diện:
 
 Thêm file:
 * themes/tên_theme/modules/users/changepass.tpl: Có nội dung như [ở đây](https://github.com/nukeviet/nukeviet/blob/8728f99a4086a89df1476ed3648ca4b2900ebc26/themes/default/modules/users/changepass.tpl#L1-L49)
+
+### Sửa lỗi chuyển hướng khi tích hợp SSO
+
+Sửa giao diện:
+* themes/tên_theme/layout/footer_only.tpl: Sửa lại đoạn mã javascript `function nvgSSOReciver(event) { ... window.addEventListener('message', nvgSSOReciver, false);` giống như [ở đây](https://github.com/nukeviet/nukeviet/blob/8728f99a4086a89df1476ed3648ca4b2900ebc26/themes/default/layout/footer_only.tpl#L10-L27)
+* themes/tên_theme/modules/users/avatar.tpl: Tìm đến đoạn `window.opener.postMessage('SUCCESS', '{DATA.client}');` và sửa thành `window.opener.postMessage('nv.reload', '{DATA.client}');`
+* themes/tên_theme/modules/users/block.login.tpl, themes/tên_theme/modules/users/block.user_button.tpl, themes/tên_theme/modules/users/userinfo.tpl: Tìm và xóa đoạn mã:
+```html
+                <!-- BEGIN: crossdomain_listener -->
+                <script type="text/javascript">
+                function SSOReciver(event) {
+                    if (event.origin !== '{SSO_REGISTER_ORIGIN}') {
+                        return false;
+                    }
+                    location.reload();
+                }
+                window.addEventListener("message", SSOReciver, false);
+                </script>
+                <!-- END: crossdomain_listener -->
+```
