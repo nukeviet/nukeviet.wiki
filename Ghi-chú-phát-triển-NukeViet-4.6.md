@@ -41,7 +41,7 @@ if ($(form).data('recaptcha3')) {
 **Ghi chú:**
 
 * Các `input[type=submit]` có `[name=submit]` được coi là lỗi JS khiến submit() không được thực thi.
-* Nếu gặp trường hợp có `[name=submit]` cần thay bằng [name=fsubmit] (sửa trong các file TPL và PHP)
+* Nếu gặp trường hợp có `[name=submit]` cần thay bằng `[name=fsubmit]` (sửa trong các file TPL và PHP)
 
 ### [Thêm quản lý thay đổi mật khẩu đăng nhập](https://github.com/nukeviet/nukeviet/commit/8728f99a4086a89df1476ed3648ca4b2900ebc26)
 ```sql
