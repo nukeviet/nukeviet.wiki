@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
-### Thay đổi nguyên lý hoạt động của reCaptcha 3
+### [Thay đổi nguyên lý hoạt động của reCaptcha 3](https://github.com/nukeviet/nukeviet/commit/c3959e68af8415630365f0e5e770b8af74fe2aae)
 Mã `g-recaptcha-response` sẽ không tự động sinh ra khi load trang. Nó chỉ được tạo khi click vào nút submit của form có chứa data-recaptcha3.
 
 Thay đổi giao diện:
@@ -41,7 +41,7 @@ if ($(form).data('recaptcha3')) {
 * Các `input[type=submit]` có `[name=submit]` được coi là lỗi JS khiến submit() không được thực thi.
 * Nếu gặp trường hợp có `[name=submit]` cần thay bằng [name=fsubmit] (sửa trong các file TPL và PHP)
 
-### Thêm quản lý thay đổi mật khẩu đăng nhập
+### [Thêm quản lý thay đổi mật khẩu đăng nhập](https://github.com/nukeviet/nukeviet/commit/8728f99a4086a89df1476ed3648ca4b2900ebc26)
 ```sql
 ALTER TABLE `nv4_users`
 	ADD COLUMN `pass_creation_time` INT(11) NOT NULL DEFAULT 0 AFTER `safekey`,
@@ -66,7 +66,7 @@ Sửa giao diện:
 Thêm file:
 * themes/tên_theme/modules/users/changepass.tpl: Có nội dung như [ở đây](https://github.com/nukeviet/nukeviet/blob/8728f99a4086a89df1476ed3648ca4b2900ebc26/themes/default/modules/users/changepass.tpl#L1-L49)
 
-### Sửa lỗi chuyển hướng khi tích hợp SSO
+### [Sửa lỗi chuyển hướng khi tích hợp SSO](https://github.com/nukeviet/nukeviet/commit/4cdbb4fce3f53a43eff8c45ff9d443144960731e)
 
 Sửa giao diện:
 * themes/tên_theme/layout/footer_only.tpl: Sửa lại đoạn mã javascript `function nvgSSOReciver(event) { ... window.addEventListener('message', nvgSSOReciver, false);` giống như [ở đây](https://github.com/nukeviet/nukeviet/blob/8728f99a4086a89df1476ed3648ca4b2900ebc26/themes/default/layout/footer_only.tpl#L10-L27)
