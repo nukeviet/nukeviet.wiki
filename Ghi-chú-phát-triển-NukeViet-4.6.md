@@ -1,6 +1,45 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### Thay đổi nguyên lý hoạt động của reCaptcha 3
+Mã `g-recaptcha-response` sẽ không tự động sinh ra khi load trang. Nó chỉ được tạo khi click vào nút submit của form có chứa data-recaptcha3.
+
+Thay đổi giao diện:
+* Tìm ở các files TPL bằng từ khóa: `<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->`
+* Tại form tìm được tìm tiếp đến button hay input có: `[type=submit]`
+* Thêm vào: ` onclick="btnClickSubmit(event,this.form);"`
+* Trong các trường hợp khác cần xem xét cụ thể. Quan trọng nhất có chứa đoạn js dùng để sinh ra mã g-recaptcha-response trước khi submit:
+```js
+if ($(form).data('recaptcha3')) {
+    reCaptchaExecute(form, function() {
+        ...
+        $(form).submit()
+    })
+} else {
+    ...
+    $(form).submit()
+}
+```
+Hoặc dùng trực tiếp đoạn mã của reCaptcha:
+```js
+if ($(form).data('recaptcha3')) {
+    grecaptcha.execute(nv_recaptcha_sitekey, {
+        action: "formSubmit"
+    }).then(function (a) {
+        $("[name=g-recaptcha-response]", form).length ? $("[name=g-recaptcha-response]", form).val(a) : (a = $('<input type="hidden" name="g-recaptcha-response" value="' + a + '"/>'), $(form).append(a));
+        ...
+        $(form).submit()
+    })
+} else {
+    ...
+    $(form).submit()
+}
+```
+**Ghi chú:**
+
+* Các `input[type=submit]` có `[name=submit]` được coi là lỗi JS khiến submit() không được thực thi.
+* Nếu gặp trường hợp có `[name=submit]` cần thay bằng [name=fsubmit] (sửa trong các file TPL và PHP)
+
 ### Thêm quản lý thay đổi mật khẩu đăng nhập
 ```sql
 ALTER TABLE `nv4_users`
