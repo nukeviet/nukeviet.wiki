@@ -5,6 +5,7 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 
 Thay đổi giao diện:
 * themes/tên_theme/modules/users/block.user_button.tpl
+
 Tìm đến:
 ```js
 function loginFormLoad() {...}
