@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
-### Fix lỗi đăng nhập khi mở cùng lúc 2 sửa sổ đăng nhập
+### [Fix lỗi đăng nhập khi mở cùng lúc 2 sửa sổ đăng nhập](https://github.com/nukeviet/nukeviet/commit/1cdbbb10a116143761730fe70ad512d391f37f4c)
 
 Thay đổi giao diện:
 * themes/tên_theme/modules/users/block.user_button.tpl
