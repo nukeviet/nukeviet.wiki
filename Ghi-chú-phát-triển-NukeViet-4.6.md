@@ -1,6 +1,37 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### Fix lỗi đăng nhập khi mở cùng lúc 2 sửa sổ đăng nhập
+
+Thay đổi giao diện:
+* themes/tên_theme/modules/users/block.user_button.tpl
+Tìm đến:
+```js
+function loginFormLoad() {...}
+```
+Thay bằng:
+```js
+function loginFormLoad() {
+    $.ajax({
+        type: 'POST',
+        url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=users&' + nv_fc_variable + '=login',
+        cache: !1,
+        data: {
+            nv_ajax: 1,
+            nv_redirect: '{NV_REDIRECT}'
+        },
+        dataType: "html"
+    }).done(function(a) {
+        if ('reload' == a) {
+            location.reload()
+        } else {
+            $("#tip .log-area").html(a);
+            change_captcha()
+        }
+    });
+}
+```
+
 ### [Thay đổi nguyên lý hoạt động của reCaptcha 3](https://github.com/nukeviet/nukeviet/commit/c3959e68af8415630365f0e5e770b8af74fe2aae)
 Mã `g-recaptcha-response` sẽ không tự động sinh ra khi load trang. Nó chỉ được tạo khi click vào nút submit của form có chứa data-recaptcha3.
 
