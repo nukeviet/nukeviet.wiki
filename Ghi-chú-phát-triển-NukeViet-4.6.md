@@ -1,6 +1,19 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Thêm Anti-CSRF token vào form Login](https://github.com/nukeviet/nukeviet/commit/937e0d0e0ff02a7f77c837150d2840d94f4487a0)
+Thay đổi giao diện:
+* themes/tên_theme/modules/users/login_form.tpl
+
+Tìm đến:
+```html
+<form action="{USER_LOGIN}"...>
+```
+Thêm ngay xuống dưới:
+```html
+   <input type="hidden" name="_csrf" value="{CSRF}"/>
+```
+
 ### [Fix lỗi đăng nhập khi mở cùng lúc 2 sửa sổ đăng nhập](https://github.com/nukeviet/nukeviet/commit/1cdbbb10a116143761730fe70ad512d391f37f4c)
 
 Thay đổi giao diện:
