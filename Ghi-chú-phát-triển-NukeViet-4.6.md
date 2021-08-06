@@ -1,6 +1,9 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Thêm khả năng loại trừ kết nối đến các tệp js của Giao diện mặc định](https://github.com/nukeviet/nukeviet/commit/7ba0c58b2ee59ea41a1176f1eb3a2108bfa38932)
+_Ghi chú: Mặc định, khi ở giao diện đang sử dụng không có file js của module nào đó, nhưng tồn tại ở theme Default, thì hệ thống kết nối với file js của theme Default. Nếu không muốn module nào đó kết nối với file js của theme Default, hãy thêm file rỗng sau: themes/tên_theme_đang_sử_dụng/js/tên_module.nojs_
+
 ### [Thêm nút Zalo vào module Contact](https://github.com/nukeviet/nukeviet/commit/0560c798b97342085aa246f3d136c8e708cc653f)
 Thay đổi giao diện:
 * Kiểm tra xem có tồn tại các files sau hay không. Nếu có thì chép các file tương ứng từ thư mục themes/default/fonts/ sang thư mục themes/tên_theme/fonts/: NukeVietIcons.svg, NukeVietIcons.ttf, NukeVietIcons.woff, NukeVietIcons.woff2
