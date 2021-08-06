@@ -1,6 +1,125 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Thêm nút Zalo vào module Contact](https://github.com/nukeviet/nukeviet/commit/0560c798b97342085aa246f3d136c8e708cc653f)
+Thay đổi giao diện:
+* Kiểm tra xem có tồn tại các files sau hay không. Nếu có thì chép các file tương ứng từ thư mục themes/default/fonts/ sang thư mục themes/tên_theme/fonts/: NukeVietIcons.svg, NukeVietIcons.ttf, NukeVietIcons.woff, NukeVietIcons.woff2
+* themes/tên_theme/css/style.css
+
+Tìm đến:
+```css
+.icon-nukeviet:before {...}
+```
+Thêm lên trên:
+```css
+.icon-zalo:before {
+    content: "\e90b";
+}
+
+.icon-skype:before {
+    content: "\e90a";
+}
+
+.icon-caret-right:before {
+    content: "\e906";
+}
+
+.icon-caret-left:before {
+    content: "\e907";
+}
+
+.icon-caret-up:before {
+    content: "\e908";
+}
+
+.icon-caret-down:before {
+    content: "\e909";
+}
+
+.icon-crown:before {
+    content: "\e905";
+}
+
+.icon-error:before {
+    content: "\e902";
+}
+
+.icon-success:before {
+    content: "\e903";
+}
+
+.icon-info:before {
+    content: "\e904";
+}
+
+.icon-eye:before {
+    content: "\e900";
+}
+
+.icon-eye-slash:before {
+    content: "\e901";
+}
+```
+* themes/tên_theme/modules/contact/block.contact_default.tpl, themes/tên_theme/modules/contact/block.contact_list.tpl
+
+Tìm đến dòng:
+```html
+<!-- BEGIN: other --><li>{OTHER.name}:&nbsp; {OTHER.value}</li><!-- END: other -->
+```
+Thêm lên trên:
+```html
+<!-- BEGIN: zalo --><li><em class="icon-zalo"></em>&nbsp;<!-- BEGIN: item --><!-- BEGIN: comma -->&nbsp; <!-- END: comma --><a href="https://zalo.me/{ZALO.value}" title="{ZALO.name}">{ZALO.value}</a><!-- END: item --></li><!-- END: zalo -->
+```
+* themes/tên_theme/modules/contact/block.department.tpl
+
+Tìm đến dòng:
+```html
+<!-- BEGIN: other -->
+```
+Thêm lên trên:
+```html
+                <!-- BEGIN: zalo -->
+                <tr>
+                    <td>{ZALO.name}</td>
+                    <td><!-- BEGIN: item --><!-- BEGIN: comma -->&nbsp; <!-- END: comma --><a href="https://zalo.me/{ZALO.value}" title="{ZALO.name}">{ZALO.value}</a><!-- END: item --></td>
+                </tr>
+                <!-- END: zalo -->
+```
+* themes/tên_theme/modules/contact/block.supporter.tpl
+
+Tìm đến dòng:
+```html
+<!-- BEGIN: other -->
+```
+Thêm lên trên:
+```html
+        <!-- BEGIN: zalo -->
+        <li><em class="icon-zalo"></em>&nbsp;<!-- BEGIN: item -->
+            <!-- BEGIN: comma -->&nbsp; <!-- END: comma -->
+            <a href="https://zalo.me/{ZALO.value}" title="{ZALO.name}">{ZALO.value}</a>
+        <!-- END: item --></li>
+        <!-- END: zalo -->
+```
+* themes/tên_theme/modules/contact/main.tpl
+
+Tìm đến dòng:
+```html
+<!-- BEGIN: other -->
+```
+Thêm lên trên:
+```html
+                    <!-- BEGIN: zalo -->
+                    <p>
+                        <em class="icon-zalo fa-horizon margin-right"></em>{ZALO.name}: <span>
+                            <!-- BEGIN: item -->
+                            <!-- BEGIN: comma -->&nbsp; <!-- END: comma -->
+                            <a href="https://zalo.me/{ZALO.value}" class="black">{ZALO.value}</a>
+                        <!-- END: item -->
+                        </span>
+                    </p>
+                    <!-- END: zalo -->
+```
+
 ### [Thêm Anti-CSRF token vào form Login](https://github.com/nukeviet/nukeviet/commit/937e0d0e0ff02a7f77c837150d2840d94f4487a0)
 Thay đổi giao diện:
 * themes/tên_theme/modules/users/login_form.tpl
