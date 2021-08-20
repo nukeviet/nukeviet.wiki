@@ -1,6 +1,83 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Cải thiện tính năng quản lý bài viết của tác giả trong module tin tức](https://github.com/nukeviet/nukeviet/commit/de11500c654ebc1ef8fa1d52ce9a57025b22280b)
+Thay đổi giao diện:
+* themes/tên_theme/modules/news/content.tpl
+Tìm đến:
+```html
+<!-- END: your_articles -->
+```
+Thêm lên trên:
+```html
+
+<div class="news_column">
+    <!-- BEGIN: news -->
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <!-- BEGIN: status_note -->
+            <div class="alert alert-warning">
+                {CONTENT.status_note}
+            </div>
+            <!-- END: status_note -->
+            <!-- BEGIN: image -->
+            <a href="{CONTENT.link}" title="{CONTENT.title}" {CONTENT.target_blank}><img alt="{HOMEIMGALT1}" src="{HOMEIMG1}" width="{IMGWIDTH1}" class="img-thumbnail pull-left imghome" /></a>
+            <!-- END: image -->
+            <h3>
+                <a href="{CONTENT.link}" title="{CONTENT.title}" {CONTENT.target_blank}>{CONTENT.title}</a>
+            </h3>
+            <div class="text-muted">
+                <ul class="list-unstyled list-inline">
+                    <li><em class="fa fa-clock-o">&nbsp;</em> {CONTENT.publtime}</li>
+                    <li><em class="fa fa-eye">&nbsp;</em> {LANG.view}: {CONTENT.hitstotal}</li>
+                </ul>
+            </div>
+            {CONTENT.hometext}
+            <!-- BEGIN: adminlink -->
+            <p class="text-right">
+                {ADMINLINK}
+            </p>
+            <!-- END: adminlink -->
+        </div>
+    </div>
+    <!-- END: news -->
+</div>
+<!-- BEGIN: generate_page -->
+<div class="clearfix"></div>
+<div class="text-center">
+    {GENERATE_PAGE}
+</div>
+<!-- END: generate_page -->
+```
+Tìm đến:
+```html
+     <ul class="list-inline text-center">
+        <input type="hidden" name="contentid" value="{DATA.id}" />
+        <input type="hidden" name="checkss" value="{CHECKSS}" />
+        ...
+    </ul>
+    <br />
+</form>
+<!-- END: main -->
+```
+Thay bằng:
+```html
+    <div class="form-inline text-center">
+        <div class="form-group">
+            <select class="form-control" name="status" style="width: auto">
+                <!-- BEGIN: save_status -->
+                <option value="{SAVE_STATUS.val}" {SAVE_STATUS.sel}>{SAVE_STATUS.name}</option>
+                <!-- END: save_status -->
+            </select>
+            <input type="hidden" name="save" value="1" />
+            <input type="submit" class="btn btn-primary" value="{GLANG.submit}" onclick="btnClickSubmit(event,this.form);">
+        </div>
+    </div>
+    <br />
+</form>
+<!-- END: main -->
+```
+
 ### [Thêm khả năng loại trừ kết nối đến các tệp js của Giao diện mặc định](https://github.com/nukeviet/nukeviet/commit/7ba0c58b2ee59ea41a1176f1eb3a2108bfa38932)
 _Ghi chú: Mặc định, khi ở giao diện đang sử dụng không có file js của module nào đó, nhưng tồn tại ở theme Default, thì hệ thống kết nối với file js của theme Default. Nếu không muốn module nào đó kết nối với file js của theme Default, hãy thêm file rỗng sau: themes/tên_theme_đang_sử_dụng/js/tên_module.nojs_
 
