@@ -4,6 +4,7 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ### [Block Headline của module News: Chuyển mã JS trong PHP sang file TPL](https://github.com/nukeviet/nukeviet/commit/e6063f4c5c6cec055a94d9365edfd4de276f31e7)
 Thay đổi giao diện:
 * themes/tên_theme/modules/news/block_headline.tpl
+
 Tìm đến:
 ```html
 <link type="text/css" rel="stylesheet" href="{NV_STATIC_URL}themes/{TEMPLATE}/css/contentslider.css" />
