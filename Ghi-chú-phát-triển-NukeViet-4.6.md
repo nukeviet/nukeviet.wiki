@@ -1,6 +1,70 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Block Headline của module News: Chuyển mã JS trong PHP sang file TPL](https://github.com/nukeviet/nukeviet/commit/e6063f4c5c6cec055a94d9365edfd4de276f31e7)
+Thay đổi giao diện:
+* themes/tên_theme/modules/news/block_headline.tpl
+Tìm đến:
+```html
+<link type="text/css" rel="stylesheet" href="{NV_STATIC_URL}themes/{TEMPLATE}/css/contentslider.css" />
+```
+Thêm xuống dưới:
+```html
+<script src="{NV_STATIC_URL}{NV_ASSETS_DIR}/js/jquery/jquery.imgpreload.min.js"></script>
+<script src="{NV_STATIC_URL}themes/{TEMPLATE}/js/contentslider.js"></script>
+<script src="{NV_STATIC_URL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.js"></script>
+```
+Tìm đến:
+```html
+<!-- BEGIN: tooltip -->
+<script type="text/javascript">
+$(document).ready(function() {$("[data-rel='block_headline_tooltip'][data-content!='']").tooltip({
+    placement: "{TOOLTIP_POSITION}",
+    html: true,
+    title: function(){return ( $(this).data('img') == '' ? '' : '<img class="img-thumbnail pull-left margin_image" src="' + $(this).data('img') + '" width="90" />' ) + '<p class="text-justify">' + $(this).data('content') + '</p><div class="clearfix"></div>';}
+});});
+</script>
+<!-- END: tooltip -->
+```
+Thay bằng:
+```html
+<script>
+$(function() {
+<!-- BEGIN: imgpreload -->
+    var b = [{IMGPRELOAD}];
+    $.imgpreload(b, function() {
+        for (var c = b.length, a = 0; a < c; a++) $("#slImg" + a).attr("src", b[a]);
+        featuredcontentslider.init({
+            id: "slider1",
+            contentsource: ["inline", ""],
+            toc: "#increment",
+            nextprev: ["&nbsp;", "&nbsp;"],
+            revealtype: "click",
+            enablefade: [true, 0.2],
+            autorotate: [true, 3E3],
+            onChange: function() {}
+        });
+        $("#tabs").tabs({
+            ajaxOptions: {
+                error: function(e, f, g, d) {
+                    $(d.hash).html("Couldnt load this tab.")
+                }
+            }
+        });
+        $("#topnews").show()
+    });
+<!-- END: imgpreload -->
+<!-- BEGIN: tooltip -->
+    $("[data-rel='block_headline_tooltip'][data-content!='']").tooltip({
+        placement: "{TOOLTIP_POSITION}",
+        html: true,
+        title: function(){return ( $(this).data('img') == '' ? '' : '<img class="img-thumbnail pull-left margin_image" src="' + $(this).data('img') + '" width="90" />' ) + '<p class="text-justify">' + $(this).data('content') + '</p><div class="clearfix"></div>';}
+    });
+<!-- END: tooltip -->
+});
+</script>
+```
+
 ### [Cải thiện tính năng quản lý bài viết của tác giả trong module tin tức](https://github.com/nukeviet/nukeviet/commit/de11500c654ebc1ef8fa1d52ce9a57025b22280b)
 Thay đổi giao diện:
 * themes/tên_theme/modules/news/content.tpl
