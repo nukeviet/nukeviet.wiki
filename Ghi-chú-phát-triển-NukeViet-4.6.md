@@ -1,6 +1,13 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Xóa "Yahoo" đã lỗi thời khỏi module Contact](https://github.com/nukeviet/nukeviet/commit/e1063742bdfb59a672b89d4153250a2268e83635)
+Thay đổi giao diện:
+* Tìm và xóa:
+```html
+<!-- BEGIN: yahoo -->...<!-- END: yahoo -->
+```
+
 ### [Block Headline của module News: Chuyển mã JS trong PHP sang file TPL](https://github.com/nukeviet/nukeviet/commit/e6063f4c5c6cec055a94d9365edfd4de276f31e7)
 Thay đổi giao diện:
 * themes/tên_theme/modules/news/block_headline.tpl
