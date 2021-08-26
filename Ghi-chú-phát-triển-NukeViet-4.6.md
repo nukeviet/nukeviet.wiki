@@ -1,6 +1,19 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Thêm phương án trình bày RSS ở cấp độ theme](https://github.com/nukeviet/nukeviet/commit/f819507cc5f38bf0209129db344947e27aff8913)
+* Tìm đến:
+```php
+nv_rss_generate(...);
+exit();
+```
+Thêm lên trên:
+```php
+if (file_exists(NV_ROOTDIR . '/themes/' . $module_info['template'] . '/css/rss.xsl')) {
+    $channel['xsltheme'] = $module_info['template'];
+}
+```
+
 ### [Xóa "Yahoo" đã lỗi thời khỏi module Contact](https://github.com/nukeviet/nukeviet/commit/e1063742bdfb59a672b89d4153250a2268e83635)
 Thay đổi giao diện:
 * Tìm và xóa:
