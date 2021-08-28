@@ -2,7 +2,7 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
 ### [Thêm phương án trình bày RSS ở cấp độ theme](https://github.com/nukeviet/nukeviet/commit/f819507cc5f38bf0209129db344947e27aff8913)
-* Tìm đến nv_rss_generate trong chức năng rss (thường ở các file modules/news/funcs/rss.php của các module không phải trong nukeviet mặc định):
+* Tìm đến nv_rss_generate trong chức năng rss (thường ở các file modules/modules_name/funcs/rss.php của các module không phải trong nukeviet mặc định):
 ```php
 nv_rss_generate(...);
 exit();
