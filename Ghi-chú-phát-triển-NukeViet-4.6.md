@@ -1,6 +1,20 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Cập nhật biểu mẫu đăng ký của module Users](https://github.com/nukeviet/nukeviet/commit/8267fb2f8463454a8be64de6d87573c86581385c)
+Thay đổi giao diện:
+* themes/tên_theme/modules/users/register_form.tpl
+
+Tìm đến:
+```html
+data-pattern="/^(.){{PASS_MINLENGTH},{PASS_MAXLENGTH}}$/"
+```
+Thay bằng:
+```html
+data-pattern="{PASSWORD_PATTERN}"
+```
+
+
 ### [Sửa lỗi popup không đóng khi hoàn thành cập nhật hình đại diện](https://github.com/nukeviet/nukeviet/commit/862b998e6ed3fd1b442daa05e5b96246ed11ba96)
 Sửa giao diện:
 *  themes/tên_theme/modules/users/avatar.tpl
