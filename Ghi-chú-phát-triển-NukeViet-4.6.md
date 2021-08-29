@@ -1,6 +1,35 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Sửa lỗi popup không đóng khi hoàn thành cập nhật hình đại diện](https://github.com/nukeviet/nukeviet/commit/862b998e6ed3fd1b442daa05e5b96246ed11ba96)
+Sửa giao diện:
+*  themes/tên_theme/modules/users/avatar.tpl
+
+Tìm đến:
+```html
+        <!-- BEGIN: complete2 -->
+        if ('{DATA.client}' != '') {
+            window.opener.postMessage('nv.reload', '{DATA.client}');
+        } else {
+            window.opener.location.reload();
+        }
+        window.close();
+        <!-- END: complete2 -->
+```
+Thay bằng:
+```html
+        <!-- BEGIN: complete2 -->
+        $(window).on("unload", function() {
+            if ('{DATA.client}' != '') {
+                window.opener.postMessage('nv.reload', '{DATA.client}');
+            } else {
+                window.opener.location.reload();
+            }
+        });
+        window.close();
+        <!-- END: complete2 -->
+```
+
 ### [Thêm phương án trình bày RSS ở cấp độ theme](https://github.com/nukeviet/nukeviet/commit/f819507cc5f38bf0209129db344947e27aff8913)
 * Tìm đến nv_rss_generate trong chức năng rss (thường ở các file modules/modules_name/funcs/rss.php của các module không phải trong nukeviet mặc định):
 ```php
