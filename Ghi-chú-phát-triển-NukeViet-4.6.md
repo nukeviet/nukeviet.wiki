@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### [Cập nhật function lostpass_validForm](https://github.com/nukeviet/nukeviet/commit/5e809866dde86cac9c3e9089dde69c5a8e686e11)
+Thay đổi giao diện:
+* themes/tên_theme/js/users.js
+
+Thay function lostpass_validForm như [ở đây](https://github.com/nukeviet/nukeviet/blob/5e809866dde86cac9c3e9089dde69c5a8e686e11/themes/default/js/users.js#L320-L381)
+
 ### [Cập nhật biểu mẫu đăng ký của module Users](https://github.com/nukeviet/nukeviet/commit/8267fb2f8463454a8be64de6d87573c86581385c)
 Thay đổi giao diện:
 * themes/tên_theme/modules/users/register_form.tpl
