@@ -1,6 +1,36 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### Thêm link quay lại quản lý nhóm từ khu vực thiết lập giao diện
+Thay đổi giao diện
+* themes/tên_theme/modules/users/info.tpl
+
+Tìm đến:
+```html
+<div id="edit_basic"...>
+...
+<input type="button" value="{GLANG.reset}" class="btn btn-default" onclick="validReset(this.form);return!1;" />
+```
+và:
+```html
+<div id="edit_password"...>
+...
+<input type="button" value="{GLANG.reset}" class="btn btn-default" onclick="validReset(this.form);return!1;" />
+```
+và:
+```html
+<div id="edit_others"...>
+...
+<input type="button" value="{GLANG.reset}" class="btn btn-default" onclick="validReset(this.form);return!1;" />
+```
+Thêm xuống dưới (3 khu vực):
+```html
+<!-- BEGIN: return_group_manage -->
+<br/><br/>
+<a href="{GROUP_MANAGE.link}"><em class="fa fa-caret-right margin-right-sm"></em>{GROUP_MANAGE.title}</a>
+<!-- END: return_group_manage -->
+```
+
 ### [Cập nhật function lostpass_validForm](https://github.com/nukeviet/nukeviet/commit/5e809866dde86cac9c3e9089dde69c5a8e686e11)
 Thay đổi giao diện:
 * themes/tên_theme/js/users.js
