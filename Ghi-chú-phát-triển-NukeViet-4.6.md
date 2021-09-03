@@ -1,7 +1,13 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
-### Thêm link quay lại khu vực "Quản lý nhóm" từ khu vực "Thiết lập giao diện"
+### Cập nhật trang hiển thị thông tin thành viên
+Thay đổi giao diện:
+* themes/default/modules/users/viewdetailusers.tpl
+
+Thay mới toàn bộ nội dung giống như [ở đây](https://github.com/nukeviet/nukeviet/blob/nukeviet4.6/themes/default/modules/users/viewdetailusers.tpl)
+
+### Thêm link quay lại khu vực "Quản lý nhóm" từ khu vực "Thiết lập tài khoản"
 Thay đổi giao diện
 * themes/tên_theme/modules/users/info.tpl
 
