@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
-### Chuyển kết nối với file css ra ngoài giao diện
+### [Chuyển kết nối file css ra ngoài giao diện](https://github.com/nukeviet/nukeviet/commit/cf771513e9ffc05aafe0f4f01026c16fb80ffcea)
 Thay đổi giao diện:
 *  themes/tên_theme/modules/users/block.login.tpl
 
