@@ -1,9 +1,22 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này vào sẽ phải sửa lại giao diện
 
+### Chuyển kết nối với file css ra ngoài giao diện
+Thay đổi giao diện:
+*  themes/tên_theme/modules/users/block.login.tpl
+
+Tìm đến:
+```html
+<!-- BEGIN: main -->
+```
+Thêm xuống dưới:
+```html
+<link rel="StyleSheet" href="{NV_STATIC_URL}themes/{BLOCK_CSS}/css/users.css">
+```
+
 ### Cập nhật trang hiển thị thông tin thành viên
 Thay đổi giao diện:
-* themes/default/modules/users/viewdetailusers.tpl
+* themes/tên_theme/modules/users/viewdetailusers.tpl
 
 Thay mới toàn bộ nội dung giống như [ở đây](https://github.com/nukeviet/nukeviet/blob/nukeviet4.6/themes/default/modules/users/viewdetailusers.tpl)
 
