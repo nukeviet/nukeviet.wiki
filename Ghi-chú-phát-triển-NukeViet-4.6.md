@@ -1,6 +1,14 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Fix lỗi JS liên quan đến reCaptcha
+* themes/tên_theme/js/news.js
+
+Thay đổi function newsSendMailModal với nội dung như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ab697d2d695799410f9fe937ac4a9647c11bfc0/themes/default/js/news.js#L101-L124)
+* themes/tên_theme/js/users.js
+
+Thay đổi function lostpass_validForm với nội dung như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ab697d2d695799410f9fe937ac4a9647c11bfc0/themes/default/js/users.js#L320-L384)
+
 ### [Chuyển kết nối file css ra ngoài giao diện](https://github.com/nukeviet/nukeviet/commit/cf771513e9ffc05aafe0f4f01026c16fb80ffcea)
 Thay đổi giao diện:
 *  themes/tên_theme/modules/users/block.login.tpl
