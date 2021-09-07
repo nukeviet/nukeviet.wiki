@@ -1,5 +1,5 @@
 ## Phát triển 4.5.00
-### Cập nhật quản lý tập trung Captcha
+### [Cập nhật quản lý tập trung Captcha](https://github.com/nukeviet/nukeviet/commit/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0)
 ```sql
 DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `config_name`='captcha_type_comm';
 DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `module`='news' AND `config_name`='ucaptcha_type';
