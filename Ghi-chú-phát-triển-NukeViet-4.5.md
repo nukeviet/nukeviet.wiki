@@ -17,8 +17,8 @@ Ghi chú nâng cấp các module ngoài hệ thống:
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'tên_module', 'captcha_type', 'captcha');
 ```
 * Xóa toàn bộ phần cấu hình captcha của module (Nếu có)
-* Ở khu vực kiểm tra captcha (thường ở trong các file trong thư mục modules/tên_module/funcs cần chỉnh lại giống [ở đây](https://github.com/nukeviet/nukeviet/blob/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0/modules/contact/funcs/main.php#L115-L132) (Biến $module_captcha được xác định ở phương diện toàn cục, thay thế cho $module_config[$module_name]['captcha_type'] ở phiên bản 4.5.00 hoặc $global_config['captcha_type'] ở phiên bản 4.4.00 về trước).
-* Ở function hiển thị captcha (thường ở trong file modules/tên_module/theme.php cần gọi biến toàn cục:
+* Ở khu vực kiểm tra captcha (thường ở trong các file trong thư mục `modules/tên_module/funcs` cần chỉnh lại giống [ở đây](https://github.com/nukeviet/nukeviet/blob/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0/modules/contact/funcs/main.php#L115-L132) (Biến `$module_captcha` được xác định ở phương diện toàn cục, thay thế cho `$module_config[$module_name]['captcha_type']` ở phiên bản 4.5.00 hoặc `$global_config['captcha_type']` ở phiên bản 4.4.00 về trước).
+* Ở function hiển thị captcha (thường ở trong file `modules/tên_module/theme.php` cần gọi biến toàn cục:
 ```php
 global ..., $module_captcha;
 ```
