@@ -1,6 +1,33 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Cập nhật quản lý tập trung Captcha](https://github.com/nukeviet/nukeviet/commit/4defc8bc2e0cf99742421c0a75ed36baaa8e1c55)
+_(Đã cập nhật vào NukeViet 4.5.01)_
+
+```sql
+DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `config_name`='captcha_type_comm';
+DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `module`='news' AND `config_name`='ucaptcha_type';
+DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `module`='news' AND `config_name`='scaptcha_type';
+
+UPDATE `nv4_config` SET `config_name`='captcha_type' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='ucaptcha_type';
+UPDATE `nv4_config` SET `config_name`='captcha_area' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='ucaptcha_area';
+
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'comment', 'captcha_type', 'captcha');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'captcha_type', 'captcha');
+```
+Ghi chú nâng cấp các module ngoài hệ thống:
+* Thêm vào cơ sở dữ liệu:
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'tên_module', 'captcha_type', 'captcha');
+```
+* Xóa toàn bộ phần cấu hình captcha của module (Nếu có)
+* Ở khu vực kiểm tra captcha (thường ở trong các file trong thư mục `modules/tên_module/funcs` cần chỉnh lại giống [ở đây](https://github.com/nukeviet/nukeviet/blob/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0/modules/contact/funcs/main.php#L115-L132) (Biến `$module_captcha` được xác định ở phương diện toàn cục, thay thế cho `$module_config[$module_name]['captcha_type']` ở phiên bản 4.5.00 hoặc `$global_config['captcha_type']` ở phiên bản 4.4.00 về trước).
+* Ở function hiển thị captcha (thường ở trong file `modules/tên_module/theme.php` cần gọi biến toàn cục:
+```php
+global ..., $module_captcha;
+```
+Và chỉnh lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0/modules/contact/theme.php#L243-L259)
+
 ### Fix lỗi JS liên quan đến reCaptcha
 * themes/tên_theme/js/news.js
 
