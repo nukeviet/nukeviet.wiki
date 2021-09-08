@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Sửa lại tính năng thêm quảng cáo](https://github.com/nukeviet/nukeviet/commit/1b5f26a37a2ea58a38aa3afddd4f101bfadaea5f)
+* `themes/tên_theme/js/banners.js`: Sửa lại nội dung như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/1b5f26a37a2ea58a38aa3afddd4f101bfadaea5f/themes/default/js/banners.js)
+* `themes/tên_theme/modules/banners/addads.tpl`: Sửa lại nội dung như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/1b5f26a37a2ea58a38aa3afddd4f101bfadaea5f/themes/default/modules/banners/addads.tpl)
+
 ### [Cập nhật quản lý tập trung Captcha](https://github.com/nukeviet/nukeviet/commit/4defc8bc2e0cf99742421c0a75ed36baaa8e1c55)
 _(Đã cập nhật vào NukeViet 4.5.01)_
 
