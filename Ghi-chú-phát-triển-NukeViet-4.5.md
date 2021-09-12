@@ -1,4 +1,13 @@
 ## Phát triển 4.5.00
+### Viết lại mã JS của module Statistics khi nâng cấp Chart.js lên v3.x
+
+Sửa file themes/tên_theme/modules/statistics/main.tpl
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/80b37c6824a5b9832d71b51841c9ccd897b4bc6f/themes/default/modules/statistics/main.tpl#L17-L74) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/d758a58057b05eae95cb72d0cb82bab7aba38bf5/themes/default/modules/statistics/main.tpl#L17-L70)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/80b37c6824a5b9832d71b51841c9ccd897b4bc6f/themes/default/modules/statistics/main.tpl#L91-L123) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/d758a58057b05eae95cb72d0cb82bab7aba38bf5/themes/default/modules/statistics/main.tpl#L87-L108)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/80b37c6824a5b9832d71b51841c9ccd897b4bc6f/themes/default/modules/statistics/main.tpl#L140-L197) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/d758a58057b05eae95cb72d0cb82bab7aba38bf5/themes/default/modules/statistics/main.tpl#L125-L178)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/80b37c6824a5b9832d71b51841c9ccd897b4bc6f/themes/default/modules/statistics/main.tpl#L214-L271) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/d758a58057b05eae95cb72d0cb82bab7aba38bf5/themes/default/modules/statistics/main.tpl#L195-L247)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/80b37c6824a5b9832d71b51841c9ccd897b4bc6f/themes/default/modules/statistics/main.tpl#L288-L345) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/d758a58057b05eae95cb72d0cb82bab7aba38bf5/themes/default/modules/statistics/main.tpl#L264-L317)
+
 ### [Cập nhật quản lý tập trung Captcha](https://github.com/nukeviet/nukeviet/commit/e22f2ebb325f7dc04cc4bb7e8897c02e0c8ed5b0)
 ```sql
 DELETE FROM `nv4_config` WHERE  `lang`='vi' AND `config_name`='captcha_type_comm';
