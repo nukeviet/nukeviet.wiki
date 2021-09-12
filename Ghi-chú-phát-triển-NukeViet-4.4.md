@@ -1,3 +1,12 @@
+### Viết lại mã JS của module Statistics khi nâng cấp Chart.js lên v3.x
+
+Sửa file themes/tên_theme/modules/statistics/main.tpl
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L17-L74) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L17-L70)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L91-L123) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L87-L108)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L140-L197) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L125-L178)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L214-L271) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L195-L247)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L288-L345) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L264-L317)
+
 ### Chỉnh sửa giao diện news
 
 https://github.com/nukeviet/nukeviet/pull/3027/files
