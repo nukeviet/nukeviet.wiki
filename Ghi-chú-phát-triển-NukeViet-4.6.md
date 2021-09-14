@@ -1,6 +1,18 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Tách HTML ra khỏi PHP code của module Voting
+* themes/tên_theme/modules/voting/global.voting.tpl
+
+Tìm đến:
+```html
+<!-- BEGIN: main -->
+```
+Thêm xuống dưới:
+```html
+<script src="{NV_STATIC_URL}themes/{TEMPLATE}/js/voting.js"></script>
+```
+
 ### Viết lại module Statistics
 * Thêm file [themes/tên_theme/js/chartstat.js](https://raw.githubusercontent.com/nukeviet/nukeviet/884357e30e0c455af65904d4811918a775dd4502/themes/default/js/chartstat.js)
 * Thay mới [themes/tên_theme/modules/statistics/allbots.tpl](https://raw.githubusercontent.com/nukeviet/nukeviet/ba0035c8f7f7a3b2a62eb008f9a486ccb5324edc/themes/default/modules/statistics/allbots.tpl)
