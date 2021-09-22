@@ -8,6 +8,16 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 Ghi chú:
 * Thuộc tính `nonce` phục vụ cho chính sách bảo mật nội dung của một trang web, quyết định việc script nào đó có được áp dụng hay không (script chỉ được thực thi khi có thuộc tính `nonce` do hệ thống tự động xác định và thêm vào). Nó được coi là an toàn và dùng để thay thế `unsafe-inline` trong CSP.
 * Khi bật thuộc tính này, hệ thống sẽ tự động tạo mã `nonce` 20 ký tự ngẫu nhiên và thêm vào các script được liệt kê trong các file TPL (chứ không phải do người dùng đưa vào). Lúc đó, chỉ các script có `nonce` mới được thực thi.
+* Hệ thống không thể tự động thêm nonce vào các script được chèn vào html từ mã php, cho nên cần thực hiện việc này thủ công như sau:
+
+Tìm trong thư mục modules tất cả các trường hợp có chứa khóa:
+```html
+<script
+```
+Kiểm tra xem nó đã được thêm nonce chưa, nếu chưa thì thay thế bằng:
+```html
+<script' . (defined('NV_SCRIPT_NONCE') ? ' nonce="' . NV_SCRIPT_NONCE . '"' : '') . '
+```
 * Thuộc tính này cũng vô hiệu hóa các thuộc tính quản lý sự kiện nội tuyến trong mã HTML (bắt đầu bằng `on` như `onclick`, `onload`, `onsubmit`...) hay các giá trị có `javascript:`. Như vậy, trước khi bật thuộc tính này cần sửa lại như ví dụ sau:
 
 Tìm đến:
