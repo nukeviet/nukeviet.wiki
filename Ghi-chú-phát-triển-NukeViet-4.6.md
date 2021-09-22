@@ -26,6 +26,7 @@ $(function() {
 })
 </script>
 ```
+Tốt nhất nên ghi `$(function() {...})` trên vào trong file JS chạy cùng trang (ví dụ: main.js, news.js...)
 
 ### Tách HTML ra khỏi PHP code của module Voting
 * themes/tên_theme/modules/voting/global.voting.tpl
