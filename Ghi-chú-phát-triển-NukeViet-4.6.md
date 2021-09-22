@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Kích hoạt thuộc tính nonce cho các script
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_csp_script_nonce', '0');
+```
+Chú ý: Thuộc tính này chỉ nên bật khi trong mã HTML không có các thuộc tính quản lý sự kiện nội tuyến như onclick, onload...
+
 ### Tách HTML ra khỏi PHP code của module Voting
 * themes/tên_theme/modules/voting/global.voting.tpl
 
