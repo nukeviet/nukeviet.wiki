@@ -6,9 +6,9 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_csp_script_nonce', '0');
 ```
 Ghi chú:
-* Thuộc tính nonce phục vụ cho chính sách bảo mật nội dung của một trang web, quyết định việc script nào đó có được áp dụng hay không (script chỉ được áp dụng khi có thuộc tính nonce do hệ thống tự động xác định và thêm vào). Nó được coi là an toàn và dùng để thay thế unsafe-inline trong CSP.
-* Khi bật thuộc tính này, hệ thống sẽ tự động tạo mã nonce 20 ký tự ngẫu nhiên và thêm vào các script được liệt kê trong các file TPL (chứ không phải do người dùng đưa vào). Lúc đó, chỉ các script có nonce mới được thực thi.
-* Thuộc tính này cũng vô hiệu hóa các thuộc tính quản lý sự kiện nội tuyến trong mã HTML như onclick, onload... Như vậy, trước khi bật thuộc tính này cần sửa lại như ví dụ sau:
+* Thuộc tính `nonce` phục vụ cho chính sách bảo mật nội dung của một trang web, quyết định việc script nào đó có được áp dụng hay không (script chỉ được áp dụng khi có thuộc tính `nonce` do hệ thống tự động xác định và thêm vào). Nó được coi là an toàn và dùng để thay thế `unsafe-inline` trong CSP.
+* Khi bật thuộc tính này, hệ thống sẽ tự động tạo mã `nonce` 20 ký tự ngẫu nhiên và thêm vào các script được liệt kê trong các file TPL (chứ không phải do người dùng đưa vào). Lúc đó, chỉ các script có `nonce` mới được thực thi.
+* Thuộc tính này cũng vô hiệu hóa các thuộc tính quản lý sự kiện nội tuyến trong mã HTML như `onclick`, `onload`... hay các giá trị có `javascript:`. Như vậy, trước khi bật thuộc tính này cần sửa lại như ví dụ sau:
 
 Tìm đến:
 ```html
