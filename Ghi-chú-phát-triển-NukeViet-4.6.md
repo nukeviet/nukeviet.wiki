@@ -5,7 +5,26 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_csp_script_nonce', '0');
 ```
-Chú ý: Thuộc tính này chỉ nên bật khi trong mã HTML không có các thuộc tính quản lý sự kiện nội tuyến như onclick, onload...
+Ghi chú:
+* Thuộc tính nonce phục vụ cho chính sách bảo mật nội dung của một trang web, quyết định việc script nào đó có được áp dụng hay không (script chỉ được áp dụng khi có thuộc tính nonce do hệ thống tự động xác định và thêm vào). Nó được coi là an toàn và dùng để thay thế unsafe-inline trong CSP.
+- Thuộc tính này cũng vô hiệu hóa các thuộc tính quản lý sự kiện nội tuyến như onclick, onload... Như vậy, trước khi bật thuộc tính này cần sửa lại như ví dụ sau:
+
+Tìm đến:
+```html
+<button type="button" onclick="myFunction();">
+```
+Thay bằng:
+```html
+<button type="button" data-toggle="myFunction">
+<script>
+$(function() {
+    $('[data-toggle=myFunction]').on('click', function(e) {
+        e.preventDefault();
+        myFunction()
+    })
+})
+</script>
+```
 
 ### Tách HTML ra khỏi PHP code của module Voting
 * themes/tên_theme/modules/voting/global.voting.tpl
