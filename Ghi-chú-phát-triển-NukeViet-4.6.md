@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
-### Kích hoạt thuộc tính nonce cho các script
+### [Kích hoạt thuộc tính nonce cho các script](https://github.com/nukeviet/nukeviet/commit/f4148969bbe136f41e0277dfd64d9d44781b701e)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_csp_script_nonce', '0');
 ```
