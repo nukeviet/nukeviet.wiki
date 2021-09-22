@@ -12,11 +12,11 @@ Ghi chú:
 
 Tìm đến:
 ```html
-<button type="button" onclick="myFunction();">
+<button type="button" onclick="myFunction();">My Button</button>
 ```
 Thay bằng:
 ```html
-<button type="button" data-toggle="myFunction">
+<button type="button" data-toggle="myFunction">My Button</button>
 <script>
 $(function() {
     $('[data-toggle=myFunction]').on('click', function(e) {
