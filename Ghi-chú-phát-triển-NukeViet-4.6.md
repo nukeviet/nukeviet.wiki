@@ -1,6 +1,176 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Thay thế jquery rating plugin đã lỗi thời (dùng eval) bằng rating riêng của NV
+*  themes/tên_theme/modules/news/detail.tpl
+
+Xóa đoạn:
+```html
+<script type="text/javascript" src="{NV_STATIC_URL}{NV_ASSETS_DIR}/js/star-rating/jquery.rating.pack.js"></script>
+<script src="{NV_STATIC_URL}{NV_ASSETS_DIR}/js/star-rating/jquery.MetaData.js" type="text/javascript"></script>
+<link href="{NV_STATIC_URL}{NV_ASSETS_DIR}/js/star-rating/jquery.rating.css" type="text/css" rel="stylesheet"/>
+```
+Tìm đến:
+```html
+<!-- BEGIN: allowed_rating -->...<!-- END: allowed_rating -->
+```
+Thay bằng:
+```html
+<!-- BEGIN: allowed_rating -->
+<div class="news_column panel panel-default">
+    <div class="panel-body">
+        <form id="form3B" action="" data-toggle="rating" data-id="{NEWSID}" data-checkss="{NEWSCHECKSS}" data-checked="{DETAIL.numberrating_star}">
+            <div class="margin-bottom">
+                <section class="rating<!-- BEGIN: disablerating --> disabled<!-- END: disablerating -->">
+                    <input type="radio" id="rat_5" name="rate" value="5"/>
+                    <label for="rat_5" data-title="{LANG.star_verygood}"></label>
+                    <input type="radio" id="rat_4" name="rate" value="4"/>
+                    <label for="rat_4" data-title="{LANG.star_good}"></label>
+                    <input type="radio" id="rat_3" name="rate" value="3"/>
+                    <label for="rat_3" data-title="{LANG.star_ok}"></label>
+                    <input type="radio" id="rat_2" name="rate" value="2"/>
+                    <label for="rat_2" data-title="{LANG.star_poor}"></label>
+                    <input type="radio" id="rat_1" name="rate" value="1"/>
+                    <label for="rat_1" data-title="{LANG.star_verypoor}"></label>
+                </section>
+                <span class="feedback small" data-default="{RATINGFEEDBACK}" data-success="{LANG.rating_success}">{RATINGFEEDBACK}</span>
+            </div>
+            <div class="ratingInfo margin-top hidden">
+                <div id="stringrating">{STRINGRATING}</div>
+                <!-- BEGIN: data_rating -->
+                <div>
+                    <span itemscope itemtype="https://schema.org/AggregateRating"> <span class="hidden" itemprop="itemReviewed" itemscope itemtype="https://schema.org/CreativeWorkSeries"><span class="hidden" itemprop="name">{DETAIL.title}</span></span>{LANG.rating_average}: <span id="numberrating" itemprop="ratingValue">{DETAIL.numberrating}</span> / <span id="click_rating" itemprop="ratingCount">{DETAIL.click_rating}</span> {LANG.rating_count} <span class="hidden" itemprop="bestRating">5</span></span>
+                </div>
+                <!-- END: data_rating -->
+            </div>
+        </form>
+    </div>
+</div>
+<!-- END: allowed_rating -->
+```
+*  themes/tên_theme/js/news.js
+Tìm đến:
+```js
+$(document).ready(function() {...});
+```
+Thêm vào trong:
+```js
+    if ($('[data-toggle=rating]').length) {
+        var rat = $('[data-toggle=rating]'),
+            isDisabled = $('.rating', rat).is('.disabled'),
+            checkLoad = function(v) {
+                $('input[value=' + v + ']', rat).prop('checked', true)
+            },
+            sendrating = function(id, point, newscheckss) {
+                if (point >= 1 && point <= 5) {
+                    $.post(nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=rating&nocache=' + new Date().getTime(), 'id=' + id + '&checkss=' + newscheckss + '&point=' + point, function(res) {
+                        res = res.split('|');
+                        if (res[1] != '0' && res[2] != '0') {
+                            $('#stringrating').html(res[0]);
+                            $('#numberrating').text(res[1]);
+                            $('#click_rating').text(res[2]);
+                            checkLoad(Math.round(parseFloat(res[1])));
+                            $(".feedback", rat).text($(".feedback", rat).data('success'));
+                        } else {
+                            checkLoad(rat.data('checked'));
+                            $(".feedback", rat).text(res[0]);
+                        }
+
+                        $('.ratingInfo', rat).removeClass('hidden');
+                    })
+                }
+            };
+        $('label', rat).on("mouseenter", function() {
+            !isDisabled && $(".feedback", rat).text($(this).data('title'))
+        }).on("mouseleave", function() {
+            !isDisabled && $(".feedback", rat).text($(".feedback", rat).data('default'))
+        });
+        $('input', rat).on('click', function() {
+            if (!isDisabled) {
+                var point = $('input:checked', rat).val();
+                $('.rating', rat).addClass('disabled');
+                $('label', rat).off('mouseenter mouseleave click');
+                $(".feedback", rat).html('<span class="load-bar"></span>');
+                sendrating(rat.data('id'), point, rat.data('checkss'))
+            }
+        });
+
+        $('[type=radio]', rat).prop('checked', false);
+        if (!!rat.data('checked')) {
+            $('.ratingInfo', rat).removeClass('hidden');
+            checkLoad(rat.data('checked'))
+        }
+    }
+```
+*  themes/tên_theme/css/news.css
+Thêm xuống dưới cùng:
+```css
+.rating {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 0 4px;
+    line-height: 1;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background-color: #fff;
+    unicode-bidi: bidi-override;
+    direction: rtl
+}
+
+.rating input {
+    display: none
+}
+
+.rating label {
+    width: 18px;
+    height: 20px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #adb5bd;
+    text-align: center
+}
+
+.rating label::before {
+    font-family: FontAwesome;
+    content: "\f005";
+    display: inline-block;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    text-decoration: none
+}
+
+.rating.disabled input,
+.rating.disabled label {
+    pointer-events: none
+}
+
+.rating:not(.disabled) input + label {
+    cursor: pointer
+}
+
+.rating:not(.disabled) input + label:hover,
+.rating:not(.disabled) input + label:hover ~ label {
+    color: #dc0312
+}
+
+.rating:not(.disabled) input:checked + label:hover,
+.rating:not(.disabled) input:checked + label:hover ~ label,
+.rating:not(.disabled) input:checked ~ label:hover,
+.rating:not(.disabled) input:checked ~ label:hover ~ label,
+label:hover ~ .rating:not(.disabled) input:checked ~ label {
+    color: #dc0312
+}
+
+.rating input:checked ~ label {
+    color: #02659d
+}
+```
+
 ### Tách việc quản lý hiển thị captcha ra khỏi module
 Chú ý: Nếu vẫn để như cũ, captcha vẫn sử dụng được.
 * themes/tên_theme/layout/footer_only.tpl
