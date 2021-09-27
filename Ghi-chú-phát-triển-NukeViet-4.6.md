@@ -10,9 +10,9 @@ Tìm và thay thế trong thư mục themes (bằng từ khóa `on[a-z]+="`, d�
 - `onclick="this.target='{DATA.target}'"` => `data-target="{DATA.target}"`
 - `onclick="loginForm('');"` => `data-toggle="loginForm"`
 - `onclick="return loginForm('');"` => `data-toggle="loginForm"`
-- `onclick="modalShowByObj('xxx');"` => `data-toggle="modalShowByObj" data-obj="xxx"` (xxx là giá trị của thuộc tính [id] hoặc [class]
+- `onclick="modalShowByObj('xxx');"` => `data-toggle="modalShowByObj" data-obj="xxx"` (xxx là giá trị của thuộc tính [id] hoặc [class])
 - `onclick="modalShowByObj(this);"` => `data-toggle="modalShowByObj"`
-- `onclick="modalShowByObj('xxx', 'recaptchareset')"` => `data-toggle="modalShowByObj" data-obj="xxx" data-callback="recaptchareset"` (xxx là giá trị của thuộc tính [id] hoặc [class]
+- `onclick="modalShowByObj('xxx', 'recaptchareset')"` => `data-toggle="modalShowByObj" data-obj="xxx" data-callback="recaptchareset"` (xxx là giá trị của thuộc tính [id] hoặc [class])
 - `onclick="window.print()"` => `data-toggle="winCMD" data-cmd="print"`
 - `onclick="window.close()"` => `data-toggle="winCMD" data-cmd="close"`
 - `onclick=" window.close();return!1"` => `data-toggle="winCMD" data-cmd="close"`
