@@ -1,6 +1,168 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Tách các mã JS dùng chung cho tất cả các theme ra 1 file riêng
+*  themes/tên_theme/js/main.js
+1. Xóa các variable: `myTimerPage`, `myTimersecField`, `tip_autoclose`, `ftip_autoclose`, `reCapIDs`
+2. Xóa các function (nếu có): timeoutsesscancel, timeoutsessrun, locationReplace, checkAll, checkSingle, tipAutoClose, ftipAutoClose, loginForm, modalShow, modalShowByObj, cookie_notice_hide, change_captcha, isRecaptchaCheck, reCaptcha2Recreate, btnClickSubmit, reCaptcha2OnLoad, reCaptcha2Callback, reCaptcha2ApiLoad, reCaptchaExecute, reCaptcha3ApiLoad
+3. Thay đổi các function (nếu có): tipHide, ftipHide, tipShow, ftipShow, openID_load, showSubBreadcrumbs
+4. Tìm và xóa:
+```js
+    // Modify all empty link
+    $('a[href="#"], a[href=""]').on("click", function(e) {
+        e.preventDefault();
+    });
+```
+```js
+    // Add rel="noopener noreferrer nofollow" to all external links
+    $('a[href^="http"]').not('a[href*="' + location.hostname + '"]').not('[rel*=dofollow]').attr({
+        target: "_blank",
+        rel: "noopener noreferrer nofollow"
+    });
+```
+```js
+    // Show messger timeout login users
+    nv_is_user && (myTimerPage = setTimeout(function() {
+        timeoutsessrun()
+    }, nv_check_pass_mstime));
+```
+```js
+    //Tip + Ftip
+    $("[data-toggle=collapse]").click(function() {
+        tipHide();
+        ftipHide();
+    });
+```
+```js
+    $(document).on("keydown", function(a) {
+        27 === a.keyCode && (tip_active && tip_autoclose && tipHide(), ftip_active && ftip_autoclose && ftipHide())
+    });
+```
+```js
+    $(document).on("click", function() {
+        tip_active && tip_autoclose && tipHide();
+        ftip_active && ftip_autoclose && ftipHide()
+    });
+```
+```js
+    $("#tip, #ftip").on("click", function(a) {
+        a.stopPropagation()
+    });
+```
+```js
+    $("[data-toggle=tip], [data-toggle=ftip]").click(function() {...});
+```
+```js
+    // maxLength for textarea
+    $("textarea").on("input propertychange", function() {
+        var a = $(this).prop("maxLength");
+        if (!a || "number" != typeof a) {
+            var a = $(this).attr("maxlength"),
+                b = $(this).val();
+            b.length > a && $(this).val(b.substr(0, a))
+        }
+    });
+```
+```js
+    //Alerts
+    $("[data-dismiss=alert]").on("click", function() {
+        $(this).is(".close") && $(this).parent().remove()
+    });
+```
+```js
+    $("[data-location]").on("click", function() {
+        if (window.location.origin + $(this).data("location") != window.location.href) {
+            locationReplace($(this).data("location"))
+        }
+    });
+```
+```js
+$(document).on({
+    'show.bs.modal': function() {
+        var zIndex = 1040 + (10 * $('.modal:visible').length);
+        $(this).css('z-index', zIndex);
+        setTimeout(function() {
+            $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack');
+        }, 0);
+    },
+    'hidden.bs.modal': function() {
+        if ($('.modal:visible').length > 0) {
+            setTimeout(function() {
+                $(document.body).addClass('modal-open');
+            }, 0);
+        }
+    }
+}, '.modal');
+```
+```js
+    (0 < $(".fb-like").length) && (1 > $("#fb-root").length && $("body").append('<div id="fb-root"></div>'), function(a, b, c) {
+        var d = a.getElementsByTagName(b)[0];
+        var fb_app_id = ($('[property="fb:app_id"]').length > 0) ? '&appId=' + $('[property="fb:app_id"]').attr("content") : '';
+        var fb_locale = ($('[property="og:locale"]').length > 0) ? $('[property="og:locale"]').attr("content") : ((nv_lang_data == "vi") ? 'vi_VN' : 'en_US');
+        a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "//connect.facebook.net/" + fb_locale + "/all.js#xfbml=1" + fb_app_id, d.parentNode.insertBefore(a, d));
+    }(document, "script", "facebook-jssdk"));
+    0 < $(".twitter-share-button").length && function() {
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.src = "//platform.twitter.com/widgets.js";
+        var b = document.getElementsByTagName("script")[0];
+        b.parentNode.insertBefore(a, b);
+    }();
+    0 < $(".zalo-share-button, .zalo-follow-only-button, .zalo-follow-button, .zalo-chat-widget").length && function() {
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.src = "//sp.zalo.me/plugins/sdk.js";
+        var b = document.getElementsByTagName("script")[0];
+        b.parentNode.insertBefore(a, b);
+    }();
+    if ($('[data-toggle=recaptcha]').length) {
+        reCaptcha2ApiLoad()
+    } else if ($("[data-recaptcha3]").length) {
+        reCaptcha3ApiLoad()
+    }
+```
+5. Thêm vào trong khu vực `$(function() {...})`:
+```js
+    $('body').on('click', '[data-toggle=showSubBreadcrumbs]', function(e) {
+        e.preventDefault();
+        showSubBreadcrumbs(this)
+    });
+
+    $(document).on('click', function(event) {
+        if (tip_active && !($(event.target).closest("[data-toggle=tip]", this).length || $(event.target).closest("#tip", this).length || $(event.target).closest(".modal").length)) {
+            tipHide()
+        } else if (ftip_active && !($(event.target).closest("[data-toggle=ftip]", this).length || $(event.target).closest("#ftip", this).length || $(event.target).closest(".modal").length)) {
+            ftipHide()
+        }
+    });
+
+    $("[data-toggle=tip], [data-toggle=ftip]").click(function(e) {
+        e.preventDefault();
+        var a = $(this).attr("data-target"),
+            b = $(this).attr("data-toggle"),
+            c = $("#" + b).attr("data-content");
+        var callback = $(this).data("callback");
+        if (a != c) {
+            "" != c && $('[data-target="' + c + '"]').attr("data-click", "y");
+            $("#" + b + " .bg").html($(a).html());
+            "tip" == b ? tipShow(this, a, callback) : ftipShow(this, a, callback)
+        } else {
+            if ("n" == $(this).attr("data-click")) {
+                "tip" == b ? tipHide() : ftipHide()
+            } else {
+                "tip" == b ? tipShow(this, a) : ftipShow(this, a)
+            }
+        }
+    });
+
+    //Đăng nhập bằng OpenID
+    $('body').on('click', '[data-toggle=openID_load]', function(e) {
+        e.preventDefault();
+        openID_load(this)
+    });
+```
+
+
 ### [Kích hoạt thuộc tính nonce cho các script](https://github.com/nukeviet/nukeviet/commit/f4148969bbe136f41e0277dfd64d9d44781b701e)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'nv_csp_script_nonce', '0');
