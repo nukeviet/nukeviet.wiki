@@ -161,7 +161,7 @@ $(document).on({
         openID_load(this)
     });
 ```
-
+Xem chi tiết thay đổi như [ở đây](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-690d75316605b2c4295f2d37838f68e9f4e6a3e5bfa614102bb6606e0a870f0a)
 
 ### [Kích hoạt thuộc tính nonce cho các script](https://github.com/nukeviet/nukeviet/commit/f4148969bbe136f41e0277dfd64d9d44781b701e)
 ```sql
