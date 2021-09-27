@@ -75,6 +75,26 @@ Thay bằng:
 ```js
                 loadCaptcha($(fm));
 ```
+* Tìm đến (ở các file PHP kiểm tra tính hợp lệ của captcha bằng từ khóa `nv_capcha_txt`) đoạn mã kiểu như:
+```php
+    if (isset($post['captcha']) and !nv_capcha_txt($post['captcha'], $module_captcha)) {
+        nv_jsonOutput([
+            'status' => 'error',
+            'input' => 'captcha',
+            'mess' => ($module_captcha == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
+        ]);
+    }
+```
+Thay bằng:
+```php
+    if (isset($post['captcha']) and !nv_capcha_txt($post['captcha'], $module_captcha)) {
+        nv_jsonOutput([
+            'status' => 'error',
+            'input' => '',// Giá trị rỗng
+            'mess' => ($module_captcha == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
+        ]);
+    }
+```
 
 ### Tách các mã JS dùng chung cho tất cả các theme ra 1 file riêng
 *  themes/tên_theme/js/main.js
