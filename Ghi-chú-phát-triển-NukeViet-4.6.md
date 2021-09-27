@@ -89,8 +89,25 @@ Chỉnh sửa các file của module voting:
 
 Chỉnh sửa file [themes/default/system/config.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-7b454c4d0718a9db8194ddd980da8cc949e3918cacc7cddf622b23399240d81a)
 
-Tìm tất cả các thuộc tính quản lý sự kiện nội tuyến như onclick, onsubmit... (bằng từ khóa `on[a-z]+="`, dạng `Regular expression`) và thay thế kiểu như:
+Tìm tất cả các thuộc tính quản lý sự kiện nội tuyến như onclick, onsubmit... (bằng từ khóa `on[a-z]+="`, dạng `Regular expression`) và thay thế kiểu như ví dụ sau:
+Tìm đến:
+```html
+<button type="button" onclick="myFunction();">My Button</button>
+```
 
+Thay bằng:
+```html
+<button type="button" data-toggle="myFunction">My Button</button>
+<script>
+$(function() {
+    $('body').on('click', '[data-toggle=myFunction]', function(e) {
+        e.preventDefault();
+        myFunction()
+    })
+})
+</script>
+```
+Lưu ý là đoạn mã JS trên có thể chuyển vào file JS của module.
 
 
 ### Thay thế jquery rating plugin đã lỗi thời (dùng eval) bằng rating riêng của NV
