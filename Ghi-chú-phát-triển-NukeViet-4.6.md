@@ -75,7 +75,7 @@ Thay bằng:
 ```js
                 loadCaptcha($(fm));
 ```
-* Tìm đến (ở các file PHP kiểm tra tính hợp lệ của captcha bằng từ khóa `nv_capcha_txt`) đoạn mã kiểu như:
+* Tìm đến (thư mục modules, các file PHP dùng để kiểm tra tính hợp lệ của captcha bằng từ khóa `nv_capcha_txt`) đoạn mã kiểu như:
 ```php
     if (isset($post['captcha']) and !nv_capcha_txt($post['captcha'], $module_captcha)) {
         nv_jsonOutput([
