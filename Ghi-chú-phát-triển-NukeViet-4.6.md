@@ -1,5 +1,18 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### Tách các thuộc tính xử lý sự kiện nội tuyến (`onclick`, `onsubmit`...) ra khỏi mã HTML
+_Lưu ý: không bắt buộc phải thay đổi nếu như không bật tính năng script nonce trong CSP_
+
+Tìm và thay thế trong thư mục themes (bằng từ khóa `on[a-z]+="`, dạng `Regular expression`):
+- `onclick="cookie_notice_hide();"` => `data-toggle="cookie_notice_hide"`
+- `onclick="timeoutsesscancel();"` => `data-toggle="timeoutsesscancel"`
+- `onclick="showSubBreadcrumbs(this, event);"` => `data-toggle="showSubBreadcrumbs"`
+
+
+Tìm và thay thế trong thư mục themes/tên_theme/modules/banners (bằng từ khóa `on[a-z]+="`, dạng `Regular expression`):
+- `onsubmit="return afSubmit(event, this)"` => `data-toggle="afSubmit"`
+- `onkeypress="errorHidden(this);"` => `data-toggle="errorHidden" data-event="keypress"`
+- `onchange="errorHidden(this);"` => `data-toggle="errorHidden" data-event="change"`
 
 ### Thay thế jquery rating plugin đã lỗi thời (dùng eval) bằng rating riêng của NV
 *  themes/tên_theme/modules/news/detail.tpl
