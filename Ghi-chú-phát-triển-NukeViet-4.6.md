@@ -1,6 +1,81 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Tách việc quản lý hiển thị captcha ra khỏi module
+Chú ý: Nếu vẫn để như cũ, captcha vẫn sử dụng được.
+* themes/tên_theme/layout/footer_only.tpl
+Thêm lên trên cùng:
+```html
+        <!-- Captcha-Modal Required!!! -->
+        <div id="modal-img-captcha" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <div class="modal-title">{LANG.securitycode1}</div>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div class="margin-bottom">
+                            <img class="captchaImg mr-1" src="{NV_STATIC_URL}{NV_ASSETS_DIR}/images/pix.gif" width="{NV_GFX_WIDTH}" height="{NV_GFX_HEIGHT}" alt="" title="" /><span class="pointer" data-toggle="change_captcha" data-obj="#modal-captcha-value" title="{LANG.captcharefresh}"><em class="fa fa-refresh"></em></span>
+                        </div>
+                        <div class="margin-bottom">
+                            <div>
+                                <p>{LANG.securitycode}</p>
+                                <p><input type="text" id="modal-captcha-value" value="" class="form-control display-inline-block required" maxlength="{NV_GFX_NUM}" style="width:200px" data-toggle="enterToEvent" data-obj="#modal-captcha-button" data-obj-event="click"/></p>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <p><button type="button" id="modal-captcha-button" class="btn btn-primary">{LANG.confirm}</button></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+```
+* Tìm đến (ở các file TPL):
+```html
+<!-- BEGIN: captcha -->...<!-- END: captcha -->
+```
+Tìm ở trong đó input[type=text], ghi nhớ giá trị của thuộc tính [name] (captcha, nv_seccode, fcode...) và xóa toàn bộ đoạn mã `<!-- BEGIN: captcha -->...<!-- END: captcha -->`
+
+Sau đó tìm ngược lên trên đến dòng form, thêm vào trong nó:
+```html
+<!-- BEGIN: captcha --> data-captcha="xxx"<!-- END: captcha -->
+```
+xxx chính là giá trị của thuộc tính [name] mà ta ghi nhớ trên.
+* Tìm đến (ở các file TPL):
+```html
+<!-- BEGIN: recaptcha -->...<!-- END: recaptcha -->
+```
+Xóa toàn bộ đoạn mã này. Sau đó tìm ngược lên trên đến dòng form, thêm vào trong nó:
+```html
+<!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha -->
+```
+* Tìm đến (ở các file JS bằng từ khóa `change_captcha`) đoạn mã kiểu như:
+```js
+                var b = $("[onclick*='change_captcha']", form);
+                b.length && b.click();
+                if ($('[data-toggle=recaptcha]', form).length || $("[data-recaptcha3]", $(form).parent()).length) {
+                    change_captcha()
+                }
+```
+Thay bằng:
+```js
+                formChangeCaptcha(form);
+```
+* Tìm đến (ở các file JS bằng từ khóa `reCaptcha2Recreate`) đoạn mã kiểu như:
+```js
+                if ($('[data-toggle=recaptcha]', $(fm)).length) {
+                    reCaptcha2Recreate($(fm));
+                    "undefined" != typeof grecaptcha ? reCaptcha2OnLoad() : reCaptcha2ApiLoad()
+                } else if ($("[data-recaptcha3]", $(fm)).length && "undefined" === typeof grecaptcha) {
+                    reCaptcha3ApiLoad()
+                }
+```
+Thay bằng:
+```js
+                loadCaptcha($(fm));
+```
+
 ### Tách các mã JS dùng chung cho tất cả các theme ra 1 file riêng
 *  themes/tên_theme/js/main.js
 1. Xóa các variable: `myTimerPage`, `myTimersecField`, `tip_autoclose`, `ftip_autoclose`, `reCapIDs`
