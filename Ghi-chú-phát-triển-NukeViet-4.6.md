@@ -100,7 +100,7 @@ Thay bằng:
 *  themes/tên_theme/js/main.js
 1. Xóa các variable: `myTimerPage`, `myTimersecField`, `tip_autoclose`, `ftip_autoclose`, `reCapIDs`
 2. Xóa các function (nếu có): timeoutsesscancel, timeoutsessrun, locationReplace, checkAll, checkSingle, tipAutoClose, ftipAutoClose, loginForm, modalShow, modalShowByObj, cookie_notice_hide, change_captcha, isRecaptchaCheck, reCaptcha2Recreate, btnClickSubmit, reCaptcha2OnLoad, reCaptcha2Callback, reCaptcha2ApiLoad, reCaptchaExecute, reCaptcha3ApiLoad
-3. Thay đổi các function (nếu có): tipHide, ftipHide, tipShow, ftipShow, openID_load, showSubBreadcrumbs
+3. Thay đổi các function (nếu có): [tipHide](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L55-L58), [ftipHide](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L61-L65), [tipShow](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L67-L85), [ftipShow](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L87-L108), [openID_load](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L110-L113), [showSubBreadcrumbs](https://github.com/nukeviet/nukeviet/blob/553f711076a9a616c7958eeb9f128a1d4eb694af/themes/default/js/main.js#L185-L192)
 4. Tìm và xóa:
 ```js
     // Modify all empty link
