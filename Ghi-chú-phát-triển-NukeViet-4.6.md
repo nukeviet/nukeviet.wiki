@@ -233,6 +233,10 @@ Xóa toàn bộ đoạn mã này. Sau đó tìm ngược lên trên đến dòng
 ```html
 <!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha -->
 ```
+* Tìm và xóa:
+```html
+ onclick="btnClickSubmit(event,this.form);"
+```
 * Tìm đến (ở các file JS bằng từ khóa `change_captcha`) đoạn mã kiểu như:
 ```js
                 var b = $("[onclick*='change_captcha']", form);
