@@ -34,16 +34,16 @@ Chỉnh sửa các file của module banners:
 - [themes/tên_theme/modules/comment/comment.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c11df0b2fe7dccb5699c902a4af51d4732c0641aea56d155d77b0cd49da5bf7b)
 
 Chỉnh sửa các file của module comment:
-- [themes/default/js/comment.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-3e34e265b33e43a25f69865a53417ca1b06e792e9bce0a657b6ad987e814a4e5)
+- [themes/tên_theme/js/comment.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-3e34e265b33e43a25f69865a53417ca1b06e792e9bce0a657b6ad987e814a4e5)
 - [themes/tên_theme/modules/comment/comment.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c11df0b2fe7dccb5699c902a4af51d4732c0641aea56d155d77b0cd49da5bf7b)
 - [themes/tên_theme/modules/comment/main.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-e2615926e866e82faac05a93d545ee68d596429a637b441843e58b43eecccc08) 
 
 Chỉnh sửa các file của module contact:
-- [ themes/default/js/contact.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c0163a1d66da0f2fe3905a5a3346471cad158dfb1a61a1892b9fbe1fbec19a0d)
+- [ themes/tên_theme/js/contact.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c0163a1d66da0f2fe3905a5a3346471cad158dfb1a61a1892b9fbe1fbec19a0d)
 - [themes/tên_theme/modules/contact/form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-aee5efa9bfca65d45608ea994d83dd5f978f7e83c24c5a99a8ed05e1fc78470c)
 
 Chỉnh sửa các file của module news:
-- [ themes/default/js/news.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-9db6f0e373e9afafd07d230cce44db73281b765f2dbecb27be83489044559471)
+- [ themes/tên_theme/js/news.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-9db6f0e373e9afafd07d230cce44db73281b765f2dbecb27be83489044559471)
 - [themes/tên_theme/modules/news/content.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c1fd88ce132eb49f8956e9cb8edd6b78977c4bc7410dc4f1c28c0ab5c62450bf)
 - [themes/tên_theme/modules/news/detail.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ffa59695a8435e46765991d7d73fb90d4da58bc42fa3602ad13a309343f57c49)
 - [themes/tên_theme/modules/news/print.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ed7f05817b56b6facd86d285a7a7c47c44918a77f176a6bf5063f3abc167ad4e)
@@ -51,43 +51,46 @@ Chỉnh sửa các file của module news:
 - [themes/tên_theme/modules/news/sendmail.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-10e6baeee8fa97bbf9e25a847f4b93e4ba96bf993670e64d12ea4f76ba2096d8)
 
 Chỉnh sửa các file của module page:
-- [themes/default/js/page.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-200e620cbb3b5d6763d3abc5f442cbb38902665f4bff3f2bbf5983a584fc60c3)
-- [themes/default/modules/page/main.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-cf47c351522e2a8dde5b2047b8861a64e9ceb4a6f234642bc45c2e4600507af2)
-- [themes/default/modules/page/main_list.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-79be899b583fe12b08951140e33b6d17dd7071dc5e38493d9a694814fa7815ca)
+- [themes/tên_theme/js/page.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-200e620cbb3b5d6763d3abc5f442cbb38902665f4bff3f2bbf5983a584fc60c3)
+- [themes/tên_theme/modules/page/main.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-cf47c351522e2a8dde5b2047b8861a64e9ceb4a6f234642bc45c2e4600507af2)
+- [themes/tên_theme/modules/page/main_list.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-79be899b583fe12b08951140e33b6d17dd7071dc5e38493d9a694814fa7815ca)
 
 Chỉnh sửa các file của module seek:
-- [themes/default/modules/seek/form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-2921a6cc3e8daf64061d070b490a421eb837875bd024887e9b3de24a9264e1e3)
+- [themes/tên_theme/modules/seek/form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-2921a6cc3e8daf64061d070b490a421eb837875bd024887e9b3de24a9264e1e3)
 
 Chỉnh sửa các file của module two-step-verification:
-- [themes/default/js/two-step-verification.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-f01e430416937547b78e97764c96ee1dd6e6b9de314b35d1c9ee2f7f9e402d78)
-- [themes/default/modules/two-step-verification/config.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c0a279ab8a04da4895047997008560c20377e5c0f637543e0375632019d4e0d0)
-- [themes/default/modules/two-step-verification/confirm_password.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-25fbe842456aab5835c34d81033e3f80f5fff9990a2dc020a60955e0ef1b643f)
+- [themes/tên_theme/js/two-step-verification.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-f01e430416937547b78e97764c96ee1dd6e6b9de314b35d1c9ee2f7f9e402d78)
+- [themes/tên_theme/modules/two-step-verification/config.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c0a279ab8a04da4895047997008560c20377e5c0f637543e0375632019d4e0d0)
+- [themes/tên_theme/modules/two-step-verification/confirm_password.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-25fbe842456aab5835c34d81033e3f80f5fff9990a2dc020a60955e0ef1b643f)
 
 Chỉnh sửa các file của module users:
-- Thêm file  [themes/default/js/avatar.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-e7da3781aad7e9eee682a01bd036277d5a97b860dacd0a0ee23080a6187c8fd2)
-- [themes/default/js/users.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-a2e5dea784ca299224f2622c44d06145757c9289fb5765abfd26b27de0c0e2ec)
-- [themes/default/modules/users/avatar.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c386d6f1bf922540fa9cfdb76cbd0dc2f9755c1dd61f80d0159cbe240e02ff5c)
-- [themes/default/modules/users/block.login.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-b299480c97bec5d6204db62a032ecf989e4980c3f4dc8744c85185e006162b22)
-- [themes/default/modules/users/block.user_button.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ef5da38021862c143d1388f5d75d631d01f542752eaf0d6143e2c0cce0c8fa27)
-- [themes/default/modules/users/changepass.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-bf5a4ef44f4090436148e770bc15374a4fa29df07bb721f9d32334564fa743cb)
-- [themes/default/modules/users/confirm.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c14ab7e81eb06c77a5fa14398829ca2c2a32252ec9d86eaeb0503341b6538254)
-- [themes/default/modules/users/getuserid.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-17a6c2b3f9d4df2ba4c8abe9b8ce4bb20cb4f478656177c2c3397139c44f9ba8)
-- [themes/default/modules/users/groups.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c32e95d47e794763341fac4d9cedfe70105f3db4df78ae227c3b59a899eadc28)
-- [themes/default/modules/users/info.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-3ac47c3eaee472ce4a6151fcfe018f731ed0efbc3335ca4d6209acb83759162b)
-- [themes/default/modules/users/login_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-74ac46af2235d276d3f50b0f529762c43d593fbd43328a6cfbc127566ddada15)
-- [themes/default/modules/users/lostactivelink.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-db3475fffe47f613e4fa0ae272affa1e30b4452047390450e387c5fd631ea270)
-- [themes/default/modules/users/lostpass_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-1bac32a242d142676184584565bb138b70057aa7426926a8f85df72b045ded7f)
-- [themes/default/modules/users/openid_login.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-848751510cb275c482146f97b8bc26973222d08c39b1a02fe9e97e1512fd8d77)
-- [themes/default/modules/users/register_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ba12aae40debb4c51873009dec9073b7b41e3a5d22defc3b19a2456470d890e0)
-- [themes/default/modules/users/safe.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-230a80e25840e8efbce3c0c1873f84f87a007096f713fccb5455e42c4fd06699)
-- [themes/default/modules/users/userinfo.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-f4f5fc5f0cfc3ccd70530d1420d0a8177b9a4c893dff9a0664b73d2c42ef23d1)
+- Thêm file [themes/tên_theme/js/avatar.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-e7da3781aad7e9eee682a01bd036277d5a97b860dacd0a0ee23080a6187c8fd2)
+- [themes/tên_theme/js/users.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-a2e5dea784ca299224f2622c44d06145757c9289fb5765abfd26b27de0c0e2ec)
+- [themes/tên_theme/modules/users/avatar.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c386d6f1bf922540fa9cfdb76cbd0dc2f9755c1dd61f80d0159cbe240e02ff5c)
+- [themes/tên_theme/modules/users/block.login.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-b299480c97bec5d6204db62a032ecf989e4980c3f4dc8744c85185e006162b22)
+- [themes/tên_theme/modules/users/block.user_button.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ef5da38021862c143d1388f5d75d631d01f542752eaf0d6143e2c0cce0c8fa27)
+- [themes/tên_theme/modules/users/changepass.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-bf5a4ef44f4090436148e770bc15374a4fa29df07bb721f9d32334564fa743cb)
+- [themes/tên_theme/modules/users/confirm.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c14ab7e81eb06c77a5fa14398829ca2c2a32252ec9d86eaeb0503341b6538254)
+- [themes/tên_theme/modules/users/getuserid.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-17a6c2b3f9d4df2ba4c8abe9b8ce4bb20cb4f478656177c2c3397139c44f9ba8)
+- [themes/tên_theme/modules/users/groups.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-c32e95d47e794763341fac4d9cedfe70105f3db4df78ae227c3b59a899eadc28)
+- [themes/tên_theme/modules/users/info.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-3ac47c3eaee472ce4a6151fcfe018f731ed0efbc3335ca4d6209acb83759162b)
+- [themes/tên_theme/modules/users/login_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-74ac46af2235d276d3f50b0f529762c43d593fbd43328a6cfbc127566ddada15)
+- [themes/tên_theme/modules/users/lostactivelink.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-db3475fffe47f613e4fa0ae272affa1e30b4452047390450e387c5fd631ea270)
+- [themes/tên_theme/modules/users/lostpass_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-1bac32a242d142676184584565bb138b70057aa7426926a8f85df72b045ded7f)
+- [themes/tên_theme/modules/users/openid_login.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-848751510cb275c482146f97b8bc26973222d08c39b1a02fe9e97e1512fd8d77)
+- [themes/tên_theme/modules/users/register_form.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-ba12aae40debb4c51873009dec9073b7b41e3a5d22defc3b19a2456470d890e0)
+- [themes/tên_theme/modules/users/safe.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-230a80e25840e8efbce3c0c1873f84f87a007096f713fccb5455e42c4fd06699)
+- [themes/tên_theme/modules/users/userinfo.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-f4f5fc5f0cfc3ccd70530d1420d0a8177b9a4c893dff9a0664b73d2c42ef23d1)
 
 Chỉnh sửa các file của module voting:
-- [themes/default/js/voting.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-10dc973f2fe59417e24801770b7125dcb3ecd2012d00dbacaf00e7574c3523ee)
-- [themes/default/modules/voting/global.voting.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-283c96ac9c8310d33f0acf6bdd15ab2e09d90993f2bc896e19720c818fde3b8c)
-- [themes/default/modules/voting/main.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-b9c9f5399058d1511432688b21b6cac596d32901865869425eeb0ac451b40ec5)
+- [themes/tên_theme/js/voting.js](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-10dc973f2fe59417e24801770b7125dcb3ecd2012d00dbacaf00e7574c3523ee)
+- [themes/tên_theme/modules/voting/global.voting.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-283c96ac9c8310d33f0acf6bdd15ab2e09d90993f2bc896e19720c818fde3b8c)
+- [themes/tên_theme/modules/voting/main.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-b9c9f5399058d1511432688b21b6cac596d32901865869425eeb0ac451b40ec5)
 
 Chỉnh sửa file [themes/default/system/config.tpl](https://github.com/nukeviet/nukeviet/commit/553f711076a9a616c7958eeb9f128a1d4eb694af#diff-7b454c4d0718a9db8194ddd980da8cc949e3918cacc7cddf622b23399240d81a)
+
+Tìm tất cả các thuộc tính quản lý sự kiện nội tuyến như onclick, onsubmit... (bằng từ khóa `on[a-z]+="`, dạng `Regular expression`) và thay thế kiểu như:
+
 
 
 ### Thay thế jquery rating plugin đã lỗi thời (dùng eval) bằng rating riêng của NV
