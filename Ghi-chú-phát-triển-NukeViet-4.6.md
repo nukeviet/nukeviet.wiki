@@ -1,5 +1,24 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Add hook to system](https://github.com/nukeviet/nukeviet/commit/e7fcb2aacf182c076ffb2829936d8413245ea53d)
+```sql
+CREATE TABLE `nv4_plugins` (
+	`pid` MEDIUMINT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`plugin_lang` VARCHAR(3) NOT NULL DEFAULT 'all',
+	`plugin_file` VARCHAR(50) NOT NULL,
+	`plugin_area` VARCHAR(50) NOT NULL DEFAULT '',
+	`plugin_module_name` VARCHAR(50) NOT NULL DEFAULT '',
+	`plugin_module_file` VARCHAR(50) NOT NULL DEFAULT '',
+	`hook_module` VARCHAR(50) NOT NULL DEFAULT '',
+	`weight` TINYINT(4) NOT NULL,
+	PRIMARY KEY (`pid`),
+	UNIQUE INDEX `plugin` (`plugin_lang`, `plugin_file`, `plugin_area`, `plugin_module_name`, `hook_module`)
+) ENGINE=MyISAM AUTO_INCREMENT=1001;
+
+INSERT INTO `nv4_plugins` (pid, plugin_file, plugin_area, plugin_module_name, plugin_module_file, weight) VALUES 
+(1, 'qrcode.php', 'get_qr_code', '', '', 1),
+(2, 'cdn_js_css_image.php', 'change_site_buffer', '', '', 1);
+```
 ### Tách các thuộc tính xử lý sự kiện nội tuyến (`onclick`, `onsubmit`...) ra khỏi mã HTML
 _Lưu ý: không bắt buộc phải thay đổi nếu như không bật tính năng script nonce trong CSP_
 
