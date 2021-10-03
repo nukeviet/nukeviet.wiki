@@ -1,5 +1,10 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Cập nhật lại CSP](https://github.com/nukeviet/nukeviet/commit/43e9f85d7e008aa414ae5b76f85b453db954de68)
+```sql
+UPDATE `nv4_config` SET `config_value`='{"default-src":{"self":1},"script-src":{"self":1,"unsafe-inline":1,"unsafe-eval":1,"hosts":"*.google.com *.google-analytics.com *.googletagmanager.com *.gstatic.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me *.zaloapp.com *.tawk.to"},"style-src":{"self":1,"data":1,"unsafe-inline":1,"hosts":"*.google.com *.googleapis.com *.tawk.to"},"img-src":{"self":1,"data":1,"hosts":"*.twitter.com *.google.com *.googleapis.com *.gstatic.com *.facebook.com tawk.link *.tawk.to static.nukeviet.vn"},"font-src":{"self":1,"data":1,"hosts":"*.googleapis.com *.gstatic.com *.tawk.to"},"connect-src":{"self":1,"hosts":"*.zalo.me *.tawk.to wss:\\/\\/*.tawk.to"},"media-src":{"self":1,"hosts":"*.tawk.to"},"frame-src":{"self":1,"hosts":"*.google.com *.youtube.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me"},"form-action":{"self":1,"hosts":"*.google.com"}}' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='nv_csp';
+```
+
 ### [Add hook to system](https://github.com/nukeviet/nukeviet/commit/e7fcb2aacf182c076ffb2829936d8413245ea53d)
 ```sql
 CREATE TABLE `nv4_plugins` (
