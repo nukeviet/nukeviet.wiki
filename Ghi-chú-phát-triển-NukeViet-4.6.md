@@ -1,5 +1,42 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### Thay thư viện endroid/qrcode bằng tecnickcom/tc-lib-barcode
+```sql
+UPDATE `nv4_vi_blocks_groups` SET `config`='' WHERE `file_name`='global.QR_code.php';
+```
+
+* Xóa file themes/tên_theme/blocks/global.QR_code.ini
+* Sửa file themes/tên_theme/blocks/global.QR_code.php:
+
+Xóa 2 function: nv_block_qr_code_config và nv_block_qr_code_config_submit.
+
+Tìm đến:
+```php
+$block_config['selfurl'] = NV_MAIN_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+Thay bằng:
+```php
+str_starts_with($current_page_url, NV_MY_DOMAIN) && $current_page_url = substr($current_page_url, strlen(NV_MY_DOMAIN));
+$block_config['selfurl'] = NV_MY_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+* Sửa file themes/tên_theme/blocks/global.QR_code.tpl:
+
+Tìm và xóa:
+```html
+ data-level="{QRCODE.level}" data-ppp="{QRCODE.pixel_per_point}" data-of="{QRCODE.outer_frame}"
+```
+* Sửa file themes/tên_theme/config.ini:
+
+Tìm và xóa:
+```
+<config>a:3:{s:5:"level";s:1:"M";s:15:"pixel_per_point";i:4;s:11:"outer_frame";i:1;}</config>
+```
+* Sửa file themes/tên_theme/js/main.js
+Tìm và xóa (trong function qrcodeLoad):
+```js
+ + "&l=" + $(a).data("level") + "&ppp=" + $(a).data("ppp") + "&of=" + $(a).data("of")
+```
+
 ### [Cập nhật lại CSP](https://github.com/nukeviet/nukeviet/commit/43e9f85d7e008aa414ae5b76f85b453db954de68)
 ```sql
 UPDATE `nv4_config` SET `config_value`='{"default-src":{"self":1},"script-src":{"self":1,"unsafe-inline":1,"unsafe-eval":1,"hosts":"*.google.com *.google-analytics.com *.googletagmanager.com *.gstatic.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me *.zaloapp.com *.tawk.to"},"style-src":{"self":1,"data":1,"unsafe-inline":1,"hosts":"*.google.com *.googleapis.com *.tawk.to"},"img-src":{"self":1,"data":1,"hosts":"*.twitter.com *.google.com *.googleapis.com *.gstatic.com *.facebook.com tawk.link *.tawk.to static.nukeviet.vn"},"font-src":{"self":1,"data":1,"hosts":"*.googleapis.com *.gstatic.com *.tawk.to"},"connect-src":{"self":1,"hosts":"*.zalo.me *.tawk.to wss:\\/\\/*.tawk.to"},"media-src":{"self":1,"hosts":"*.tawk.to"},"frame-src":{"self":1,"hosts":"*.google.com *.youtube.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me"},"form-action":{"self":1,"hosts":"*.google.com"}}' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='nv_csp';
