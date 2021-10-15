@@ -1,4 +1,41 @@
 ## Phát triển 4.5.00
+### Thay thư viện endroid/qrcode bằng tecnickcom/tc-lib-barcode
+```sql
+UPDATE `nv4_vi_blocks_groups` SET `config`='' WHERE `file_name`='global.QR_code.php';
+```
+
+* Xóa file themes/tên_theme/blocks/global.QR_code.ini
+* Sửa file themes/tên_theme/blocks/global.QR_code.php:
+
+Xóa 2 function: nv_block_qr_code_config và nv_block_qr_code_config_submit.
+
+Tìm đến:
+```php
+$block_config['selfurl'] = NV_MAIN_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+Thay bằng:
+```php
+str_starts_with($current_page_url, NV_MY_DOMAIN) && $current_page_url = substr($current_page_url, strlen(NV_MY_DOMAIN));
+$block_config['selfurl'] = NV_MY_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+* Sửa file themes/tên_theme/blocks/global.QR_code.tpl:
+
+Tìm và xóa:
+```html
+ data-level="{QRCODE.level}" data-ppp="{QRCODE.pixel_per_point}" data-of="{QRCODE.outer_frame}"
+```
+* Sửa file themes/tên_theme/config.ini:
+
+Tìm và xóa:
+```
+<config>a:3:{s:5:"level";s:1:"M";s:15:"pixel_per_point";i:4;s:11:"outer_frame";i:1;}</config>
+```
+* Sửa file themes/tên_theme/js/main.js
+Tìm và xóa (trong function qrcodeLoad):
+```js
+ + "&l=" + $(a).data("level") + "&ppp=" + $(a).data("ppp") + "&of=" + $(a).data("of")
+```
+
 ### Viết lại mã JS của module Statistics khi nâng cấp Chart.js lên v3.x
 
 Sửa file themes/tên_theme/modules/statistics/main.tpl
