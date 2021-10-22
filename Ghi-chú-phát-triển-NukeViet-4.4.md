@@ -198,8 +198,8 @@ Thêm cấu hình số ký tự tiêu đề, giới thiệu, hiển thị ảnh 
 
 Việc sửa này không bắt buộc, nếu không sửa thì các cấu hình của block chỉ không hiển thị hình ảnh minh họa:
 
-Cách sửa file: themes/my_theme/modules/page/block.about.tpl
-Tìm đến đoạn:
+Mở file themes/ten-theme/modules/page/block.about.tpl (nếu có) tìm đến đoạn:
+
 ```html
 <h3 class="margin-bottom"><a title="{TITLE}" href="{LINK}">{TITLE}</a></h3>
 ```
@@ -213,7 +213,7 @@ Sửa lại thành:
 <!-- END: image -->
 <h3 class="margin-bottom">
     <a title="{TITLE}" href="{LINK}">{TITLE}</a>
-+</h3>
+</h3>
 ```
 
 ## Module users:
