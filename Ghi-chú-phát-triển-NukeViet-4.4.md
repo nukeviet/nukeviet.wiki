@@ -175,9 +175,7 @@ ALTER TABLE `nv4_authors_config` CHANGE `mask` `mask` TINYINT(4) UNSIGNED NOT NU
 
 ### Module news ###
 
-Sửa themes/ten-theme/modules/news/search.tpl
-
-Tìm
+Mở themes/ten-theme/modules/news/search.tpl nếu có, tìm
 
 ```html
 			<h3><a href="{LINK}" title="{TITLEROW}" {TARGET_BLANK}>{TITLEROW}</a></h3>
