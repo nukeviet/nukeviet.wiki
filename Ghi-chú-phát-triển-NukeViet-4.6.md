@@ -1,5 +1,40 @@
 ## Phát triển 4.6.00
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### Tích hợp zalo vào hệ thống
+```sql
+INSERT INTO `nv4_authors_module` (`module`, `lang_key`, `weight`, `act_1`) VALUES ('zalo', 'mod_zalo', '12', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloAppID', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloAppSecretKey', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOAAccessToken', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOARefreshToken', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOAAccessTokenTime', '0');
+ALTER TABLE `nv4_users_openid` DROP PRIMARY KEY, CHANGE COLUMN `openid` `openid` CHAR(50) NOT NULL DEFAULT '' AFTER `userid`, ADD COLUMN `id` CHAR(50) NOT NULL DEFAULT '' AFTER `opid`, ADD UNIQUE INDEX `opid` (`openid`, `opid`);
+ALTER TABLE `nv4_authors_oauth` ADD COLUMN `oauth_id` VARCHAR(50) NOT NULL DEFAULT '' AFTER `oauth_email`;
+```
+* themes/tên_theme/css/users.css: Thêm nội dung như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea266b2e67eb5d340e97f8833856197f88d692d/themes/default/css/users.css#L197-L230)
+* Thêm vào thư mục  themes/tên_theme/images/users/ file [zalo.png](https://raw.githubusercontent.com/nukeviet/nukeviet/0ea266b2e67eb5d340e97f8833856197f88d692d/themes/default/images/users/zalo.png)
+*  themes/tên_theme/modules/users/info.tpl
+
+Tìm đến:
+```html
+                               <td class="text-uppercase">{LANG.openid_server}</td>
+                                <td class="text-uppercase">{LANG.email}</td>
+```
+Thay bằng:
+```html
+                                <td class="text-uppercase">{LANG.openid_server}</td>
+                                <td class="text-uppercase">{LANG.openid_email_or_id}</td>
+```
+Tìm đến:
+```html
+{OPENID_LIST.email}
+```
+Thay bằng:
+```html
+{OPENID_LIST.email_or_id}
+```
+*  themes/tên_theme/modules/users/openid_login.tpl: Thay toàn bộ nội dung như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/0ea266b2e67eb5d340e97f8833856197f88d692d/themes/default/modules/users/openid_login.tpl)
+
 ### Thay thư viện endroid/qrcode bằng tecnickcom/tc-lib-barcode
 ```sql
 UPDATE `nv4_vi_blocks_groups` SET `config`='' WHERE `file_name`='global.QR_code.php';
