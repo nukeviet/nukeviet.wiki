@@ -1,3 +1,11 @@
+## Phát triển 4.5.01
+
+### Thêm cấu hình bật tắt gửi email thông báo cho người dùng khi quản trị thực hiện các thao tác làm thay đổi thông tin tài khoản
+
+```sql
+INSERT INTO `nv4_users_config` (`config`, `content`, `edit_time`) VALUES ('admin_email', '0', '0');
+```
+
 ## Phát triển 4.5.00
 ### Tích hợp zalo vào hệ thống
 ```sql
