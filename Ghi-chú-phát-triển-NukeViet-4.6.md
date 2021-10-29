@@ -1,5 +1,13 @@
 ## Phát triển 4.6.00
+
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+
+### Thêm cấu hình bật tắt gửi email thông báo cho người dùng khi quản trị thực hiện các thao tác làm thay đổi thông tin tài khoản
+
+```sql
+INSERT INTO `nv4_users_config` (`config`, `content`, `edit_time`) VALUES ('admin_email', '0', '0');
+```
+
 ### Tích hợp zalo vào hệ thống
 ```sql
 INSERT INTO `nv4_authors_module` (`module`, `lang_key`, `weight`, `act_1`) VALUES ('zalo', 'mod_zalo', '12', '1');
