@@ -2,6 +2,12 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Fix lỗi tự tạo tại khoản khi tiếp nhận Oauth mới](https://github.com/nukeviet/nukeviet/commit/cbf0240ba2aedd797b995c1e547b329e68a0253d)
+```sql
+UPDATE `nv4_config` SET `config_value`='connect,create,auto' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='openid_processing';
+```
+*  themes/tên_theme/modules/users/openid_login.tpl: Thay toàn nội dung như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/e0413a8d1c3f04b4fbeef852800f921b57d52cc7/themes/default/modules/users/openid_login.tpl)
+
 ### Thêm cấu hình bật tắt gửi email thông báo cho người dùng khi quản trị thực hiện các thao tác làm thay đổi thông tin tài khoản
 
 ```sql
