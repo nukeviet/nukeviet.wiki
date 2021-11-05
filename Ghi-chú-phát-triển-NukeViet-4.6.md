@@ -16,7 +16,7 @@ INSERT INTO `nv4_users_config` (`config`, `content`, `edit_time`) VALUES ('admin
 
 ### Tích hợp zalo vào hệ thống
 ```sql
-INSERT INTO `nv4_authors_module` (`module`, `lang_key`, `weight`, `act_1`) VALUES ('zalo', 'mod_zalo', '12', '1');
+INSERT INTO `nv4_authors_module` (`module`, `lang_key`, `weight`, `act_1`, `act_2`, `act_3`) VALUES ('zalo', 'mod_zalo', 12, 1, 0, 0);
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloAppID', '');
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloAppSecretKey', '');
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOAAccessToken', '');
