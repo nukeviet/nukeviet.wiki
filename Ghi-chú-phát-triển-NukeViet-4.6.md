@@ -2,6 +2,143 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Thêm module Zalo vào hệ thống](https://github.com/nukeviet/nukeviet/commit/a8104acedc9cd0751a65c1d022ebc6030379fa5f)
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOASecretKey', '');
+DELETE FROM `nv4_authors_module` WHERE  `module`='zalo';
+INSERT INTO `nv4_setup_extensions` (`type`, `title`, `is_sys`, `basename`, `table_prefix`, `version`, `addtime`, `author`) VALUES ('module', 'zalo', '1', 'zalo', 'zalo', '4.6.00 1637048941', UNIX_TIMESTAMP(), 'VINADES.,JSC <contact@vinades.vn>');
+INSERT INTO `nv4_vi_modules` (`title`, `module_file`, `module_data`, `module_upload`, `module_theme`, `custom_title`, `admin_title`, `set_time`, `admin_file`, `keywords`, `groups_view`, `weight`, `act`, `rss`, `sitemap`) VALUES ('zalo2', 'zalo2', 'zalo2', 'zalo2', 'zalo2', 'Zalo2', 'Zalo2', UNIX_TIMESTAMP(), 1, '', '3', (SELECT MAX(p.weight) FROM `nv4_vi_modules` p)+1, 1, 0, 0);
+
+CREATE TABLE `nv4_zalo_settings` (
+	`skey` CHAR(100) NOT NULL,
+	`type` CHAR(20) NOT NULL DEFAULT '',
+	`svalue` TEXT NOT NULL,
+	UNIQUE INDEX `info_key` (`skey`, `type`)
+);
+
+CREATE TABLE `nv4_zalo_followers` (
+	`user_id` CHAR(30) NOT NULL,
+	`app_id` CHAR(30) NOT NULL,
+	`user_id_by_app` CHAR(30) NOT NULL DEFAULT '',
+	`display_name` VARCHAR(250) NOT NULL DEFAULT '',
+	`avatar120` VARCHAR(250) NOT NULL DEFAULT '',
+	`avatar240` VARCHAR(250) NOT NULL DEFAULT '',
+	`user_gender` CHAR(1) NOT NULL DEFAULT '',
+	`tags_info` TEXT NOT NULL,
+	`notes_info` TEXT NOT NULL,
+	`isfollow` TINYINT(1) NOT NULL DEFAULT '1',
+	`weight` MEDIUMINT(8) NOT NULL DEFAULT '0',
+	`name` CHAR(100) NOT NULL DEFAULT '',
+	`phone_code` CHAR(10) NOT NULL DEFAULT '',
+	`phone_number` CHAR(20) NOT NULL DEFAULT '',
+	`address` VARCHAR(250) NOT NULL DEFAULT '',
+	`city_id` CHAR(10) NOT NULL DEFAULT '',
+	`district_id` CHAR(10) NOT NULL DEFAULT '',
+	`is_sync` TINYINT(1) NOT NULL DEFAULT '0',
+	`updatetime` INT(11) NOT NULL DEFAULT '0',
+	UNIQUE INDEX `user_id` (`user_id`)
+);
+
+CREATE TABLE `nv4_zalo_tags` (
+	`alias` CHAR(50) NOT NULL,
+	`name` CHAR(100) NOT NULL,
+	UNIQUE INDEX `alias` (`alias`)
+);
+
+CREATE TABLE `nv4_zalo_tags_follower` (
+	`tag` CHAR(50) NOT NULL,
+	`user_id` CHAR(30) NOT NULL,
+	UNIQUE INDEX `tag` (`tag`, `user_id`)
+);
+
+CREATE TABLE `nv4_zalo_conversation` (
+	`message_id` CHAR(50) NOT NULL,
+	`user_id` CHAR(30) NOT NULL,
+	`src` TINYINT(1) NOT NULL DEFAULT '0',
+	`time` INT(11) NOT NULL DEFAULT '0',
+	`type` CHAR(20) NOT NULL DEFAULT '',
+	`message` TEXT NOT NULL,
+	`links` TEXT NOT NULL,
+	`thumb` VARCHAR(250) NOT NULL DEFAULT '',
+	`url` VARCHAR(250) NOT NULL DEFAULT '',
+	`description` TEXT NOT NULL,
+	`location` CHAR(150) NOT NULL DEFAULT '',
+	`note` TEXT NOT NULL,
+	`displayed` TINYINT(1) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`message_id`)
+);
+
+CREATE TABLE `nv4_zalo_upload` (
+	`id` TINYINT(8) NOT NULL AUTO_INCREMENT,
+	`type` CHAR(50) NOT NULL,
+	`extension` CHAR(10) NOT NULL,
+	`file` VARCHAR(250) NOT NULL,
+	`localfile` VARCHAR(250) NOT NULL DEFAULT '',
+	`width` SMALLINT(4) NOT NULL DEFAULT '0',
+	`height` SMALLINT(4) NOT NULL DEFAULT '0',
+	`zalo_id` VARCHAR(250) NOT NULL DEFAULT '',
+	`description` VARCHAR(250) NOT NULL DEFAULT '',
+	`addtime` INT(11) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`),
+	INDEX `type` (`type`)
+);
+
+CREATE TABLE `nv4_zalo_template` (
+	`id` SMALLINT(4) NOT NULL AUTO_INCREMENT,
+	`type` CHAR(10) NOT NULL,
+	`content` TEXT NOT NULL,
+	PRIMARY KEY (`id`)
+);
+
+CREATE TABLE `nv4_zalo_article` (
+	`id` MEDIUMINT(8) NOT NULL AUTO_INCREMENT,
+	`zalo_id` CHAR(100) NOT NULL DEFAULT '',
+	`token` TEXT NOT NULL,
+	`type` CHAR(10) NOT NULL DEFAULT '',
+	`title` VARCHAR(150) NOT NULL DEFAULT '',
+	`author` CHAR(50) NOT NULL DEFAULT '',
+	`cover_type` CHAR(20) NOT NULL DEFAULT '',
+	`cover_photo_url` VARCHAR(250) NOT NULL DEFAULT '',
+	`cover_video_id` CHAR(100) NOT NULL DEFAULT '',
+	`cover_view` CHAR(10) NOT NULL DEFAULT 'horizontal',
+	`cover_status` CHAR(10) NOT NULL DEFAULT 'hide',
+	`description` TEXT NOT NULL,
+	`body` TEXT NOT NULL,
+	`related_medias` TEXT NOT NULL,
+	`tracking_link` VARCHAR(250) NOT NULL DEFAULT '',
+	`video_id` CHAR(100) NOT NULL DEFAULT '',
+	`video_avatar` VARCHAR(250) NOT NULL DEFAULT '',
+	`status` CHAR(10) NOT NULL DEFAULT 'show',
+	`comment` CHAR(10) NOT NULL DEFAULT 'show',
+	`create_date` INT(11) NOT NULL DEFAULT '0',
+	`update_date` INT(11) NOT NULL DEFAULT '0',
+	`total_view` INT(11) NOT NULL DEFAULT '0',
+	`total_share` INT(11) NOT NULL DEFAULT '0',
+	`is_sync` TINYINT(1) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`),
+	UNIQUE INDEX `zalo_id` (`zalo_id`),
+	INDEX `is_sync` (`is_sync`)
+);
+
+CREATE TABLE `nv4_zalo_video` (
+	`id` MEDIUMINT(8) NOT NULL AUTO_INCREMENT,
+	`video_id` CHAR(100) NOT NULL DEFAULT '',
+	`token` TEXT NOT NULL,
+	`video_name` CHAR(100) NOT NULL DEFAULT '',
+	`video_size` INT(11) NOT NULL DEFAULT '0',
+	`description` VARCHAR(250) NOT NULL DEFAULT '',
+	`view` CHAR(10) NOT NULL DEFAULT 'horizontal',
+	`thumb` VARCHAR(250) NOT NULL DEFAULT '',
+	`status` TINYINT(1) NOT NULL DEFAULT '0',
+	`status_message` CHAR(100) NOT NULL DEFAULT '',
+	`convert_percent` INT(11) NOT NULL DEFAULT '0',
+	`convert_error_code` INT(11) NOT NULL DEFAULT '0',
+	`addtime` INT(11) NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`)
+);
+
+```
+
 ### [Fix lỗi tự tạo tại khoản khi tiếp nhận Oauth mới](https://github.com/nukeviet/nukeviet/commit/e0413a8d1c3f04b4fbeef852800f921b57d52cc7)
 ```sql
 UPDATE `nv4_config` SET `config_value`='connect,create,auto' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='openid_processing';
