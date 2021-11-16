@@ -2,6 +2,58 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Sửa block global.company_info](https://github.com/nukeviet/nukeviet/commit/854e26f1300eed042f643a6793e3c5d9f27c6f4d)
+* themes/tên_theme/blocks/global.company_info.tpl:
+
+Tìm đến:
+```html
+<div class="modal fade company-map-modal" id="company-map-modal-{DATA.bid}" data-trigger="false" data-apikey="{DATA.company_mapapikey}">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <iframe allowfullscreen class="company-map" id="company-map-{DATA.bid}" data-src="{DATA.company_mapurl}" src="{NV_STATIC_URL}{NV_ASSETS_DIR}/index.html" data-loaded="false"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+```
+Thay bằng:
+```html
+<div class="modal fade company-map-modal" id="company-map-modal-{DATA.bid}" data-src="{DATA.company_mapurl}">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body"></div>
+        </div>
+    </div>
+</div>
+```
+* themes/tên_theme/js/main.js:
+
+Tìm đến:
+```js
+    // Google map
+    if ($('.company-address').length) {
+        $('.company-map-modal').on('shown.bs.modal', function() {
+            var iframe = $(this).find('iframe');
+            if (!iframe.data('loaded')) {
+                iframe.attr('src', iframe.data('src'));
+                iframe.data('loaded', true);
+            }
+        });
+    };
+```
+Thay bằng:
+```js
+    // Google map
+    if ($('.company-address').length) {
+        $('.company-map-modal').on('shown.bs.modal', function() {
+            if (!$('iframe', this).length) {
+                $('.modal-body', this).html('<iframe class="company-map" frameborder="0" src="' + $(this).data('src') +'" allowfullscreen></iframe>')
+            }
+        })
+    };
+```
+
 ### [Thêm module Zalo vào hệ thống](https://github.com/nukeviet/nukeviet/commit/a8104acedc9cd0751a65c1d022ebc6030379fa5f)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'zaloOASecretKey', '');
