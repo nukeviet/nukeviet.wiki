@@ -2,6 +2,13 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+## [Thêm tùy chọn email_dot_equivalent trong module Users](https://github.com/nukeviet/nukeviet/commit/1438800a64fde086dc0c00a8d7898b6f9f36a2e6)
+
+Tùy chọn xác định email có dấu chấm trong phần trước @ là phiên bản của email không có dấu chấm hay không. Mặc định là Có
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'email_dot_equivalent', '1');
+```
+
 ### [Sửa block global.company_info](https://github.com/nukeviet/nukeviet/commit/854e26f1300eed042f643a6793e3c5d9f27c6f4d)
 * themes/tên_theme/blocks/global.company_info.tpl:
 
