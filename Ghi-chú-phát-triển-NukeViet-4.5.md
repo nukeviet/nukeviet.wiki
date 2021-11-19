@@ -1,3 +1,11 @@
+## Phiên bản 4.5.02
+
+### Phương thức xác thực API
+
+```sql
+ALTER TABLE `nv4_authors_api_credential` ADD `auth_method` ENUM('none','password_verify') NOT NULL DEFAULT 'password_verify' COMMENT 'Phương thức xác thực' AFTER `credential_ips`;
+```
+
 ## Phát triển 4.5.01
 ### [Fix lỗi tự tạo tại khoản khi tiếp nhận Oauth mới](https://github.com/nukeviet/nukeviet/commit/cbf0240ba2aedd797b995c1e547b329e68a0253d)
 ```sql
