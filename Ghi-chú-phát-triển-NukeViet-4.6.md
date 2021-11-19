@@ -2,7 +2,13 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
-## [Thêm tùy chọn email_dot_equivalent trong module Users](https://github.com/nukeviet/nukeviet/commit/1438800a64fde086dc0c00a8d7898b6f9f36a2e6)
+### Phương thức xác thực API
+
+```sql
+ALTER TABLE `nv4_authors_api_credential` ADD `auth_method` ENUM('none','password_verify') NOT NULL DEFAULT 'password_verify' COMMENT 'Phương thức xác thực' AFTER `credential_ips`;
+```
+
+### [Thêm tùy chọn email_dot_equivalent trong module Users](https://github.com/nukeviet/nukeviet/commit/1438800a64fde086dc0c00a8d7898b6f9f36a2e6)
 
 Tùy chọn xác định email có dấu chấm trong phần trước @ là phiên bản của email không có dấu chấm hay không. Mặc định là Có
 ```sql
