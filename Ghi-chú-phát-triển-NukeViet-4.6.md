@@ -74,7 +74,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'check_zaloip_expired', '0');
 DELETE FROM `nv4_authors_module` WHERE  `module`='zalo';
 INSERT INTO `nv4_setup_extensions` (`type`, `title`, `is_sys`, `basename`, `table_prefix`, `version`, `addtime`, `author`) VALUES ('module', 'zalo', '1', 'zalo', 'zalo', '4.6.00 1637048941', UNIX_TIMESTAMP(), 'VINADES.,JSC <contact@vinades.vn>');
-INSERT INTO `nv4_vi_modules` (`title`, `module_file`, `module_data`, `module_upload`, `module_theme`, `custom_title`, `admin_title`, `set_time`, `admin_file`, `keywords`, `groups_view`, `weight`, `act`, `rss`, `sitemap`) VALUES ('zalo2', 'zalo2', 'zalo2', 'zalo2', 'zalo2', 'Zalo2', 'Zalo2', UNIX_TIMESTAMP(), 1, '', '3', (SELECT MAX(p.weight) FROM `nv4_vi_modules` p)+1, 1, 0, 0);
+INSERT INTO `nv4_vi_modules` (`title`, `module_file`, `module_data`, `module_upload`, `module_theme`, `custom_title`, `admin_title`, `set_time`, `admin_file`, `keywords`, `groups_view`, `weight`, `act`, `rss`, `sitemap`) VALUES ('zalo', 'zalo', 'zalo', 'zalo', 'zalo', 'Zalo', 'Zalo', UNIX_TIMESTAMP(), 1, '', '3', (SELECT MAX(p.weight) FROM `nv4_vi_modules` p)+1, 1, 0, 0);
 
 CREATE TABLE `nv4_zalo_settings` (
 	`skey` CHAR(100) NOT NULL,
