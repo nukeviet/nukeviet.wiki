@@ -2,6 +2,20 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Thêm vị trí mặc định của hook
+
+themes/tên_theme/theme.php:
+
+Tìm đến:
+```html
+    $xtpl = new XTemplate($layout_file, NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/layout');
+```
+Thêm lên trên:
+```html
+    // Hook sector 4
+    nv_apply_hook('', 'sector4');
+```
+
 ### Phương thức xác thực API
 
 ```sql
