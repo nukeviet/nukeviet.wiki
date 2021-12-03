@@ -2,6 +2,24 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### Fix lỗi không gõ được chữ trong module Banners
+
+themes/tên_theme/js/banners.js
+
+Tìm đến:
+```js
+    $('body').on('keypress', '[data-toggle=errorHidden][data-event=keypress]', function(e) {
+        e.preventDefault();
+        $(this).parent().removeClass("has-error")
+    });
+```
+Thay bằng:
+```js
+    $('body').on('keypress', '[data-toggle=errorHidden][data-event=keypress]', function() {
+        $(this).parent().removeClass("has-error")
+    });
+```
+
 ### Thêm vị trí mặc định của hook
 
 themes/tên_theme/theme.php:
