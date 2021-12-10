@@ -2,6 +2,14 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Thêm nhận diện CoccocBot](https://github.com/nukeviet/nukeviet/commit/785a9b3815657dcc1fe49cde695d3b966578ffa4)
+```sql
+INSERT INTO `nv4_counter` (`c_type`, `c_val`) VALUES 
+('bot', 'coccocbot'),
+('browser', 'coccocbot');
+UPDATE `nv4_counter` SET `c_val`='coccoc' WHERE  `c_type`='browser' AND `c_val`='cococ';
+```
+
 ### Fix lỗi không gõ được chữ trong module Banners
 
 themes/tên_theme/js/banners.js
