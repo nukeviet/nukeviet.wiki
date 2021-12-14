@@ -2,6 +2,13 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### [Thêm quản lý việc kiểm tra URL người dùng](https://github.com/nukeviet/nukeviet/commit/d8b2108541689c00fb4cf4c195dc37d83e27642c)
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES 
+('sys', 'global', 'end_url_variables', ''),
+('sys', 'global', 'request_uri_check', 'page');
+```
+
 ### [Thêm nhận diện CoccocBot](https://github.com/nukeviet/nukeviet/commit/785a9b3815657dcc1fe49cde695d3b966578ffa4)
 ```sql
 INSERT INTO `nv4_counter` (`c_type`, `c_val`) VALUES 
