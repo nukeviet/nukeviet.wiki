@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix Lỗi không thể tạo tài khoản tường lửa](https://github.com/nukeviet/nukeviet/commit/cdc7fac4802f99a81221cb5d6f3411b39394d1f8)
+```sql
+ALTER TABLE `nv4_authors_config`
+	CHANGE COLUMN `mask` `mask` TINYINT(4) NOT NULL DEFAULT '0' AFTER `keyname`;
+```
 
 ### [Thêm quản lý việc kiểm tra URL người dùng](https://github.com/nukeviet/nukeviet/commit/d8b2108541689c00fb4cf4c195dc37d83e27642c)
 ```sql
