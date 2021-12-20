@@ -1,6 +1,24 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix lỗi reCaptcha ở khu vực lostpass của module Users - 20/12/2021](https://github.com/nukeviet/nukeviet/commit/009de3bbfbb75ef7c1ae095ed9704aa6cf962eae)
+- themes/tên_theme/js/users.js, tìm đến dòng 327:
+```js
+if (($('[data-toggle=recaptcha]', $(a)).length || $("[data-recaptcha3]", $(a).parent()).length) && $("[name=step]", a).val() == 'step1') {
+```
+Thay bằng:
+```js
+if (($('[data-toggle=recaptcha]', $(a)).length || $("[data-recaptcha2], [data-recaptcha3]", $(a).parent()).length) && $("[name=step]", a).val() == 'step1') {
+```
+- themes/tên_theme/modules/users/lostpass_form.tpl, tìm đến dòng 49:
+```html
+<input type="hidden" name="checkss" value="{DATA.checkss}" />
+```
+Thêm xuống dưới:
+```html
+<input type="hidden" name="gcaptcha_session" value="" />
+```
+
 ### [Fix lỗi không đăng nhập được bằng IE11 - 20/12/2021](https://github.com/nukeviet/nukeviet/commit/ece60e8aa154595d312c6da0b7bbee940e7c144f)
 - themes/tên_theme/js/users.js, Tìm function login_check và thay thế bằng:
 ```js
