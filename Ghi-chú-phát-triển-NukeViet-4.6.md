@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
-### [Fix lỗi không đăng nhập được bằng IE11](https://github.com/nukeviet/nukeviet/commit/ece60e8aa154595d312c6da0b7bbee940e7c144f)
+### [Fix lỗi không đăng nhập được bằng IE11 - 20/12/2021](https://github.com/nukeviet/nukeviet/commit/ece60e8aa154595d312c6da0b7bbee940e7c144f)
 - themes/tên_theme/js/users.js, Tìm function login_check và thay thế bằng:
 ```js
 function login_check(val, type, max, min) {
