@@ -1,6 +1,25 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix lỗi không đăng nhập được bằng IE11](https://github.com/nukeviet/nukeviet/commit/ece60e8aa154595d312c6da0b7bbee940e7c144f)
+- themes/tên_theme/js/users.js, Tìm function login_check và thay thế bằng:
+```js
+function login_check(val, type, max, min) {
+    if ('' == val || val.length > max || val.length < min) return false;
+    if (type == '1' && !/^[0-9]+$/.test(val)) return false;
+    if (type == '2' && !/^[a-z0-9]+$/i.test(val)) return false;
+    if (type == '3' && !/^[a-z0-9]+[a-z0-9\-\_\s]+[a-z0-9]+$/i.test(val)) return false;
+    var vpattern = /^(.){1,}$/;
+    if (!IE) {
+        try {
+            vpattern = new RegExp("/^[\p{L}\p{Mn}0-9]+([\s]+[\p{L}\p{Mn}0-9]+)*$/", "gu");
+        } catch (e) {}
+    }
+    if (type == '4' && vpattern.test(val)) return false;
+    return true;
+}
+```
+
 ### [Fix Lỗi không thể tạo tài khoản tường lửa](https://github.com/nukeviet/nukeviet/commit/cdc7fac4802f99a81221cb5d6f3411b39394d1f8)
 ```sql
 ALTER TABLE `nv4_authors_config`
