@@ -20,6 +20,8 @@ Thêm xuống dưới:
 ```
 
 ### [Fix lỗi không đăng nhập được bằng IE11 - 20/12/2021](https://github.com/nukeviet/nukeviet/commit/ece60e8aa154595d312c6da0b7bbee940e7c144f)
+Đã sửa lại [ở đây](https://github.com/nukeviet/nukeviet/commit/f0c4726f12d50bf35bf7f65ca8023113eccba21a).
+
 - themes/tên_theme/js/users.js, Tìm function login_check và thay thế bằng:
 ```js
 function login_check(val, type, max, min) {
