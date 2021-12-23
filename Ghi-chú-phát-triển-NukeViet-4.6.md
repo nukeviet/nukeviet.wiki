@@ -1,6 +1,40 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm tính năng "Buộc đăng nhập lại" ở mọi nơi - 23/12/2021](https://github.com/nukeviet/nukeviet/commit/6f0aeaeedc5ba201e2e088fac566e85641630342)
+*  themes/tên_theme/js/two-step-verification.js (nếu có):
+
+Tìm đến trong function opt_validForm:
+```js
+            } else {
+                window.location.href = (typeof d.redirect != 'undefined' && d.redirect != '') ? d.redirect : window.location.href;
+            }
+```
+Thay bằng:
+```js
+            } else if (d.status == "ok") {
+                if (typeof d.mess != 'undefined' && d.mess != '') {
+                    alert(d.mess)
+                }
+                window.location.href = (typeof d.redirect != 'undefined' && d.redirect != '') ? d.redirect : window.location.href;
+            }
+```
+* themes/tên_theme/modules/two-step-verification/config.tpl (nếu có):
+
+Tìm đến ```<form...>...</form>``` thêm vào trong đoạn mã giống như [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/two-step-verification/config.tpl#L44-L50)
+
+* themes/tên_theme/modules/users/info.tpl (nếu có):
+
++Tìm đến ```<!-- END: edit_safemode -->``` Thêm xuống dưới đoạn mã giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/users/info.tpl#L47-L49)
+
++Tìm đến khu vực ```<!-- BEGIN: tab_edit_username -->...<!-- END: tab_edit_username -->``` thêm vào trong đoạn mã giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/users/info.tpl#L182-L190)
+
++Tìm đến khu vực ```<!-- BEGIN: tab_edit_email -->...<!-- END: tab_edit_email -->``` thêm vào trong đoạn mã giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/users/info.tpl#L242-L250)
+
++Tìm đến khu vực ```<!-- BEGIN: tab_edit_password -->...<!-- END: tab_edit_password -->``` thêm vào trong đoạn mã giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/users/info.tpl#L289-L297)
+
++Tìm đến ```<!-- END: tab_edit_safemode -->``` Thêm xuống dưới đoạn mã giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6f0aeaeedc5ba201e2e088fac566e85641630342/themes/default/modules/users/info.tpl#L657-L681)
+
 ### [Fix lỗi reCaptcha ở khu vực lostpass của module Users - 20/12/2021](https://github.com/nukeviet/nukeviet/commit/009de3bbfbb75ef7c1ae095ed9704aa6cf962eae)
 - themes/tên_theme/js/users.js, tìm đến dòng 327:
 ```js
