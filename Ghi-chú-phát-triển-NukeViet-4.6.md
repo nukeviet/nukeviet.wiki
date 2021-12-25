@@ -1,6 +1,21 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix lỗi JS của module Users - 25/12/2021](https://github.com/nukeviet/nukeviet/commit/9749089435b0a2e961fc6f8633b5af82245189c5)
+* themes/tên_theme/js/users.js:
+
+Tìm đến:
+```js
+    $('body').on('click', '[data-toggle=login2step_change]', function(e) {
+        e.preventDefault();
+```
+Thay bằng:
+```js
+    $('body').on('click', '[data-toggle=login2step_change]', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+```
+
 ### [Thêm tính năng "Buộc đăng nhập lại" ở mọi nơi - 23/12/2021](https://github.com/nukeviet/nukeviet/commit/6f0aeaeedc5ba201e2e088fac566e85641630342)
 *  themes/tên_theme/js/two-step-verification.js (nếu có):
 
