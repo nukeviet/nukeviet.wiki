@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [ Thêm thiết lập Cross-Site: Không chặn truy vấn POST có chứa các biến được phép](https://github.com/nukeviet/nukeviet/commit/6b6eb61014f6a2159729488ede4af22ce4cc64d3)
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'crosssite_allowed_variables', '');
+```
+
+…được phép
 ### [Fix lỗi JS của module Users - 25/12/2021](https://github.com/nukeviet/nukeviet/commit/9749089435b0a2e961fc6f8633b5af82245189c5)
 * themes/tên_theme/js/users.js:
 
