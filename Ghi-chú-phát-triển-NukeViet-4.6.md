@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm cấu hình tải trước tài nguyên - 01/01/2022](https://github.com/nukeviet/nukeviet/commit/122634656a5ed686cea1e0041fa7bd978dd359e7)
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'resource_preload', '1');
+```
+Vào khu vực Cấu hình chung của site và thiết lập thuộc tính "Áp dụng tải trước tài nguyên".
+
 ### [ Thêm thiết lập Cross-Site: Không chặn truy vấn POST có chứa các biến được phép - 27/12/2021](https://github.com/nukeviet/nukeviet/commit/6b6eb61014f6a2159729488ede4af22ce4cc64d3)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'crosssite_allowed_variables', '');
