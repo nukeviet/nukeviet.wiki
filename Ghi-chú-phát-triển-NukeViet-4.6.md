@@ -1,6 +1,16 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Loại bỏ trường hợp tự động thêm rel="noopener noreferrer nofollow" vào link của menu - 03/01/2022](https://github.com/nukeviet/nukeviet/commit/45dc05813ce4c08a467331b4c69fcebbbec3c566)
+Tìm ở tất cả các file trong thư mục themes/tên_theme/modules/menu/:
+```html
+<a... href="..."...>
+```
+Sửa thành:
+```html
+<a... href="..." rel="dofollow"...>
+```
+
 ### [Thêm cấu hình tải trước tài nguyên - 01/01/2022](https://github.com/nukeviet/nukeviet/commit/122634656a5ed686cea1e0041fa7bd978dd359e7)
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'resource_preload', '1');
