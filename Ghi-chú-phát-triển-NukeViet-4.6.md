@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 07/01/2022](https://github.com/nukeviet/nukeviet/commit/2f8b4b6d790874ea820d16502792cf843ae80e04)
+```sql
+INSERT INTO `nv4_config` (`lang`,`module`,`config_name`, `config_value`) VALUES ('sys','global','XSSsanitize', '1');
+INSERT INTO `nv4_config` (`lang`,`module`,`config_name`, `config_value`) VALUES ('sys','global','admin_XSSsanitize', '1');
+```
+
 ### [Loại bỏ trường hợp tự động thêm rel="noopener noreferrer nofollow" vào link của menu - 03/01/2022](https://github.com/nukeviet/nukeviet/commit/45dc05813ce4c08a467331b4c69fcebbbec3c566)
 Tìm ở tất cả các file trong thư mục themes/tên_theme/modules/menu/:
 ```html
