@@ -1,6 +1,22 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thay đổi cơ chế Đăng nhập/thoát của module Thành viên - 19/01/2022](https://github.com/nukeviet/nukeviet/commit/062d9546cb33f51aefd1cf471c2a96602604020b)
+```sql
+CREATE TABLE `nv4_users_login` (
+	`userid` MEDIUMINT(8) UNSIGNED NOT NULL,
+	`clid` CHAR(32) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`logtime` INT(11) UNSIGNED NOT NULL,
+	`mode` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
+	`agent` VARCHAR(255) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`ip` CHAR(50) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`openid` VARCHAR(255) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	UNIQUE INDEX `userid` (`userid`, `clid`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=InnoDB;
+```
+
 ### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 07/01/2022](https://github.com/nukeviet/nukeviet/commit/2f8b4b6d790874ea820d16502792cf843ae80e04)
 ```sql
 INSERT INTO `nv4_config` (`lang`,`module`,`config_name`, `config_value`) VALUES ('sys','global','XSSsanitize', '1');
