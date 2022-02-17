@@ -1,6 +1,13 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Bổ sung OpenSearch cho site - 18/02/2022](https://github.com/nukeviet/nukeviet/commit/2380a80cb91df9049cd158f1376ae11f0f40c8b1)
+```sql
+INSERT INTO `nv4_config` (`lang`, `config_name`, `config_value`) VALUES ('vi', 'opensearch_link', 'site');
+```
+- Truy cập `https://mysite.com/admin/index.php?language=vi&nv=modules&op=show&mod=seek` để hệ thống nhận diện function mới của module Seek.
+- Truy cập `https://mysite.com/admin/index.php?language=vi&nv=seotools&op=linktags` để cấu hình "thẻ link OpenSearch cho việc tìm kiếm tại các khu vực"
+
 ### [Thêm tùy chỉnh Buộc đăng xuất khỏi tài khoản người dùng khi đăng nhập admin - 17/02/2022](https://github.com/nukeviet/nukeviet/commit/6f7ea39badd0373179f4db082ad50cf4900fc41b)
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('admin_user_logout', '0');
