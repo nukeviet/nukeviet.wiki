@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm tùy chỉnh Buộc đăng xuất khỏi tài khoản người dùng khi đăng nhập admin - 17/02/2022](https://github.com/nukeviet/nukeviet/commit/6f7ea39badd0373179f4db082ad50cf4900fc41b)
+```sql
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('admin_user_logout', '0');
+```
+
 ### [Thay đổi cơ chế Đăng nhập/thoát của module Thành viên - 19/01/2022](https://github.com/nukeviet/nukeviet/commit/062d9546cb33f51aefd1cf471c2a96602604020b)
 ```sql
 CREATE TABLE `nv4_users_login` (
