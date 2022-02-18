@@ -3,7 +3,7 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 ### [Bổ sung OpenSearch cho site - 18/02/2022](https://github.com/nukeviet/nukeviet/commit/2380a80cb91df9049cd158f1376ae11f0f40c8b1)
 ```sql
-INSERT INTO `nv4_config` (`lang`, `config_name`, `config_value`) VALUES ('vi', 'opensearch_link', 'site');
+INSERT INTO `nv4_config` (`lang`, `config_name`, `config_value`) VALUES ('vi', 'opensearch_link', '');
 ```
 - Truy cập `https://mysite.com/admin/index.php?language=vi&nv=modules&op=show&mod=seek` để hệ thống nhận diện function mới của module Seek.
 - Truy cập `https://mysite.com/admin/index.php?language=vi&nv=seotools&op=linktags` để cấu hình "thẻ link OpenSearch cho việc tìm kiếm tại các khu vực"
