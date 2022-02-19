@@ -2,7 +2,7 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 ### [Fix lỗi không thêm được plugin/hook 19/02/2022](https://github.com/nukeviet/nukeviet/commit/600592a0a834a687098ef934adeca64c1387c8bd)
-Lưu ý khi thêm plugin/hook: Ở tất cả các plugin/hook (được lưu trong thư mục includes/plugin) nếu có function thì function đó cần phải để trong vòng điều kiện kiểu như:
+Lưu ý khi thêm plugin/hook: Để tránh lỗi 500, ở tất cả các plugin/hook (được lưu trong thư mục includes/plugin) nếu có function thì function đó cần phải để trong vòng điều kiện kiểu như:
 ```php
 if (!function_exists('ten_function') {
     function ten_function() {
