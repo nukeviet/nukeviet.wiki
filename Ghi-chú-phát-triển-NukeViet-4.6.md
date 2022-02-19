@@ -5,6 +5,38 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `config_name`, `config_value`) VALUES ('vi', 'opensearch_link', '');
 ```
+- themes/tên_theme/theme.php
+
+Tìm đến function `nv_site_theme`, ở dòng `global` thêm vào `$opensearch_link`
+
+Tìm đến dòng:
+```php
+foreach ($html_links as $links) {
+```
+Thêm lên trên:
+```php
+    if (!empty($opensearch_link)) {
+        foreach ($opensearch_link as $ol => $nd) {
+            if ($ol == 'site') {
+                $html_links[] = [
+                    'rel' => 'search',
+                    'type' => 'application/opensearchdescription+xml',
+                    'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch',
+                    'title' => $nd[0]
+                ];
+            } else {
+                if (!empty($site_mods[$ol]['is_search'])) {
+                    $html_links[] = [
+                        'rel' => 'search',
+                        'type' => 'application/opensearchdescription+xml',
+                        'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch/' . $ol,
+                        'title' => $nd[0]
+                    ];
+                }
+            }
+        }
+    }
+```
 - Truy cập `https://mysite.com/admin/index.php?language=vi&nv=modules&op=show&mod=seek` để hệ thống nhận diện function mới của module Seek.
 - Truy cập `https://mysite.com/admin/index.php?language=vi&nv=seotools&op=linktags` để cấu hình "thẻ link OpenSearch cho việc tìm kiếm tại các khu vực"
 
