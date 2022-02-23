@@ -1,6 +1,15 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Cấu hình việc kiểm tra và thực thi cronjobs - 23/02/2022](https://github.com/nukeviet/nukeviet/commit/04f34bf75792c91e68e96b4a40fc6faf58379a72)
+```sql
+INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES 
+('site', 'cronjobs_last_time', '0'),
+('site', 'cronjobs_interval', '5'),
+('site', 'cronjobs_launcher', 'system');
+DELETE FROM `nv4_config` WHERE  `module`='global' AND `config_name`='cronjobs_next_time';
+```
+
 ### [Fix lỗi không thêm được plugin/hook 19/02/2022](https://github.com/nukeviet/nukeviet/commit/600592a0a834a687098ef934adeca64c1387c8bd)
 Lưu ý khi thêm plugin/hook: Để tránh lỗi 500, ở tất cả các plugin/hook (được lưu trong thư mục includes/plugin) nếu có function thì function đó cần phải để trong vòng điều kiện kiểu như:
 ```php
