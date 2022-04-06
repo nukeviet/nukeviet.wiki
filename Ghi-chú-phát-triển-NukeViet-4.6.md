@@ -11,9 +11,13 @@ Thay bằng:
 ```php
 $current_page_url = urlRewriteWithDomain(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA, NV_MAIN_DOMAIN);
 ```
-Note: Tìm kiếm nhanh bằng cách sử dụng Regular Expresion:
+Note: Tìm kiếm nhanh các tổ hợp này bằng cách sử dụng Regular Expresion:
 ```
-(NV_MY_DOMAIN|NV_MAIN_DOMAIN)\s*\.\s*nv_url_rewrite
+(NV_MY_DOMAIN|NV_MAIN_DOMAIN)\s*\.\s*nv_url_rewrite\(([^,]+),\s*true\)
+```
+và thay thế bằng:
+```
+urlRewriteWithDomain($2, $1)
 ```
 
 ### [Cấu hình việc kiểm tra và thực thi cronjobs - 23/02/2022](https://github.com/nukeviet/nukeviet/commit/04f34bf75792c91e68e96b4a40fc6faf58379a72)
