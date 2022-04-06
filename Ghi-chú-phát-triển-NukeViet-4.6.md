@@ -1,6 +1,21 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix lỗi URL khi bật plugin get_rewrite_domain - 06/04/2022](https://github.com/nukeviet/nukeviet/commit/3d908bdceeac8e1d452c6e8d9ea8235d3a56ca8a)
+Tìm tất cả chỗ nào có: `NV_MY_DOMAIN . nv_url_rewrite(..., true)` hoặc `NV_MAIN_DOMAIN . nv_url_rewrite(..., true)` (... là URL nào đó), thay bằng:
+`urlRewriteWithDomain(..., NV_MY_DOMAIN)` hoặc `urlRewriteWithDomain(..., NV_MAIN_DOMAIN)`. Ví dụ:
+```php
+$current_page_url = NV_MAIN_DOMAIN . nv_url_rewrite(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA, true);
+```
+Thay bằng:
+```php
+$current_page_url = urlRewriteWithDomain(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA, NV_MAIN_DOMAIN);
+```
+Note: Tìm kiếm nhanh bằng cách sử dụng Regular Expresion:
+```
+(NV_MY_DOMAIN|NV_MAIN_DOMAIN)\s*\.\s*nv_url_rewrite
+```
+
 ### [Cấu hình việc kiểm tra và thực thi cronjobs - 23/02/2022](https://github.com/nukeviet/nukeviet/commit/04f34bf75792c91e68e96b4a40fc6faf58379a72)
 ```sql
 INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES 
