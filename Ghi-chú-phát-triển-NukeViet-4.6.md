@@ -1,6 +1,42 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm Tải trước file tùy thuộc vào từng theme - 01/05/2022](https://github.com/nukeviet/nukeviet/commit/4445d71890f790f1e546cbf291ecdbf47e12f9d7)
+(Tùy chỉnh dưới đây không bắt buộc)
+
+- themes/tên_theme/theme.php: Tìm đến:
+```php
+function nv_site_theme($contents, $full = true)
+{
+    global [...];
+```
+Sửa thành:
+```php
+function nv_site_theme($contents, $full = true)
+{
+    global [...], $custom_preloads;
+```
+Ở trong function nv_site_theme xác định giá trị của biến $custom_preloads - tải trước tập tin, ví dụ:
+```php
+    // XÁC ĐỊNH BIẾN $custom_preloads - TẢI TRƯỚC TẬP TIN (không bắt buộc)
+    // Các tập tin hình ảnh, font chữ được liệt kê trong các file css nguồn
+    // theo mặc định sẽ được tải sau khi trình duyệt đã phân tích xong toàn bộ file css.
+    // Tải trước các tập tin hình ảnh, font chữ này sẽ khiến việc load trang nhanh hơn.
+    // Thuộc tính 'as' và 'href' bắt buộc khai báo, thuộc tính 'type' - không bắt buộc,
+    // thuộc tính 'crossorigin' - bắt buộc nếu tập tin đòi hỏi CORS (ví dụ: font chữ).
+    // Nếu đường dẫn của tập tin trong file css nguồn là tương đối thì giá trị của thuộc tính 'href'
+    // sẽ là đường dẫn đến nó tính từ thư mục gốc của site (tương tự như của file css nguồn).
+    $custom_preloads[] = [
+        'as' => 'font',
+        // File fontawesome-webfont.woff2 được tải từ font-awesome.min.css,
+        // nên đường dẫn đến thư mục của font-awesome.min.css thế nào thì của fontawesome-webfont.woff2 như thế
+        'href' => NV_STATIC_URL . NV_ASSETS_DIR . '/fonts/fontawesome-webfont.woff2',
+        'type' => 'font/woff2',
+        'crossorigin' => true
+    ];
+```
+Thêm tương tự như trên đối với các tập tin mà bạn muốn tải trước.
+
 ### [Fix lỗi URL khi bật plugin get_rewrite_domain - 06/04/2022](https://github.com/nukeviet/nukeviet/commit/3d908bdceeac8e1d452c6e8d9ea8235d3a56ca8a)
 Tìm tất cả chỗ nào có: `NV_MY_DOMAIN . nv_url_rewrite(..., true)` hoặc `NV_MAIN_DOMAIN . nv_url_rewrite(..., true)` (... là URL nào đó), thay bằng:
 `urlRewriteWithDomain(..., NV_MY_DOMAIN)` hoặc `urlRewriteWithDomain(..., NV_MAIN_DOMAIN)`. Ví dụ:
