@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Hỗ trợ CDN jsDelivr - 03/05/2022](https://github.com/nukeviet/nukeviet/commit/93b6f7ea7347215370907e60a3b45bc32d2801c8)
+```sql
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('assets_cdn', '0');
+```
+
 ### [Thêm Tải trước file tùy thuộc vào từng theme - 01/05/2022](https://github.com/nukeviet/nukeviet/commit/4445d71890f790f1e546cbf291ecdbf47e12f9d7)
 (Tùy chỉnh dưới đây không bắt buộc)
 
