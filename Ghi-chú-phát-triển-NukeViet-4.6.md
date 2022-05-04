@@ -7,7 +7,13 @@ Hỗ trợ thay thế URL tương đối của các file tĩnh trong thư assets
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('assets_cdn', '0');
 ```
-Và vào trong Cấu hình chung của site để Bật/Tắt tính năng "Sử dụng các file tĩnh có sẵn trên Kho mã nguồn NukeViet kết hợp mạng CDN jsDelivr"
+Và vào trong Cấu hình chung của site để Bật/Tắt tính năng "Sử dụng các file tĩnh có sẵn trên Kho mã nguồn NukeViet kết hợp mạng CDN jsDelivr".
+
+Tìm tất cả (ngoại trừ file data/config/config_global.php) bằng từ khóa:
+```php
+$global_config['cdn_url']
+```
+Nếu phía trước nó có `http://` hoặc `https://` hoặc `//' cần xóa nó đi
 
 ### [Thêm Tải trước file tùy thuộc vào từng theme - 01/05/2022](https://github.com/nukeviet/nukeviet/commit/4445d71890f790f1e546cbf291ecdbf47e12f9d7)
 (Tùy chỉnh dưới đây không bắt buộc)
