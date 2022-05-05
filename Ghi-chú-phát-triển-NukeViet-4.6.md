@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Thêm quản lý việc thêm chuỗi truy vấn vào cuối tệp tĩnh - 05/05/2022](https://github.com/nukeviet/nukeviet/commit/2509f324529130aaa63a7cc9049da0334f059d8d)
+```sql
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('static_noquerystring', '0');
+```
+
 ### [Hỗ trợ CDN jsDelivr - 03/05/2022](https://github.com/nukeviet/nukeviet/commit/93b6f7ea7347215370907e60a3b45bc32d2801c8)
 
 Hỗ trợ thay thế URL tương đối của các file tĩnh trong thư assets bằng URL tuyệt đối đến các file tương ứng trên kho mã nguồn NukeViet thông qua mạng CDN jsDelivr (sử dụng ASSETS_STATIC_URL thay thế cho NV_STATIC_URL . NV_ASSETS_DIR)
