@@ -11,7 +11,7 @@ Thay thế bằng:
 ```
 ASSETS_STATIC_URL$3
 ```
-(Riêng các file sau không thay thế: admin/settings/system.php và trong thư mục install).
+(Riêng các file sau không thay thế: admin/settings/cdn_backendhost.php và trong thư mục install).
 
 Cần kiểm tra xem các khu vực vừa thay thế đó có đúng là đường dẫn đến các file có trong thư mục assets của kho mã nguồn NukeViet hay không: https://github.com/nukeviet/nukeviet/tree/nukeviet4.6/assets. Nếu không, cần hoàn lại như cũ.
 
