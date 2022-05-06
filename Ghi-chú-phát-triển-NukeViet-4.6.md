@@ -1,6 +1,30 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Cập nhật các files TPL để có thể chạy CDN  - 06/05/22](https://github.com/nukeviet/nukeviet/commit/48879fbcdfbc15678177aa5ab46025a75444682c)
+
+Tìm theo chế độ Regular Expression:
+```
+((NV_BASE_SITEURL|NV_STATIC_URL)[\}\s\.\{]*NV_ASSETS_DIR)([\}\s\.'"]*/(css|fonts|images|js(/(amr-player|clipboard|cropper|chart|DOMPurify|jquery|jquery-ui|language|perfect-scrollbar|plupload|select2|star-rating|superfish))?)/(.+)\.(js|css|svg)(\\|\?|'|"))
+```
+Thay thế bằng:
+```
+ASSETS_STATIC_URL$3
+```
+(Riêng các file sau không thay thế: admin/settings/system.php và trong thư mục install).
+
+Cần kiểm tra xem các khu vực vừa thay thế đó có đúng là đường dẫn đến các file có trong thư mục assets của kho mã nguồn NukeViet hay không: https://github.com/nukeviet/nukeviet/tree/nukeviet4.6/assets. Nếu không, cần hoàn lại như cũ.
+
+Tiếp theo: Tìm theo chế độ Regular Expression:
+```
+ASSETS_STATIC_URL([\}\s\.'"]+/js/(language/|select2/i18n/)(([a-zA-Z0-9\-_\.\{\}]+)\.js))
+```
+Và thay thế bằng:
+```
+ASSETS_LANG_STATIC_URL$1
+```
+
+
 ### [Thêm quản lý việc thêm chuỗi truy vấn vào cuối tệp tĩnh - 05/05/2022](https://github.com/nukeviet/nukeviet/commit/2509f324529130aaa63a7cc9049da0334f059d8d)
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('static_noquerystring', '0');
