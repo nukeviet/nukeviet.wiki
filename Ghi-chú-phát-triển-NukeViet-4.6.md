@@ -2,6 +2,7 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 ### [Cập nhật các files TPL để có thể chạy CDN  - 06/05/22](https://github.com/nukeviet/nukeviet/commit/48879fbcdfbc15678177aa5ab46025a75444682c)
+(Tùy chỉnh dưới đây không bắt buộc)
 
 Tìm theo chế độ Regular Expression:
 ```
