@@ -3,7 +3,7 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 ### [Thêm bật/tắt hỗ trợ tìm kiếm chữ Việt không dấu  - 09/05/22](https://github.com/nukeviet/nukeviet/commit/a228cf0d98dbe07181efc8fbe4fe5fcdfc405f1b)
 ```sql
-INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES ('site', 'unsign_vietwords', '1');
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('unsign_vietwords', '1');
 ```
 
 ### [Cập nhật các files TPL để có thể chạy CDN  - 06/05/22](https://github.com/nukeviet/nukeviet/commit/48879fbcdfbc15678177aa5ab46025a75444682c)
