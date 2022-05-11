@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Chuyển $global_config['core_cdn_url'] từ includes/constants.php ra config.php - 11/05/2022] (https://github.com/nukeviet/nukeviet/commit/6bfd67b305dabffe851994f57cf232f962648f04)
+Mở file config.php ở thư mục gốc của site, thêm xuống dưới cùng:
+```php
+$global_config['core_cdn_url'] = 'https://cdn.jsdelivr.net/gh/nukeviet/nukeviet@nukeviet4.6/';
+```
 ### [Thêm bật/tắt hỗ trợ tìm kiếm chữ Việt không dấu  - 09/05/22](https://github.com/nukeviet/nukeviet/commit/a228cf0d98dbe07181efc8fbe4fe5fcdfc405f1b)
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('unsign_vietwords', '1');
