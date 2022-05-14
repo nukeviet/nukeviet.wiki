@@ -2,7 +2,7 @@
 
 Hết!
 
-### Bổ sung hàm gọi lại onPicked và sự kiện nv.upload.picked trong trình quản lý file
+### 14/05/2022 hoaquynhtim99: Bổ sung hàm gọi lại onPicked và sự kiện nv.upload.picked trong trình quản lý file
 
 Cú pháp:
 
