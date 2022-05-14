@@ -2,6 +2,37 @@
 
 Hết!
 
+### Bổ sung hàm gọi lại onPicked và sự kiện nv.upload.picked trong trình quản lý file
+
+Cú pháp:
+
+```js
+$("#upload_logo_select").nvBrowseFile({
+    adminBaseUrl: '{$NV_BASE_ADMINURL}',
+    path: '{$NV_UPLOADS_DIR}',
+    currentpath: '{$NV_UPLOADS_DIR}',
+    type: 'image',
+    area: '#upload_logo',
+    onPicked: function(event) {
+        console.log(event);
+    }
+});
+```
+
+Và
+
+```js
+$('#upload_logo').on('nv.upload.picked', function(event) {
+    console.log(event);
+});
+``
+
+Trong đó event sử dụng:
+- event.folder là thư mục chứa file đã chọn
+- event.file là đường dẫn file đã chọn
+- event.file_manager là oobject File Manager
+- event.relatedTarget là $(inputname). Lưu ý inputname là selector của ô text trả về chứ không phải là nút ấn chọn ảnh
+
 ```sql
 ALTER TABLE `nv5_emailtemplates` ADD `is_selftemplate` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT '1 thì không dùng template của giao diện, 0 thì dùng' AFTER `is_disabled`;
 ```
