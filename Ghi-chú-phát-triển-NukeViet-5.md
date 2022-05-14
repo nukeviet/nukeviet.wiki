@@ -25,7 +25,7 @@ Và
 $('#upload_logo').on('nv.upload.picked', function(event) {
     console.log(event);
 });
-``
+```
 
 Trong đó event sử dụng:
 - event.folder là thư mục chứa file đã chọn
