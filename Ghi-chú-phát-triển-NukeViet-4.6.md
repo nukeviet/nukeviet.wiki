@@ -1,6 +1,38 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Fix lỗi block global.rss.php - 16/05/2022](https://github.com/nukeviet/nukeviet/commit/1be6660961049ce23da08831b182d5de4fc62b54)
+Mở: themes/tên_theme/modules/feeds/global.rss.tpl (nếu có)
+Tìm:
+```html
+<!-- BEGIN: main  -->
+```
+Thêm xuống dưới:
+```html
+<style>
+.nv-block-rss li::after {
+    display: block;
+    content: "";
+    clear: both;
+}
+.nv-block-rss img {
+    float: left;
+    width: 180px;
+    height: 120px;
+    background-color: #fff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size:cover;
+}
+@media (max-width: 499.98px) {
+    .nv-block-rss img {
+        width: 120px;
+        height: 80px;
+    }
+}
+</style>
+```
+
 ### [Chuyển $global_config['core_cdn_url'] từ includes/constants.php ra config.php - 11/05/2022](https://github.com/nukeviet/nukeviet/commit/6bfd67b305dabffe851994f57cf232f962648f04)
 Mở file config.php ở thư mục gốc của site, thêm xuống dưới cùng:
 ```php
