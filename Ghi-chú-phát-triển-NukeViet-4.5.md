@@ -1,4 +1,9 @@
 ## Phiên bản 4.5.02
+## [Fix Lỗi không thể tạo tài khoản tường lửa - 15/12/2021](https://github.com/nukeviet/nukeviet/commit/b6a440cfbb41274eee1a08e443ebea7f7808b0d6)
+```sql
+ALTER TABLE `nv4_authors_config`
+	CHANGE COLUMN `mask` `mask` TINYINT(4) NOT NULL DEFAULT '0' AFTER `keyname`;
+```
 
 ### Phương thức xác thực API
 
