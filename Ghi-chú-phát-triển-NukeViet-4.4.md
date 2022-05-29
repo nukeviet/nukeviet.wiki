@@ -1,5 +1,9 @@
 ## Phiên bản 4.4.05
 
+### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 29/05/2022](https://github.com/nukeviet/nukeviet/commit/e1505efe2784329a58ce80481ea20d7cc50e60c3)
+```sql
+```
+
 ### Phương thức xác thực API
 
 ```sql
