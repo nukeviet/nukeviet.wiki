@@ -1,5 +1,11 @@
 ## Phiên bản 4.5.02
-## [Fix Lỗi không thể tạo tài khoản tường lửa - 15/12/2021](https://github.com/nukeviet/nukeviet/commit/b6a440cfbb41274eee1a08e443ebea7f7808b0d6)
+### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 29/05/2022](https://github.com/nukeviet/nukeviet/commit/15f7ed5e0c570bd042c5dae92483c9f2edc1d77b)
+```sql
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('XSSsanitize', '1');
+INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('admin_XSSsanitize', '1');
+```
+
+### [Fix Lỗi không thể tạo tài khoản tường lửa - 15/12/2021](https://github.com/nukeviet/nukeviet/commit/b6a440cfbb41274eee1a08e443ebea7f7808b0d6)
 ```sql
 ALTER TABLE `nv4_authors_config`
 	CHANGE COLUMN `mask` `mask` TINYINT(4) NOT NULL DEFAULT '0' AFTER `keyname`;
