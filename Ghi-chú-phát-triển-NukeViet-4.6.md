@@ -1,6 +1,9 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### [Cập nhật module RSS-feeds - 30/05/2022](https://github.com/nukeviet/nukeviet/commit/1a51dd8c383720d436911561cbc7fa6ec29213ea)
+* Themes/tên_theme/css/feeds.css: Thay toàn bộ nội dung bằng nội dung giống như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/nukeviet4.6/themes/default/css/feeds.css).
+
 ### [Fix lỗi block global.rss.php - 16/05/2022](https://github.com/nukeviet/nukeviet/commit/1be6660961049ce23da08831b182d5de4fc62b54)
 Mở: themes/tên_theme/modules/feeds/global.rss.tpl (nếu có)
 Tìm:
