@@ -1,5 +1,9 @@
 ## Phiên bản 4.4.05
 
+### 02/06/2022 sửa lại đường dẫn đến thư viện chart JS
+
+Tìm trong code của bạn chỗ nào có Chart.bundle.min.js thì sửa thành chart.min.js
+
 ### 02/06/2022 mở rộng trường lưu kích thước file upload
 
 ```sql
