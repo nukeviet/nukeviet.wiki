@@ -1,4 +1,56 @@
 ## Phiên bản 4.5.02
+
+### Thêm chức năng lịch sử bài viết trong quản trị cho module news
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'active_history', '0');
+CREATE TABLE nv4_vi_news_row_histories (
+  id int(11) unsigned NOT NULL AUTO_INCREMENT,
+  new_id int(11) unsigned NOT NULL DEFAULT '0',
+  historytime int(11) unsigned NOT NULL DEFAULT '0',
+  catid smallint(5) unsigned NOT NULL DEFAULT '0',
+  listcatid varchar(255) NOT NULL DEFAULT '',
+  topicid smallint(5) unsigned NOT NULL DEFAULT '0',
+  admin_id mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT 'ID người đăng',
+  author varchar(250) NOT NULL DEFAULT '',
+  sourceid mediumint(8) unsigned NOT NULL DEFAULT '0',
+  publtime int(11) unsigned NOT NULL DEFAULT '0',
+  exptime int(11) unsigned NOT NULL DEFAULT '0',
+  archive tinyint(1) unsigned NOT NULL DEFAULT '0',
+  title varchar(250) NOT NULL DEFAULT '',
+  alias varchar(250) NOT NULL DEFAULT '',
+  hometext text NOT NULL,
+  homeimgfile varchar(255) DEFAULT '',
+  homeimgalt varchar(255) DEFAULT '',
+  inhome tinyint(1) unsigned NOT NULL DEFAULT '0',
+  allowed_comm varchar(255) DEFAULT '',
+  allowed_rating tinyint(1) unsigned NOT NULL DEFAULT '0',
+  external_link tinyint(1) unsigned NOT NULL DEFAULT '0',
+  instant_active tinyint(1) NOT NULL DEFAULT '0',
+  instant_template varchar(100) NOT NULL DEFAULT '',
+  instant_creatauto tinyint(1) NOT NULL DEFAULT '0',
+  titlesite varchar(255) NOT NULL DEFAULT '',
+  description text NOT NULL,
+  bodyhtml longtext NOT NULL,
+  keywords varchar(255) default '',
+  sourcetext varchar(255) default '',
+  files TEXT NULL DEFAULT NULL,
+  tags TEXT NULL DEFAULT NULL,
+  internal_authors VARCHAR(255) NOT NULL DEFAULT '',
+  imgposition tinyint(1) NOT NULL default '1',
+  layout_func varchar(100) DEFAULT '',
+  copyright tinyint(1) NOT NULL default '0',
+  allowed_send tinyint(1) NOT NULL default '0',
+  allowed_print tinyint(1) NOT NULL default '0',
+  allowed_save tinyint(1) NOT NULL default '0',
+  changed_fields text NOT NULL COMMENT 'Các field thay đổi',
+  PRIMARY KEY (id),
+  KEY new_id (new_id),
+  KEY historytime (historytime),
+  KEY admin_id (admin_id)
+) ENGINE=MyISAM COMMENT 'Lịch sử bài viết';
+```
+
 ### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 29/05/2022](https://github.com/nukeviet/nukeviet/commit/15f7ed5e0c570bd042c5dae92483c9f2edc1d77b)
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('XSSsanitize', '1');
