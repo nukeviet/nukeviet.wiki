@@ -1,5 +1,11 @@
 ## Phiên bản 4.4.05
 
+### 02/06/2022 mở rộng trường admins bảng module
+
+```sql
+ALTER TABLE `nv4_vi_modules` CHANGE `admins` `admins` VARCHAR(4000) NOT NULL DEFAULT '';
+```
+
 ### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 29/05/2022](https://github.com/nukeviet/nukeviet/commit/e1505efe2784329a58ce80481ea20d7cc50e60c3)
 ```sql
 INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('XSSsanitize', '1');
