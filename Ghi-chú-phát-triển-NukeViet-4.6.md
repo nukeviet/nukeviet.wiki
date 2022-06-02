@@ -2,6 +2,12 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 02/06/2022 mở rộng trường lưu kích thước file upload
+
+```sql
+ALTER TABLE `nv4_upload_file` CHANGE `filesize` `filesize` DOUBLE NOT NULL DEFAULT '0';
+```
+
 ### 02/06/2022 mở rộng trường admins bảng module
 
 ```sql
