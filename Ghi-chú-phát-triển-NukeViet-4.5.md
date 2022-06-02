@@ -1,5 +1,11 @@
 ## Phiên bản 4.5.02
 
+### 02/06/2022 mở rộng trường lưu kích thước file upload
+
+```sql
+ALTER TABLE `nv4_upload_file` CHANGE `filesize` `filesize` DOUBLE NOT NULL DEFAULT '0';
+```
+
 ### 02/06/2022 mở rộng trường admins bảng module
 
 ```sql
