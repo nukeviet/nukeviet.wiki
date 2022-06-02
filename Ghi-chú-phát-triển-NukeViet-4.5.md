@@ -1,6 +1,12 @@
 ## Phiên bản 4.5.02
 
-### Thêm chức năng lịch sử bài viết trong quản trị cho module news
+### 02/06/2022 mở rộng trường admins bảng module
+
+```sql
+ALTER TABLE `nv4_vi_modules` CHANGE `admins` `admins` VARCHAR(4000) NOT NULL DEFAULT '';
+```
+
+### 02/06/2022 thêm chức năng lịch sử bài viết trong quản trị cho module news
 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'active_history', '0');
