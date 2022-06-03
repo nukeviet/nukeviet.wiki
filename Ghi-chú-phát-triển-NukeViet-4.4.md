@@ -18,8 +18,8 @@ ALTER TABLE `nv4_vi_modules` CHANGE `admins` `admins` VARCHAR(4000) NOT NULL DEF
 
 ### [Thêm thiết lập an ninh: Lọc các mã HTML nguy hiểm - 29/05/2022](https://github.com/nukeviet/nukeviet/commit/e1505efe2784329a58ce80481ea20d7cc50e60c3)
 ```sql
-INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('XSSsanitize', '1');
-INSERT INTO `nv4_config` (`config_name`, `config_value`) VALUES ('admin_XSSsanitize', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'XSSsanitize', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_XSSsanitize', '1');
 ```
 
 ### [Fix Lỗi không thể tạo tài khoản tường lửa - 15/12/2021](https://github.com/nukeviet/nukeviet/commit/d1737bce7010baf797903ae40b4ab406e0f1b9f4)
