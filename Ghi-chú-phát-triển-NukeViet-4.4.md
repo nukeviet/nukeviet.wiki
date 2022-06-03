@@ -34,6 +34,8 @@ ALTER TABLE `nv4_authors_config`
 ALTER TABLE `nv4_authors_api_credential` ADD `auth_method` ENUM('none','password_verify') NOT NULL DEFAULT 'password_verify' COMMENT 'Phương thức xác thực' AFTER `credential_ips`;
 ```
 
+## Phiên bản 4.4.04
+
 ### Thay thư viện endroid/qrcode bằng tecnickcom/tc-lib-barcode
 ```sql
 UPDATE `nv4_vi_blocks_groups` SET `config`='' WHERE `file_name`='global.QR_code.php';
