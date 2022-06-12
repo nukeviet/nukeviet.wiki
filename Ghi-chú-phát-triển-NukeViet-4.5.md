@@ -1,5 +1,13 @@
 ## Phiên bản 4.5.02
 
+### 12/06/2022 bổ sung dữ liệu bảng log module news để thống kê.
+
+```sql
+ALTER TABLE `nv4_vi_news_logs` ADD log_key varchar(60) NOT NULL DEFAULT '' COMMENT 'Khóa loại log, tùy vào lập trình' AFTER userid, ADD INDEX log_key (log_key);
+ALTER TABLE `nv4_vi_news_logs` ADD INDEX `status` (`status`);
+ALTER TABLE `nv4_vi_news_logs` CHANGE note note varchar(255) NOT NULL DEFAULT '';
+```
+
 ### 02/06/2022 mở rộng trường lưu kích thước file upload
 
 ```sql
