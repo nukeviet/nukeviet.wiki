@@ -2,6 +2,62 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 16/06/2022 tính năng lịch sử bài viết, lịch sử thay đổi status news
+
+```sql
+ALTER TABLE `nv4_vi_news_logs` ADD log_key varchar(60) NOT NULL DEFAULT '' COMMENT 'Khóa loại log, tùy vào lập trình' AFTER userid, ADD INDEX log_key (log_key);
+ALTER TABLE `nv4_vi_news_logs` ADD INDEX `status` (`status`);
+ALTER TABLE `nv4_vi_news_logs` CHANGE note note varchar(255) NOT NULL DEFAULT '';
+
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'active_history', '0');
+
+CREATE TABLE nv4_vi_news_row_histories (
+  id int(11) unsigned NOT NULL AUTO_INCREMENT,
+  new_id int(11) unsigned NOT NULL DEFAULT '0',
+  historytime int(11) unsigned NOT NULL DEFAULT '0',
+  catid smallint(5) unsigned NOT NULL DEFAULT '0',
+  listcatid varchar(255) NOT NULL DEFAULT '',
+  topicid smallint(5) unsigned NOT NULL DEFAULT '0',
+  admin_id mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT 'ID người đăng',
+  author varchar(250) NOT NULL DEFAULT '',
+  sourceid mediumint(8) unsigned NOT NULL DEFAULT '0',
+  publtime int(11) unsigned NOT NULL DEFAULT '0',
+  exptime int(11) unsigned NOT NULL DEFAULT '0',
+  archive tinyint(1) unsigned NOT NULL DEFAULT '0',
+  title varchar(250) NOT NULL DEFAULT '',
+  alias varchar(250) NOT NULL DEFAULT '',
+  hometext text NOT NULL,
+  homeimgfile varchar(255) DEFAULT '',
+  homeimgalt varchar(255) DEFAULT '',
+  inhome tinyint(1) unsigned NOT NULL DEFAULT '0',
+  allowed_comm varchar(255) DEFAULT '',
+  allowed_rating tinyint(1) unsigned NOT NULL DEFAULT '0',
+  external_link tinyint(1) unsigned NOT NULL DEFAULT '0',
+  instant_active tinyint(1) NOT NULL DEFAULT '0',
+  instant_template varchar(100) NOT NULL DEFAULT '',
+  instant_creatauto tinyint(1) NOT NULL DEFAULT '0',
+  titlesite varchar(255) NOT NULL DEFAULT '',
+  description text NOT NULL,
+  bodyhtml longtext NOT NULL,
+  keywords varchar(255) default '',
+  sourcetext varchar(255) default '',
+  files TEXT NULL DEFAULT NULL,
+  tags TEXT NULL DEFAULT NULL,
+  internal_authors VARCHAR(255) NOT NULL DEFAULT '',
+  imgposition tinyint(1) NOT NULL default '1',
+  layout_func varchar(100) DEFAULT '',
+  copyright tinyint(1) NOT NULL default '0',
+  allowed_send tinyint(1) NOT NULL default '0',
+  allowed_print tinyint(1) NOT NULL default '0',
+  allowed_save tinyint(1) NOT NULL default '0',
+  changed_fields text NOT NULL COMMENT 'Các field thay đổi',
+  PRIMARY KEY (id),
+  KEY new_id (new_id),
+  KEY historytime (historytime),
+  KEY admin_id (admin_id)
+) ENGINE=MyISAM COMMENT 'Lịch sử bài viết';
+```
+
 ### 02/06/2022 mở rộng trường lưu kích thước file upload
 
 ```sql
