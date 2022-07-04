@@ -2,6 +2,11 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 04/07/2022 Thêm phương thức xác thực API bằng md5
+```
+ALTER TABLE `nv4_authors_api_credential` CHANGE `auth_method` `auth_method` ENUM('none','password_verify','md5_verify') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'password_verify' COMMENT 'Phương thức xác thực';
+```
+
 ### 16/06/2022 tính năng lịch sử bài viết, lịch sử thay đổi status news
 
 ```sql
