@@ -1,6 +1,28 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 20/07/2022 Fix lỗi selectable của ui-jquery:
+Lưu ý khi nâng cấp jquery-ui:
+Mở file jquery-ui.min.css, tìm đến các khu vực có từ khóa `touch-action:none`.
+- Nếu css chỉ chứa `-ms-touch-action:none;touch-action:none` thì thêm vào sau tên css đó `:not(.accept-touch-action)`.
+
+Ví dụ:
+```css
+.ui-draggable-handle{-ms-touch-action:none;touch-action:none}
+```
+Sửa thành:
+```css
+.ui-draggable-handle:not(.accept-touch-action){-ms-touch-action:none;touch-action:none}
+```
+
+- Nếu ngoài `-ms-touch-action:none;touch-action:none` còn chứa các thuộc tính khác thì cần tách css đó ra thành 2 như ví dụ sau:
+```css
+.ui-resizable-handle{position:absolute;font-size:0.1px;display:block;-ms-touch-action:none;touch-action: none}
+```
+Sửa thành:
+```css
+.ui-resizable-handle{position:absolute;font-size:0.1px;display:block}.ui-resizable-handle:not(.accept-touch-action){-ms-touch-action:none;touch-action: none}
+```
 
 ### 04/07/2022 Thêm phương thức xác thực API bằng md5
 ```
