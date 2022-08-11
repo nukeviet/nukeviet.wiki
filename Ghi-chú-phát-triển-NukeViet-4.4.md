@@ -1,3 +1,9 @@
+## Phiên bản 4.4.06
+
+### 11/08/2022 thêm chức năng đọc báo cho module news.
+
+> Sẽ bổ sung tài liệu khi code được gộp
+
 ## Phiên bản 4.4.05
 
 ### 02/06/2022 sửa lại đường dẫn đến thư viện chart JS
