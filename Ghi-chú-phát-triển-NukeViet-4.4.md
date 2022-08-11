@@ -2,7 +2,27 @@
 
 ### 11/08/2022 thêm chức năng đọc báo cho module news.
 
-> Sẽ bổ sung tài liệu khi code được gộp
+Các câu lệnh SQL
+```sql
+ALTER TABLE `nv4_vi_news_row_histories` ADD voicedata text NULL DEFAULT NULL COMMENT 'Data giọng đọc json' AFTER `bodyhtml`;
+ALTER TABLE `nv4_vi_news_detail` ADD voicedata text NULL DEFAULT NULL COMMENT 'Data giọng đọc json' AFTER `bodyhtml`;
+CREATE TABLE nv4_vi_news_voices (
+  id smallint(4) unsigned NOT NULL AUTO_INCREMENT,
+  voice_key varchar(50) NOT NULL DEFAULT '' COMMENT 'Khóa dùng trong Api sau này',
+  title varchar(250) NOT NULL DEFAULT '',
+  description text NOT NULL,
+  add_time int(11) unsigned NOT NULL DEFAULT '0',
+  edit_time int(11) unsigned NOT NULL DEFAULT '0',
+  weight smallint(4) unsigned NOT NULL DEFAULT '0',
+  status tinyint(4) NOT NULL DEFAULT '1' COMMENT '0: Dừng, 1: Hoạt động',
+  PRIMARY KEY (id),
+  KEY weight (weight),
+  KEY status (status),
+  UNIQUE KEY title (title)
+) ENGINE=MyISAM;
+```
+
+> Sẽ bổ sung tài liệu cập nhật khác khi code được gộp
 
 ## Phiên bản 4.4.05
 
