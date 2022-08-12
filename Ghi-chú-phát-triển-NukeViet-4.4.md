@@ -1,10 +1,9 @@
 ## Phiên bản 4.4.06
 
-### 11/08/2022 thêm chức năng đọc báo cho module news.
+### 12/08/2022 thêm chức năng đọc báo cho module news.
 
 Các câu lệnh SQL
 ```sql
-ALTER TABLE `nv4_vi_news_row_histories` ADD voicedata text NULL DEFAULT NULL COMMENT 'Data giọng đọc json' AFTER `bodyhtml`;
 ALTER TABLE `nv4_vi_news_detail` ADD voicedata text NULL DEFAULT NULL COMMENT 'Data giọng đọc json' AFTER `bodyhtml`;
 CREATE TABLE nv4_vi_news_voices (
   id smallint(4) unsigned NOT NULL AUTO_INCREMENT,
