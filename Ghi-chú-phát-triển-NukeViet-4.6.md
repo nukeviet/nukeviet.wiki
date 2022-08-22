@@ -2,6 +2,19 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 22/08/2022 tách error log và notice log ra 2 file riêng tiện theo dõi
+
+Chú ý file includes/constants.php có thêm
+```php
+// Ten file notice_log
+define('NV_NOTICELOGS_FILENAME', 'notice_log');
+```
+
+Sau dòng
+```php
+define('NV_ERRORLOGS_FILENAME', 'error_log');
+```
+
 ### 15/08/2022 thêm chức năng đọc báo cho module news.
 
 Các câu lệnh SQL
