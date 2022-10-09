@@ -2,6 +2,9 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 09/10/2022 Thêm function nv_sendmail_async
+Tìm tất cả khu vực có sử dụng hàm nv_sendmail bằng từ khóa `nv_sendmail(`. Nếu tại đây không kiểm tra kết quả mà hàm nv_sendmail trả về thì thay thế bằng `nv_sendmail_async(` sẽ khiến cho tốc độ phản hồi nhanh hơn nhiều.
+
 ### 22/08/2022 tách error log và notice log ra 2 file riêng tiện theo dõi
 
 Chú ý file includes/constants.php có thêm
