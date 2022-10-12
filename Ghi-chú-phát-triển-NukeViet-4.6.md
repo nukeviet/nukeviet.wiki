@@ -2,6 +2,45 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 12/10/2022 Thêm quản lý nút ẩn/hiện mật khẩu
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'passshow_button', '0');
+```
+
+- Mở file themes/tên_theme/modules/users/ajax_login.tpl và thêm vào trước `<!-- END: main -->` đoạn mã sau:
+```js
+<script>
+$(function() {
+    // Ẩn/hiển thị mật khẩu
+    "function" === typeof addPassBtn && addPassBtn()
+})
+</script>
+```
+
+- Mở file themes/tên_theme/theme.php, tìm đến `foreach ($html_links as $links) {` thêm lên trên:
+```php
+    // CSS của nút ẩn/hiện mật khẩu
+    if (($global_config['passshow_button'] === 1) or ($global_config['passshow_button'] === 2 and defined('NV_IS_USER')) or ($global_config['passshow_button'] === 3 and defined('NV_IS_ADMIN'))) {
+        $html_links[] = [
+            'rel' => 'stylesheet',
+            'href' => ASSETS_STATIC_URL . '/js/show-pass-btn/bootstrap3-show-pass.css'
+        ];
+    }
+```
+
+Tìm đến `foreach ($html_js as $js) {` thêm lên trên:
+```php
+    // JS của nút ẩn/hiện mật khẩu
+    if (($global_config['passshow_button'] === 1) or ($global_config['passshow_button'] === 2 and defined('NV_IS_USER')) or ($global_config['passshow_button'] === 3 and defined('NV_IS_ADMIN'))) {
+        $html_js[] = [
+            'ext' => 1,
+            'content' => ASSETS_STATIC_URL . '/js/show-pass-btn/bootstrap3-show-pass.js'
+        ];
+    }
+```
+
+Mặc định không tích hợp nút ẩn/hiện mật khẩu. Để thay đổi, vào Cấu hình -> Thiết lập an ninh -> Tích hợp nút «Hiển thị/ẩn mật khẩu»
+
 ### 09/10/2022 Thêm function nv_sendmail_async
 Tìm tất cả khu vực có sử dụng hàm nv_sendmail bằng từ khóa `nv_sendmail(`. Nếu tại đây không kiểm tra kết quả mà hàm nv_sendmail trả về (không có biến kiểu như `$send = nv_sendmail(...);`) thì thay thế bằng `nv_sendmail_async(` sẽ khiến cho tốc độ phản hồi nhanh hơn nhiều.
 
