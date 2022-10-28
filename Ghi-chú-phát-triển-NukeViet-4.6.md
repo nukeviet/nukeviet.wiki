@@ -2,6 +2,49 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 
+### 28/10/2022 Tích hợp module Thông báo đẩy
+```sql
+INSERT INTO `nv4_setup_extensions` (`id`, `type`, `title`, `is_sys`, `is_virtual`, `basename`, `table_prefix`, `version`, `addtime`, `author`, `note`) VALUES (22, 'module', 'push-notification', 1, 0, 'push-notification', 'push_notification', '4.6.00 1666092814', 1666092814, 'VINADES <contact@vinades.vn>', '');
+INSERT INTO `nv4_vi_modules` (`title`, `module_file`, `module_data`, `module_upload`, `module_theme`, `custom_title`, `site_title`, `admin_title`, `set_time`, `main_file`, `admin_file`, `theme`, `mobile`, `description`, `keywords`, `groups_view`, `weight`, `act`, `admins`, `rss`, `sitemap`) SELECT 'push-notification', 'push-notification', 'push_notification', 'push-notification', 'push-notification', 'Thông báo đẩy', '', '', 1666092829, 1, 1, '', '', '', '', '6', MAX(weight)+1, 1, '', 0, 0 FROM `nv4_vi_modules`;
+INSERT INTO `nv4_vi_modfuncs` (`func_name`, `alias`, `func_custom_name`, `func_site_title`, `in_module`, `show_func`, `in_submenu`, `subweight`, `setting`) VALUES ('main', 'main', 'Main', '', 'push-notification', 1, 0, 1, '');
+INSERT INTO `nv4_vi_modthemes` (`func_id`, `layout`, `theme`) VALUES ((SELECT  func_id FROM nv4_vi_modfuncs WHERE func_name = 'main' AND in_module = 'push-notification'), 'left-main', 'default');
+INSERT INTO `nv4_vi_modthemes` (`func_id`, `layout`, `theme`) VALUES ((SELECT  func_id FROM nv4_vi_modfuncs WHERE func_name = 'main' AND in_module = 'push-notification'), 'main', 'mobile_default');
+
+CREATE TABLE `nv4_push` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`receiver_grs` VARCHAR(1000) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`receiver_ids` VARCHAR(1000) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`sender_role` ENUM('system','group','admin') NOT NULL DEFAULT 'system' COLLATE 'utf8mb4_unicode_ci',
+	`sender_group` MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT '0',
+	`sender_admin` MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT '0',
+	`message` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_unicode_ci',
+	`link` VARCHAR(500) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`add_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`exp_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	PRIMARY KEY (`id`) USING BTREE
+)ENGINE=MyISAM;
+
+CREATE TABLE `nv4_push_status` (
+	`pid` INT(11) UNSIGNED NOT NULL,
+	`userid` INT(11) UNSIGNED NOT NULL,
+	`shown_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`viewed_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`favorite_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`hidden_time` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	UNIQUE INDEX `pid_userid` (`pid`, `userid`) USING BTREE
+)ENGINE=MyISAM;
+
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_active', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_default_exp', '604800');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_exp_del', '604800');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_refresh_time', '30');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_max_characters', '200');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'push_numrows', '10');
+
+INSERT INTO `nv4_cronjobs` (`id`, `start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`) VALUES (10, 1666857600, 1440, 0, 'remove_expired_push.php', 'cron_remove_expired_push', '', 0, 1, 1, 0, 0, 'Xóa thông báo đẩy quá hạn');
+```
+Sau khi thêm CSDL, vào ACP và thêm block global.push.php vào khu vực PERSONALEAREA đối với theme Default, hoặc khu vực MENU SITE đối với theme Mobile-default. Nếu theme không có các khu vực đó, hãy thêm block này vào một khu vực nào đó ở phía trên header của site với thuộc tính Áp dụng cho module: Tất cả các module
+
 ### 12/10/2022 Thêm quản lý nút ẩn/hiện mật khẩu
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'passshow_button', '0');
