@@ -45,7 +45,9 @@ INSERT INTO `nv4_cronjobs` (`id`, `start_time`, `inter_val`, `inter_val_type`, `
 ```
 - Sau khi thêm CSDL, vào ACP và thêm block global.push.php vào khu vực PERSONALEAREA đối với theme Default, hoặc khu vực MENU SITE đối với theme Mobile-default. Nếu theme không có các khu vực đó, hãy thêm block này vào một khu vực nào đó ở phía trên header của site với thuộc tính Áp dụng cho module: Tất cả các module.
 
-- Sửa file themes/tên_theme/modules/users/groups.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L209-L211) và [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L370-L397)
+- Thêm vào file themes/tên_theme/modules/users/groups.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L209-L211) và [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L370-L397)
+
+- Thêm vào file themes/Tên_theme/config.ini như [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/config.ini#L198-L206)
 
 ### 12/10/2022 Thêm quản lý nút ẩn/hiện mật khẩu
 ```sql
