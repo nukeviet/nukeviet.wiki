@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 31/10/2022  Cho phép khai báo description cho từng function 
+```sql
+ALTER TABLE `nv4_vi_modfuncs` ADD COLUMN `func_description` VARCHAR(255) NOT NULL DEFAULT '' AFTER `func_site_title`;
+```
 
 ### 28/10/2022 Tích hợp module Thông báo đẩy
 ```sql
