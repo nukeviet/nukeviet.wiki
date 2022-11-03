@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 03/11/2022 Thêm thời hạn của phiên đăng nhập admin
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_login_duration', '10800');
+```
+
 ### 31/10/2022  Cho phép khai báo description cho từng function 
 ```sql
 ALTER TABLE `nv4_vi_modfuncs` ADD COLUMN `func_description` VARCHAR(255) NOT NULL DEFAULT '' AFTER `func_site_title`;
