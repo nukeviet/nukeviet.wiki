@@ -1,6 +1,15 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### Thêm Quản lý thời gian hiển thị của block
+```sql
+ALTER TABLE `nv4_vi_blocks_groups` DROP INDEX `exp_time`;
+ALTER TABLE `nv4_vi_blocks_groups` DROP COLUMN `exp_time`;
+ALTER TABLE `nv4_vi_blocks_groups` ADD COLUMN `dtime_type` CHAR(50) NOT NULL DEFAULT 'regular' AFTER `position`;
+ALTER TABLE `nv4_vi_blocks_groups` ADD COLUMN `dtime_details` JSON NULL AFTER `dtime_type`;
+UPDATE `nv4_vi_blocks_groups` SET `dtime_details`='[]' WHERE  `bid`!=0;
+```
+
 ### 03/11/2022 Thêm thời hạn của phiên đăng nhập admin
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_login_duration', '10800');
