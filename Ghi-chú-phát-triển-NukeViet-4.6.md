@@ -1,6 +1,94 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 12/11/2022 Thêm tính năng báo cáo lỗi cho module News
+```sql
+CREATE TABLE `nv4_vi_news_report` (
+	`id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`newsid` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`md5content` CHAR(32) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`post_ip` CHAR(50) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`post_email` VARCHAR(100) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`post_time` INT(11) NOT NULL DEFAULT '0',
+	`orig_content` VARCHAR(255) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`repl_content` VARCHAR(255) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	PRIMARY KEY (`id`) USING BTREE,
+	UNIQUE KEY `newsid_md5content_post_ip` (`newsid`, `md5content`, `post_ip`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=MyISAM;
+
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'report_active', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'report_group', '4');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'report_limit', '2');
+```
+Nếu trong themes/tên_theme/modules/news có file theme.php thì:
+- Tìm đến function detail_theme, dòng:
+```php
+$xtpl->assign('DETAIL', $news_contents);
+```
+Thêm lên trên:
+```php
+!empty($news_contents['hometext']) && $news_contents['hometext'] = '<div data-toggle="error-report">' . $news_contents['hometext'] . '</div>';
+!empty($news_contents['bodyhtml']) && $news_contents['bodyhtml'] = '<div data-toggle="error-report">' . $news_contents['bodyhtml'] . '</div>';
+```
+
+- Tìm đến function detail_theme, dòng:
+```php
+return $xtpl->text('main');
+```
+
+Thay bằng:
+```php
+$contents = $xtpl->text('main');
+if (!empty($module_config[$module_name]['report_active']) and (!empty($module_config[$module_name]['report_group']) and nv_user_in_groups($module_config[$module_name]['report_group']))) {
+    $contents .= theme_report($news_contents['id'], $news_contents['newscheckss']);
+}
+
+return $contents;
+```
+- Thêm xuống dưới cùng của file:
+```php
+/**
+ * theme_report()
+ * 
+ * @param mixed $newsid 
+ * @param mixed $newscheckss 
+ * @return string 
+ */
+function theme_report($newsid, $newscheckss)
+{
+    global $lang_global, $lang_module, $module_name, $module_captcha, $global_config;
+
+    $xtpl = new XTemplate('report.tpl', NV_ROOTDIR . '/themes/default/modules/news');
+    $xtpl->assign('LANG', $lang_module);
+    $xtpl->assign('GLANG', $lang_global);
+    $xtpl->assign('REPORT_URL', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=' . $module_name);
+    $xtpl->assign('NEWSID', $newsid);
+    $xtpl->assign('NEWSCHECKSS', $newscheckss);
+
+    if (defined('NV_IS_USER')) {
+        $xtpl->parse('main.report_email_none');
+    }
+    // Nếu dùng reCaptcha v3
+    if ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 3) {
+        $xtpl->parse('main.recaptcha3');
+    }
+    // Nếu dùng reCaptcha v2
+    elseif ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 2) {
+        $xtpl->parse('main.recaptcha');
+    }
+    // Nếu dùng captcha hình
+    elseif ($module_captcha == 'captcha') {
+        $xtpl->parse('main.captcha');
+    }
+
+    $xtpl->parse('main');
+
+    return $xtpl->text('main');
+}
+```
+
 ### Thêm Quản lý thời gian hiển thị của block
 ```sql
 ALTER TABLE `nv4_vi_blocks_groups` DROP INDEX `exp_time`;
