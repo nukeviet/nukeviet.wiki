@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 12/11/2022:  Cải tiến CSDL comment 
+```sql
+ALTER TABLE `nv4_vi_comment`
+	CHANGE COLUMN `area` `area` CHAR(50) NOT NULL DEFAULT '' AFTER `module`,
+	CHANGE COLUMN `id` `id` CHAR(50) NOT NULL DEFAULT '' AFTER `area`;
+```
 ### 12/11/2022: Thêm tính năng báo cáo lỗi cho module News
 ```sql
 CREATE TABLE `nv4_vi_news_report` (
