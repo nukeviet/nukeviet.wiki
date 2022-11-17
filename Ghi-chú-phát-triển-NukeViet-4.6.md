@@ -3,8 +3,8 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 15/11/2022: Thêm tiện ích thay đổi chất lượng ảnh, nén ảnh
 ```sql
-INSERT INTO `nv46`.`nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'tinify_active', '0');
-INSERT INTO `nv46`.`nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'tinify_api', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'tinify_active', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'tinify_api', '');
 ```
 ### 12/11/2022:  Cải tiến CSDL comment 
 ```sql
