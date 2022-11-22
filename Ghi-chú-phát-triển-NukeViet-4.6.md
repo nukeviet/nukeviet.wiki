@@ -48,6 +48,46 @@ CREATE TABLE `nv4_api_user` (
 COLLATE='utf8mb4_unicode_ci'
 ENGINE=MyISAM;
 ```
+File themes/tên_theme/modules/users/block.user_button.tpl
+
+Tìm đến:
+```html
+<!-- BEGIN: regroups --><li><a href="{URL_HREF}editinfo/group">{LANG.in_group}</a></li><!-- END: regroups -->
+```
+Thêm xuống dưới
+```html
+<!-- BEGIN: myapis --><li><a href="{NV_BASE_SITEURL}index.php?{NV_LANG_VARIABLE}={NV_LANG_DATA}&amp;{NV_NAME_VARIABLE}=api">{GLANG.myapis}</a></li><!-- END: myapis -->
+```
+themes/tên_theme/blocks/global.module_menu.php
+
+Tìm đến:
+```php
+function nv_module_menu()
+```
+Thêm vào dòng global: $site_mods
+
+Tìm đến:
+```php
+if ($_li['func_name'] == 'groups') {
+                        if (!isset($user_info['group_manage'])) {
+                            $user_info['group_manage'] = $db->query('SELECT COUNT(*) FROM ' . NV_MOD_TABLE . '_groups_users WHERE userid=' . $user_info['userid'] . ' AND is_leader=1')->fetchColumn();
+                        }
+                        if (!$user_info['group_manage']) {
+                            continue;
+                        }
+                    }
+```
+Thêm xuống dưới
+```php
+if (!empty($site_mods['api']) and $_li['func_name'] == 'logout') {
+                        $xtpl->assign('LOOP', [
+                            'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=api',
+                            'active' => '',
+                            'title' => $lang_global['myapis']
+                        ]);
+                        $xtpl->parse('main.loop');
+                    }
+```
 Nội dung file chuyển từ bảng nv4_authors_api_role... sang nv4_api_role...:
 ```php
 <?php
