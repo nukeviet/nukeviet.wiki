@@ -1,6 +1,167 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 23/11/2022: Thêm module API
+```sql
+CREATE TABLE `nv4_api_role` (
+	`role_id` SMALLINT(4) NOT NULL AUTO_INCREMENT,
+	`role_md5title` CHAR(32) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`role_type` ENUM('private','public') NOT NULL DEFAULT 'private' COLLATE 'utf8mb4_unicode_ci',
+	`role_object` ENUM('admin','user') NOT NULL DEFAULT 'admin' COLLATE 'utf8mb4_unicode_ci',
+	`role_title` VARCHAR(250) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`role_description` VARCHAR(250) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`role_data` JSON NOT NULL,
+	`addtime` INT(11) NOT NULL DEFAULT '0',
+	`edittime` INT(11) NOT NULL DEFAULT '0',
+	`status` TINYINT(1) NOT NULL DEFAULT '1',
+	PRIMARY KEY (`role_id`) USING BTREE,
+	UNIQUE INDEX `role_md5title` (`role_md5title`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=MyISAM;
+
+CREATE TABLE `nv4_api_role_credential` (
+	`userid` INT(11) UNSIGNED NOT NULL,
+	`role_id` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0',
+	`access_count` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`last_access` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`addtime` INT(11) UNSIGNED NOT NULL DEFAULT '0',
+	`status` TINYINT(1) UNSIGNED NOT NULL DEFAULT '1',
+	UNIQUE INDEX `userid_role_id` (`userid`, `role_id`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=MyISAM;
+
+CREATE TABLE `nv4_api_user` (
+	`userid` INT(11) UNSIGNED NOT NULL,
+	`ident` VARCHAR(50) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`secret` VARCHAR(250) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`ips` JSON NOT NULL,
+	`method` ENUM('none','password_verify','md5_verify') NOT NULL DEFAULT 'password_verify' COLLATE 'utf8mb4_unicode_ci',
+	`addtime` INT(11) NOT NULL DEFAULT '0',
+	`edittime` INT(11) NOT NULL DEFAULT '0',
+	`last_access` INT(11) NOT NULL DEFAULT '0',
+	UNIQUE INDEX `userid` (`userid`) USING BTREE,
+	UNIQUE INDEX `ident` (`ident`) USING BTREE,
+	UNIQUE INDEX `secret` (`secret`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=MyISAM;
+```
+Nội dung file chuyển từ bảng nv4_authors_api_role... sang nv4_api_role...:
+```php
+<?php
+
+/**
+ * NukeViet Content Management System
+ * @version 4.x
+ * @author VINADES.,JSC <contact@vinades.vn>
+ * @copyright (C) 2009-2022 VINADES.,JSC. All rights reserved
+ * @license GNU/GPL version 2 or any later version
+ * @see https://github.com/nukeviet The NukeViet CMS GitHub project
+ */
+
+define('NV_SYSTEM', true);
+
+// Xac dinh thu muc goc cua site
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+
+require NV_ROOTDIR . '/includes/mainfile.php';
+
+$db->query('TRUNCATE TABLE ' . $db_config['prefix'] . '_api_role');
+$db->query('TRUNCATE TABLE ' . $db_config['prefix'] . '_api_role_credential');
+$db->query('TRUNCATE TABLE ' . $db_config['prefix'] . '_api_user');
+
+$sth = $db->prepare('INSERT IGNORE INTO ' . $db_config['prefix'] . '_api_role (
+    role_id, role_md5title, role_type, role_object, role_title, role_description, role_data, addtime, edittime
+) VALUES (
+    :role_id, :role_md5title, :role_type, :role_object, :role_title, :role_description, :role_data, :addtime, :edittime
+)');
+
+$db_slave->sqlreset()->select('*')->from(NV_AUTHORS_GLOBALTABLE . '_api_role')->order('role_id ASC');
+$result = $db_slave->query($db_slave->sql());
+while ($row = $result->fetch()) {
+    $row['role_md5title'] = md5($row['role_title']);
+    $row['role_type'] = 'private';
+    $row['role_object'] = 'admin';
+    $row['role_data'] = !empty($row['role_data']) ? unserialize($row['role_data']) : [];
+    $row['role_data'] = json_encode($row['role_data']);
+
+    $sth->bindParam(':role_id', $row['role_id'], PDO::PARAM_INT);
+    $sth->bindParam(':role_md5title', $row['role_md5title'], PDO::PARAM_STR);
+    $sth->bindParam(':role_type', $row['role_type'], PDO::PARAM_STR);
+    $sth->bindParam(':role_object', $row['role_object'], PDO::PARAM_STR);
+    $sth->bindParam(':role_title', $row['role_title'], PDO::PARAM_STR);
+    $sth->bindParam(':role_description', $row['role_description'], PDO::PARAM_STR);
+    $sth->bindParam(':role_data', $row['role_data'], PDO::PARAM_STR);
+    $sth->bindParam(':addtime', $row['addtime'], PDO::PARAM_INT);
+    $sth->bindParam(':edittime', $row['edittime'], PDO::PARAM_INT);
+    $sth->execute();
+    echo 'Thêm row vào bảng ' . $db_config['prefix'] . "_api_role<br/>\n";
+}
+echo "<br/>\n";
+
+$sth = $db->prepare('INSERT IGNORE INTO ' . $db_config['prefix'] . '_api_role_credential (
+    userid, role_id, addtime
+) VALUES (
+    :userid, :role_id, :addtime
+)');
+
+$api_user = [];
+$api_credentials = [];
+$db_slave->sqlreset()->select('*')->from(NV_AUTHORS_GLOBALTABLE . '_api_credential');
+$result = $db_slave->query($db_slave->sql());
+while ($row = $result->fetch()) {
+    $row['userid'] = $row['admin_id'];
+    $row['api_roles'] = array_filter(array_map('intval', explode(',', $row['api_roles'])));
+    $row['ips'] = !empty($row['credential_ips']) ? $row['credential_ips'] : '[]';
+    if (!isset($api_user[$row['userid']])) {
+        $api_user[$row['userid']] = [
+            'ident' => $row['credential_ident'],
+            'secret' => $row['credential_secret'],
+            'ips' => $row['ips'],
+            'method' => $row['auth_method'],
+            'addtime' => $row['addtime']
+        ];
+    }
+
+    foreach ($row['api_roles'] as $role_id) {
+        if (!isset($api_credentials[$row['userid'] . '_' . $role_id])) {
+            $sth->bindParam(':userid', $row['userid'], PDO::PARAM_INT);
+            $sth->bindParam(':role_id', $role_id, PDO::PARAM_INT);
+            $sth->bindParam(':addtime', $row['addtime'], PDO::PARAM_INT);
+            $sth->execute();
+            echo 'Thêm row vào bảng ' . $db_config['prefix'] . "_api_role_credential<br/>\n";
+            $api_credentials[$row['userid'] . '_' . $role_id] = 0;
+        }
+    }
+}
+echo "<br/>\n";
+
+if (!empty($api_user)) {
+    $sth = $db->prepare('INSERT IGNORE INTO ' . $db_config['prefix'] . '_api_user (
+        userid, ident, secret, ips, method, addtime
+    ) VALUES (
+        :userid, :ident, :secret, :ips, :method, :addtime
+    )');
+
+    foreach ($api_user as $userid => $row) {
+        $sth->bindParam(':userid', $userid, PDO::PARAM_INT);
+        $sth->bindParam(':ident', $row['ident'], PDO::PARAM_STR);
+        $sth->bindParam(':secret', $row['secret'], PDO::PARAM_STR);
+        $sth->bindParam(':ips', $row['ips'], PDO::PARAM_STR);
+        $sth->bindParam(':method', $row['method'], PDO::PARAM_STR);
+        $sth->bindParam(':addtime', $row['addtime'], PDO::PARAM_INT);
+        $sth->execute();
+        echo 'Thêm row vào bảng ' . $db_config['prefix'] . "_api_user<br/>\n";
+    }
+}
+echo "<br/>\n";
+echo "Kết thúc chuyển CSDL<br/>\n";
+echo "<br/>\n";
+
+```
+
 ### 15/11/2022: Thêm tiện ích thay đổi chất lượng ảnh, nén ảnh
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'tinify_active', '0');
