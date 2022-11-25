@@ -1,13 +1,6 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
-### 25/11/2022: Thêm tính năng hạn chế truy vấn cho từng API-role
-```sql
-ALTER TABLE `nv4_api_role` ADD COLUMN `flood_rules` JSON NOT NULL AFTER `role_data`;
-UPDATE nv4_api_role SET flood_rules = '[]' WHERE role_id != 0;
-ALTER TABLE `nv4_api_role_credential` ADD COLUMN `flood_info` JSON NOT NULL AFTER `last_access`;
-UPDATE nv4_api_role_credential SET flood_info = '[]' WHERE role_id != 0;
-```
 ### 23/11/2022: Thêm module API
 ```sql
 CREATE TABLE `nv4_api_role` (
