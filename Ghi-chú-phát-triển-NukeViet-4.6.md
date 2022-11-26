@@ -1,6 +1,30 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 26/11/2022: Thêm ghi log, hạn chế truy vấn, hạn ngạch cho API 
+```sql
+ALTER TABLE `nv4_api_role` ADD COLUMN `log_period` INT(11) NOT NULL DEFAULT 0 AFTER `role_data`;
+ALTER TABLE `nv4_api_role` ADD COLUMN `flood_rules` JSON NOT NULL AFTER `log_period`;
+UPDATE nv4_api_role SET flood_rules = '[]', log_period = 60 WHERE role_id != 0;
+ALTER TABLE `nv4_api_role_credential` ADD COLUMN `endtime` INT(11) UNSIGNED NOT NULL DEFAULT '0' AFTER `addtime`, ADD COLUMN `quota` INT(20) UNSIGNED NOT NULL DEFAULT '0' AFTER `endtime`;
+
+DELETE FROM `nv4_config` WHERE  `lang`='sys' AND `module`='global' AND `config_name`='remote_api_log';
+INSERT INTO `nv4_cronjobs` (`start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`) VALUES (UNIX_TIMESTAMP(), 60, 0, 'apilogs_autodel.php', 'cron_apilogs_autodel', '', 0, 1, 1, 0, 0, 'Xóa các API-log hết hạn');
+
+CREATE TABLE `nv4_api_role_logs` (
+	`id` CHAR(50) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`role_id` SMALLINT(4) NOT NULL DEFAULT '0',
+	`userid` INT(11) NOT NULL DEFAULT '0',
+	`command` CHAR(100) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	`log_time` INT(11) NOT NULL DEFAULT '0',
+	`log_ip` CHAR(50) NOT NULL DEFAULT '' COLLATE 'utf8mb4_unicode_ci',
+	UNIQUE INDEX `id` (`id`) USING BTREE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=MyISAM
+ROW_FORMAT=DYNAMIC
+;
+```
 ### 23/11/2022: Thêm module API
 ```sql
 CREATE TABLE `nv4_api_role` (
