@@ -5,6 +5,20 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'login_name_type', '3');
 ```
+Mở file (nếu có): themes/tên_theme/modules/users/userinfo.tpl
+
+Tìm đến:
+```html
+                <td>{USER.st_login}</td>
+            </tr>
+```
+Thêm xuống dưới:
+```html
+```
+            <tr>
+                <td>{LANG.login_name}</td>
+                <td>{USER.login_name}</td>
+            </tr>
 ### 26/11/2022: Thêm ghi log, hạn chế truy vấn, hạn ngạch cho API 
 ```sql
 ALTER TABLE `nv4_api_role` ADD COLUMN `log_period` INT(11) NOT NULL DEFAULT 0 AFTER `role_data`;
