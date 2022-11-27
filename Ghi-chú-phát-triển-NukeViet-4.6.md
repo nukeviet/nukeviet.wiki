@@ -14,11 +14,12 @@ Tìm đến:
 ```
 Thêm xuống dưới:
 ```html
-```
             <tr>
                 <td>{LANG.login_name}</td>
                 <td>{USER.login_name}</td>
             </tr>
+```
+
 ### 26/11/2022: Thêm ghi log, hạn chế truy vấn, hạn ngạch cho API 
 ```sql
 ALTER TABLE `nv4_api_role` ADD COLUMN `log_period` INT(11) NOT NULL DEFAULT 0 AFTER `role_data`;
