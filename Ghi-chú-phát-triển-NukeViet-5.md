@@ -1,6 +1,8 @@
-## Kiểm tra các Branch (phần nào đã kiểm tra thì xóa đi)
+### 10/12/2022 Bổ sung trường ẩn/hiện email template
 
-Hết!
+```sql
+ALTER TABLE `nv5_emailtemplates_categories` ADD status tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '0 ẩn, 1 hiển thị' AFTER is_system, ADD INDEX status (status);
+```
 
 ### 14/05/2022 hoaquynhtim99: Bổ sung hàm gọi lại onPicked và sự kiện nv.upload.picked trong trình quản lý file
 
