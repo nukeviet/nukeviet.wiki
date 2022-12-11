@@ -321,36 +321,43 @@ Thêm xuống dưới
 - Chọn nút Upload build-config.js từ file /assets/editors/ckeditor/build-config.js
 - Kéo xuống cuối chọn nút Download CKEditor 4.x.y (Dùng tùy chọn Optimized để file có dung lượng ít nhất)
 - Xóa vợi các file không cần thiết trước khi copy đè vào thư mục /assets/editors, sử dụng https://www.autoitscript.com/site/autoit/downloads/
-```
-DirRemove(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\samples", 1)
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\CHANGES.md")
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\skins\moono\readme.md")
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\config.js")
 
-$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.css")
+```au3
+DirRemove(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\samples", 1)
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\CHANGES.md")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\SECURITY.md")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\skins\moono\readme.md")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\config.js")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\bender-runner.config.json")
+
+$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\styles\*.css")
 While 1
   $sFileName = FileFindNextFile($hSearch)
   ; If there is no more file matching the search.
   If @error Then ExitLoop
    if $sFileName<> "github.css" then
-	 FileDelete ( @ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\"&$sFileName)
+	 FileDelete ( @ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\styles\"&$sFileName)
    EndIf
 WEnd
 
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.png")
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\styles\*.jpg")
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\*.md")
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\codesnippet\lib\highlight\LICENSE")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\styles\*.png")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\styles\*.jpg")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\*.md")
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\codesnippet\lib\highlight\LICENSE")
 
-$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\*.js")
+$hSearch = FileFindFirstFile(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\specialchar\dialogs\lang\*.js")
 While 1
   $sFileName = FileFindNextFile($hSearch)
   ; If there is no more file matching the search.
   If @error Then ExitLoop
    if $sFileName<> "vi.js" AND $sFileName<> "fr.js" AND $sFileName<> "en.js"  then
-	 FileDelete ( @ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\"&$sFileName)
+	 FileDelete ( @ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\specialchar\dialogs\lang\"&$sFileName)
    EndIf
 WEnd
 
-FileDelete(@ScriptDir&"\ckeditor_4.11.3_0b0b841353db\ckeditor\plugins\specialchar\dialogs\lang\*.txt")
-``
+FileDelete(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\specialchar\dialogs\lang\*.txt")
+
+DirRemove(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\eqneditor\_notes", 1)
+DirRemove(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\eqneditor\dialogs\_notes", 1)
+DirRemove(@ScriptDir&"\ckeditor_4.20.1_e4b1b4e83faa\ckeditor\plugins\eqneditor\dialogs\lang\_notes", 1)
+```
