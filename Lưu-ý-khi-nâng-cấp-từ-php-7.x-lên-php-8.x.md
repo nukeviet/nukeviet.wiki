@@ -97,5 +97,5 @@ $callable = 'self::myMethod';
 ```
 được viết lại là:
 ```php
-"$callable = self::class . '::myMethod';
+$callable = self::class . '::myMethod';
 ```
