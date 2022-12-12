@@ -40,7 +40,9 @@ strlen(null);
 ```
 Sẽ bị báo lỗi vì tham số $string của hàm strlen được xác định dạng chuỗi
 
-### Từ php 8.1 Khi một phương thức của lớp con trùng với phương thức tương tự của lớp cha, nếu kiểu trả về không trùng khớp sẽ xuất hiện thông báo lỗi. Để tránh các thông báo lỗi này, có thể thêm vào trước phương thức thuộc tính thông báo #[ReturnTypeWillChange]. Thuộc tính thông báo này không gây ra lỗi đối với phiên bản php nhỏ hơn 8.1 vì nó được coi như một comment, không mang tính thực thi.
+### Từ php 8.1 Khi một phương thức của lớp con trùng với phương thức tương tự của lớp cha, nếu kiểu trả về không trùng khớp sẽ xuất hiện thông báo lỗi.
+
+Để tránh các thông báo lỗi này, có thể thêm vào trước phương thức thuộc tính thông báo #[ReturnTypeWillChange]. Thuộc tính thông báo này không gây ra lỗi đối với phiên bản php nhỏ hơn 8.1 vì nó được coi như một comment, không mang tính thực thi.
 Ví dụ trong Database.php:
 ```php
     #[\ReturnTypeWillChange]
