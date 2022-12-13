@@ -487,7 +487,7 @@ CREATE TABLE nv4_vi_news_voices (
 ) ENGINE=MyISAM;
 ```
 
-> Sẽ bổ sung tài liệu cập nhật khác khi code được gộp
+[Hướng dẫn cập nhật giao diện tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-giao-di%E1%BB%87n-t%C6%B0%C6%A1ng-th%C3%ADch-t%E1%BB%AB-NukeViet-4.4.05-l%C3%AAn-NukeViet-4.4.06#c%E1%BA%ADp-nh%E1%BA%ADt-giao-di%E1%BB%87n-module-news)
 
 ### 20/07/2022 Fix lỗi selectable của ui-jquery:
 Lưu ý khi nâng cấp jquery-ui:
