@@ -1,6 +1,74 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 15/12/2022: Thêm tùy chọn "Ngôn ngữ giao diện" dành cho User
+```sql
+ALTER TABLE `nv4_users` ADD COLUMN `language` CHAR(2) NOT NULL DEFAULT '' AFTER `active_obj`;
+```
+Sửa file themes/tên_theme/modules/users/info.tpl:
+
+Tìm đến:
+```html
+                <!-- END: edit_password -->
+```
+Thêm xuống dưới:
+```html
+                <!-- BEGIN: edit_langinterface -->
+                <li class="{LANGINTERFACE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/langinterface" href="#edit_langinterface">{GLANG.langinterface}</a></li>
+                <!-- END: edit_langinterface -->
+```
+Tìm đến:
+```html
+        <!-- END: tab_edit_password -->
+```
+Thêm xuống dưới:
+```html
+        <!-- BEGIN: tab_edit_langinterface -->
+        <div id="edit_langinterface" class="well-lg tab-pane fade {TAB_LANGINTERFACE_ACTIVE}">
+            <form action="{EDITINFO_FORM}/langinterface" method="post" role="form" class="form-horizontal" data-toggle="reg_validForm">
+                <div class="nv-info margin-bottom" data-default="" style="display: none"></div>
+                <div class="form-detail">
+                    <div class="form-group">
+                        <label for="new_langinterface" class="control-label col-md-6 text-normal">{GLANG.langinterface}</label>
+                        <div class="col-md-12">
+                            <select name="langinterface" class="form-control" style="width:fit-content;">
+                                <option value="">{LANG.bydatalang}</option>
+                                <!-- BEGIN: lang_option -->
+                                <option value="{OPTION.val}"{OPTION.sel}>{OPTION.name}</option>
+                                <!-- END: lang_option -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-6">
+                            <input type="hidden" name="checkss" value="{DATA.checkss}" />
+                        </div>
+                        <div class="col-md-10">
+                            <input type="submit" class="btn btn-primary" value="{GLANG.submit}" />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- END: tab_edit_langinterface -->
+```
+
+Sửa file themes/tên_theme/modules/users/userinfo.tpl:
+
+Tìm đến:
+```html
+            <!-- BEGIN: field -->
+```
+Thêm lên trên:
+```html
+            <!-- BEGIN: langinterface -->
+            <tr>
+                <td>{GLANG.langinterface}</td>
+                <td>{USER.langinterface}</td>
+            </tr>
+            <!-- END: langinterface -->
+```
+
 ### 27/11/2022: Thêm cấu hình lựa chọn tên đăng nhập
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'login_name_type', '3');
