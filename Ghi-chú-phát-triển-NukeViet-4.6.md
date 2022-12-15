@@ -224,9 +224,9 @@ $db->query('TRUNCATE TABLE ' . $db_config['prefix'] . '_api_role_credential');
 $db->query('TRUNCATE TABLE ' . $db_config['prefix'] . '_api_user');
 
 $sth = $db->prepare('INSERT IGNORE INTO ' . $db_config['prefix'] . '_api_role (
-    role_id, role_md5title, role_type, role_object, role_title, role_description, role_data, addtime, edittime
+    role_id, role_md5title, role_type, role_object, role_title, role_description, role_data, addtime, edittime, flood_rules
 ) VALUES (
-    :role_id, :role_md5title, :role_type, :role_object, :role_title, :role_description, :role_data, :addtime, :edittime
+    :role_id, :role_md5title, :role_type, :role_object, :role_title, :role_description, :role_data, :addtime, :edittime, \'[]\'
 )');
 
 $db_slave->sqlreset()->select('*')->from(NV_AUTHORS_GLOBALTABLE . '_api_role')->order('role_id ASC');
