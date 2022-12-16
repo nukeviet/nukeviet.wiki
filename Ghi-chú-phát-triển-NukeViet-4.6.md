@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 16/12/2022: Update API module 
+```sql
+ALTER TABLE `nv4_api_user` DROP INDEX `userid`;
+ALTER TABLE `nv4_api_user` ADD UNIQUE INDEX `userid_method` (`userid`, `method`);
+```
+
 ### 15/12/2022: Thêm tùy chọn "Ngôn ngữ giao diện" dành cho User
 ```sql
 ALTER TABLE `nv4_users` ADD COLUMN `language` CHAR(2) NOT NULL DEFAULT '' AFTER `active_obj`;
