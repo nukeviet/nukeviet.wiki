@@ -3,7 +3,8 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 17/12/2022: Update API module 
 ```sql
-ALTER TABLE `nv4_api_role_logs` CHANGE COLUMN `id` `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT FIRST, DROP INDEX `id`, ADD PRIMARY KEY (`id`);
+ALTER TABLE `nv4_api_role_logs` DROP INDEX `id`, DROP `id`;
+ALTER TABLE `nv4_api_role_logs` ADD  `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
 ```
 ### 16/12/2022: Update API module 
 ```sql
