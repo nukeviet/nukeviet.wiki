@@ -1,6 +1,17 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 22/12/2022: Chuyển định dạng JSON của MySQL sang TEXT
+```sql
+ALTER TABLE `nv4_api_role`
+	CHANGE COLUMN `role_data` `role_data` TEXT NOT NULL AFTER `role_description`,
+	CHANGE COLUMN `flood_rules` `flood_rules` TEXT NOT NULL AFTER `log_period`;
+ALTER TABLE `nv4_api_user`
+	CHANGE COLUMN `ips` `ips` TEXT NOT NULL AFTER `secret`;
+ALTER TABLE `nv4_vi_blocks_groups`
+	CHANGE COLUMN `dtime_details` `dtime_details` TEXT NULL DEFAULT NULL AFTER `dtime_type`;
+```
+
 ### 17/12/2022: Cập nhật CSDL của API module 
 ```sql
 ALTER TABLE `nv4_api_role_credential` ADD `id` INT(11) NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
