@@ -1,6 +1,15 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 26/12/2022:Đổi tên module push-notification thành push
+```sql
+UPDATE `nv4_vi_modfuncs` SET `in_module`='push' WHERE `in_module`='push-notification';
+UPDATE `nv4_vi_blocks_groups` SET `module`='push' WHERE `module`='push-notification';
+UPDATE `nv4_setup_extensions` SET `title`='push', `basename`='push', `table_prefix`='push' WHERE `type`='module' AND `title`='push-notification';
+UPDATE `nv4_vi_modules` SET `title`='push', `module_file`='push', `module_data`='push', `module_upload`='push', `module_theme`='push' WHERE `title`='push-notification';
+UPDATE `nv4_upload_dir` SET `dirname`='uploads/push' WHERE  `dirname`='uploads/push-notification';
+```
+
 ### 22/12/2022: Chuyển định dạng JSON của MySQL sang TEXT
 ```sql
 ALTER TABLE `nv4_api_role`
