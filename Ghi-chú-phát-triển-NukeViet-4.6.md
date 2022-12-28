@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 28/12/2022: Sửa lại CSDL description bảng nv4_vi_modfuncs
+```sql
+ALTER TABLE `nv4_vi_modfuncs` CHANGE `func_description` `description` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
+```
+
 ### 26/12/2022:Đổi tên module push-notification thành push
 ```sql
 UPDATE `nv4_vi_modfuncs` SET `in_module`='push' WHERE `in_module`='push-notification';
