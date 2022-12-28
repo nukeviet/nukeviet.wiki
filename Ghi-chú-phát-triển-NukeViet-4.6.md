@@ -464,7 +464,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 
 ### 31/10/2022  Cho phép khai báo description cho từng function 
 ```sql
-ALTER TABLE `nv4_vi_modfuncs` ADD COLUMN `func_description` VARCHAR(255) NOT NULL DEFAULT '' AFTER `func_site_title`;
+ALTER TABLE `nv4_vi_modfuncs` ADD COLUMN `description` VARCHAR(255) NOT NULL DEFAULT '' AFTER `func_site_title`;
 ```
 
 ### 28/10/2022 Tích hợp module Thông báo đẩy
