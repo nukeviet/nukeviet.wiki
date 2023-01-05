@@ -3,7 +3,8 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 05/01/2023: Thêm tự động tạo mục lục cho bài viết
 ```sql
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'auto_nav', '0');
+ALTER TABLE `nv4_vi_news_detail` ADD COLUMN `auto_nav` TINYINT(1) NOT NULL DEFAULT '0' AFTER `allowed_save`;
+ALTER TABLE `nv4_vi_news_row_histories` ADD COLUMN `auto_nav` TINYINT(1) NOT NULL DEFAULT '0' AFTER `allowed_save`;
 ```
 themes/tên_theme/css/news.css, thêm xuống dưới cùng:
 ```css
