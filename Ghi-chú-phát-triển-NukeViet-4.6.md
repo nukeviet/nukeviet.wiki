@@ -5,6 +5,107 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'auto_nav', '0');
 ```
+themes/tên_theme/css/news.css, thêm xuống dưới cùng:
+```css
+.navigation-cont {
+    position: relative;
+    background-color: #f5f5f5;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.navigation-cont .navigation-head {
+    padding: 6px 10px;
+    background-color: #d4d4d4;
+    border-bottom: 1px solid #ccc;
+}
+
+.navigation-cont .navigation-body {
+    padding: 10px;
+}
+
+ol.navigation {
+    list-style-type: upper-roman;
+    padding-left:10px;
+    margin-left:10px;
+}
+
+ol.sub-navigation {
+    list-style-type: decimal;
+    padding-left:20px;
+    margin-top: 7px;
+}
+
+ol.navigation a {
+    font-size: 14px;
+    outline: none;
+}
+
+ol.navigation > li > a {
+    font-weight: 600;
+}
+
+ol.navigation li:not(:last-child) {
+    margin-bottom: 7px;
+}
+
+h2[data-id], h3[data-id] {
+    cursor: pointer;
+}
+```
+themes/tên_theme/js/news.js, tìm đến:
+```js
+$(document).ready(function() {
+```
+Thêm xuống dưới:
+```js
+    // Mục lục bài viết
+    $('a[data-scroll-to]').on('click', function(e) {
+        e.preventDefault;
+        var id = $(this).data('scroll-to');
+        $("html, body").animate({
+            scrollTop: $('[data-id=' + id + ']').offset().top
+        }, 800);
+    });
+    $('h2[data-id], h3[data-id]').on('click', function() {
+        $("html, body").animate({
+            scrollTop: $('#navigation').offset().top
+        }, 800);
+    });
+```
+themes/tên_theme/modules/news/detail.tpl, tìm đến:
+```html
+        <!-- END: showhometext -->
+```
+Thêm xuống dưới:
+```html
+        <!-- BEGIN: navigation -->
+        <div id="navigation" class="navigation-cont">
+            <div class="navigation-head">
+                <em class="fa fa-list-ol"></em> {LANG.table_of_contents}
+            </div>
+            <div class="navigation-body">
+                <ol class="navigation">
+                    <!-- BEGIN: navigation_item -->
+                    <li>
+                        <a href="#" data-scroll-to="{NAVIGATION.1}">{NAVIGATION.0}</a>
+                        <!-- BEGIN: sub_navigation -->
+                        <ol class="sub-navigation">
+                            <!-- BEGIN: sub_navigation_item -->
+                            <li>
+                                <a href="#" data-scroll-to="{SUBNAVIGATION.1}">{SUBNAVIGATION.0}</a>
+                            </li>
+                            <!-- END: sub_navigation_item -->
+                        </ol>
+                        <!-- END: sub_navigation -->
+                    </li>
+                    <!-- END: navigation_item -->
+                </ol>
+            </div>
+        </div>
+        <!-- END: navigation -->
+```
+
 ### 28/12/2022: Sửa lại CSDL description bảng nv4_vi_modfuncs
 ```sql
 ALTER TABLE `nv4_vi_modfuncs` CHANGE `func_description` `description` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
