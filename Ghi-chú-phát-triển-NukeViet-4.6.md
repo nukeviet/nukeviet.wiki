@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 05/01/2023: Thêm tự động tạo mục lục cho bài viết
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'auto_nav', '0');
+```
 ### 28/12/2022: Sửa lại CSDL description bảng nv4_vi_modfuncs
 ```sql
 ALTER TABLE `nv4_vi_modfuncs` CHANGE `func_description` `description` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
