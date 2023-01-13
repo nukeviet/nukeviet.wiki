@@ -1,6 +1,47 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 13/01/2023: Thêm mô tả trường dữ liệu ở module Users
+
+Mở các file: modules/users/info.tpl và modules/users/register_form.tpl, tìm đến các blocks:
+```html
+<!-- BEGIN: show_last_name-->...<!-- END: show_last_name -->
+<!-- BEGIN: show_first_name -->...<!-- END: show_first_name -->
+<!-- BEGIN: show_gender -->...<!-- END: show_gender -->
+<!-- BEGIN: show_birthday -->...<!-- END: show_birthday -->
+<!-- BEGIN: show_sig -->...<!-- END: show_sig -->
+<!-- BEGIN: show_question -->...<!-- END: show_question -->
+<!-- BEGIN: show_answer -->...<!-- END: show_answer -->
+<!-- BEGIN: textbox -->...<!-- END: textbox -->
+<!-- BEGIN: date -->...<!-- END: date -->
+<!-- BEGIN: textarea -->...<!-- END: textarea -->
+<!-- BEGIN: editor -->...<!-- END: editor -->
+<!-- BEGIN: select -->...<!-- END: select -->
+<!-- BEGIN: radio -->...<!-- END: radio -->
+<!-- BEGIN: checkbox -->...<!-- END: checkbox -->
+<!-- BEGIN: multiselect -->...<!-- END: multiselect -->
+```
+Thêm đoạn code:
+```html
+<!-- BEGIN: description --><div class="small help-block" style="margin-bottom:0">{FIELD.description}</div><!-- END: description -->
+```
+Xuống dưới:
+1. ```<div class="input-group">...</div>``` Nếu nó có trong block
+2. ```<div class="btn-group">...</div>``` Nếu nó có trong block
+3. ```<input type="text"...>```,  ```<textarea...>...</textarea>```, ```<select...>...</select>```, ```{EDITOR}```
+4.
+```
+<!-- BEGIN: loop -->
+    <label ...class="radio-box">...</label><br/>
+<!-- END: loop -->
+```
+5.
+```
+<!-- BEGIN: loop -->
+    <label ...class="check-box">...</label><br/>
+<!-- END: loop -->
+```
+
 ### 05/01/2023: Thêm tự động tạo mục lục cho bài viết
 ```sql
 ALTER TABLE `nv4_vi_news_detail` ADD COLUMN `auto_nav` TINYINT(1) NOT NULL DEFAULT '0' AFTER `allowed_save`;
