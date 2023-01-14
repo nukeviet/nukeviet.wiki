@@ -660,7 +660,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 
 INSERT INTO `nv4_cronjobs` (`id`, `start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`) VALUES (10, 1666857600, 1440, 0, 'remove_expired_push.php', 'cron_remove_expired_push', '', 0, 1, 1, 0, 0, 'Xóa thông báo đẩy quá hạn');
 ```
-- Sau khi thêm CSDL, vào ACP và thêm block global.push.php vào khu vực PERSONALEAREA đối với theme Default, hoặc khu vực MENU SITE đối với theme Mobile-default. Nếu theme không có các khu vực đó, hãy thêm block này vào một khu vực nào đó ở phía trên header của site với thuộc tính Áp dụng cho module: Tất cả các module.
+- Sau khi thêm CSDL, vào ACP và thêm block global.push.php vào khu vực PERSONALAREA đối với theme Default, hoặc khu vực MENU SITE đối với theme Mobile-default. Nếu theme không có các khu vực đó, hãy thêm block này vào một khu vực nào đó ở phía trên header của site với thuộc tính Áp dụng cho module: Tất cả các module.
 
 - Thêm vào file themes/tên_theme/modules/users/groups.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L209-L211) và [ở đây](https://github.com/nukeviet/nukeviet/blob/f2526c9ffc078b8f9eefe1a4b47266d14ab0c12b/themes/default/modules/users/groups.tpl#L370-L397)
 
