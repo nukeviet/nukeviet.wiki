@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 16/01/2023: Thêm lựa chọn "Chỉ dành cho quản trị" của Dữ liệu tùy biến
+```sql
+ALTER TABLE `nv4_users_field` ADD COLUMN `for_admin` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER `max_length`;
+```
+
 ### 13/01/2023: Thêm mô tả trường dữ liệu ở module Users
 
 Mở các file: modules/users/info.tpl và modules/users/register_form.tpl, tìm đến các blocks:
