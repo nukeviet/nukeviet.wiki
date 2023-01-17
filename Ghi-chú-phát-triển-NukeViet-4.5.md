@@ -1,3 +1,10 @@
+## Phiên bản 4.5.04
+
+### Bổ sung cấu hình
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'over_capacity', '0');
+```
+
 ## Phiên bản 4.5.03
 
 ### 11/08/2022 thêm chức năng đọc báo cho module news.
