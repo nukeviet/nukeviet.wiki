@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 17/01/2023: Thêm cấu hình
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'over_capacity', '0');
+```
+
 ### 16/01/2023: Thêm lựa chọn "Chỉ dành cho quản trị" của Dữ liệu tùy biến
 ```sql
 ALTER TABLE `nv4_users_field` ADD COLUMN `for_admin` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER `max_length`;
