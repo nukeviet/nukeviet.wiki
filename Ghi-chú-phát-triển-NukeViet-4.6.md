@@ -1,6 +1,24 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 07/02/2023  Hoàn thiện chức năng kích hoạt tài khoản 
+File: themes\tên_theme\modules\users\register_form.tpl tìm đến:
+```html
+{LANG.account}
+```
+Thay bằng:
+```
+{LANG.username}
+```
+Các file: themes\tên_theme\modules\users\lostactivelink.tpl, lostpass_form.tpl tìm đến:
+```html
+{GLANG.username_email}
+```
+Thay bằng:
+```html
+{LANG.username_or_email}
+```
+
 ### 17/01/2023: Thêm cấu hình
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'over_capacity', '0');
