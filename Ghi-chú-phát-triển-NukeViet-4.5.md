@@ -1,4 +1,12 @@
 ## Phiên bản 4.5.04
+### Chặn truy cập trực tiếp vào link sitemap
+Các module khác ngoài hệ thống nên sửa vào file modules/module-name/funcs/sitemap.php
+```php
+// Không cho truy cập trực tiếp vào /[lang]/[module-name]/sitemap/ chỉ truy cập vào /sitemap-[lang].[module-name].xml
+if (!preg_match('/' . nv_preg_quote($module_name) . '\.xml/', $nv_Request->request_uri)) {
+    nv_info_die($lang_global['error_404_title'], $lang_global['error_404_title'], $lang_global['error_404_content'], 404);
+}
+```
 
 ### Bổ sung cấu hình
 ```sql
