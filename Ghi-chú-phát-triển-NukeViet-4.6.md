@@ -1,6 +1,39 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 14/02/2023 Đổi tên module api thành myapi 
+```sql
+UPDATE `nv4_vi_modfuncs` SET `in_module`='myapi' WHERE `in_module`='api';
+UPDATE `nv4_vi_blocks_groups` SET `module`='myapi' WHERE `module`='api';
+UPDATE `nv4_setup_extensions` SET `title`='myapi', `basename`='myapi', `table_prefix`='myapi' WHERE `type`='module' AND `title`='api';
+UPDATE `nv4_vi_modules` SET `title`='myapi', `module_file`='myapi', `module_data`='myapi', `module_upload`='myapi', `module_theme`='myapi' WHERE `title`='api';
+UPDATE `nv4_upload_dir` SET `dirname`='uploads/myapi' WHERE  `dirname`='uploads/api';
+```
+Mở file themes\tên_theme\blocks\global.module_menu.php (nếu có), tìm đến:
+```php
+if (!empty($site_mods['api']) and $_li['func_name'] == 'logout') {
+```
+Thay bằng:
+```php
+if (!empty($site_mods['myapi']) and $_li['func_name'] == 'logout') {
+```
+Tìm đến:
+```php
+'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=api',
+```
+Thay bằng:
+```php
+'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=myapi',
+```
+Mở file themes\tên_theme\modules\users\block.user_button.tpl (nếu có), tìm đến:
+```html
+<!-- BEGIN: myapis --><li><a href="{NV_BASE_SITEURL}index.php?{NV_LANG_VARIABLE}={NV_LANG_DATA}&amp;{NV_NAME_VARIABLE}=api">{GLANG.myapis}</a></li><!-- END: myapis -->
+```
+Thay bằng:
+```html
+<!-- BEGIN: myapis --><li><a href="{NV_BASE_SITEURL}index.php?{NV_LANG_VARIABLE}={NV_LANG_DATA}&amp;{NV_NAME_VARIABLE}=myapi">{GLANG.myapis}</a></li><!-- END: myapis -->
+```
+
 ### 07/02/2023  Hoàn thiện chức năng kích hoạt tài khoản 
 File: themes\tên_theme\modules\users\register_form.tpl tìm đến:
 ```html
