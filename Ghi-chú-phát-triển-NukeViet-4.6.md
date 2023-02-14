@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 14/02/2023 Bổ sung cấu hình và chức năng hiển thị dung lượng thư mục upload
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'show_folder_size', '0');
+ALTER TABLE `nv4_upload_dir` ADD `total_size` DOUBLE UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Dung lượng thư mục' AFTER `time`;
+```
 ### 14/02/2023 Đổi tên module api thành myapi 
 ```sql
 UPDATE `nv4_vi_modfuncs` SET `in_module`='myapi' WHERE `in_module`='api';
