@@ -2,6 +2,7 @@
 ### Thêm cấu hình hiển thị dung lượng thư mục
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'show_folder_size', '0');
+ALTER TABLE `nv4_upload_dir` ADD `total_size` DOUBLE UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Dung lượng thư mục' AFTER `time`;
 ```
 
 ### Chặn truy cập trực tiếp vào link sitemap
