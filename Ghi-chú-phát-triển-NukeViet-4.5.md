@@ -1,4 +1,9 @@
 ## Phiên bản 4.5.04
+### Thêm cấu hình hiển thị dung lượng thư mục
+```sql
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'show_folder_size', '0');
+```
+
 ### Chặn truy cập trực tiếp vào link sitemap
 Các module khác ngoài hệ thống nên sửa vào file modules/module-name/funcs/sitemap.php
 ```php
