@@ -5,15 +5,6 @@ INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 
 ALTER TABLE `nv4_upload_dir` ADD `total_size` DOUBLE UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Dung lượng thư mục' AFTER `time`;
 ```
 
-### Chặn truy cập trực tiếp vào link sitemap
-Các module khác ngoài hệ thống nên sửa vào file modules/module-name/funcs/sitemap.php
-```php
-// Không cho truy cập trực tiếp vào /[lang]/[module-name]/sitemap/ chỉ truy cập vào /sitemap-[lang].[module-name].xml
-if (!preg_match('/' . nv_preg_quote($module_name) . '\.xml/', $nv_Request->request_uri)) {
-    nv_info_die($lang_global['error_404_title'], $lang_global['error_404_title'], $lang_global['error_404_content'], 404);
-}
-```
-
 ### Bổ sung cấu hình
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'over_capacity', '0');
