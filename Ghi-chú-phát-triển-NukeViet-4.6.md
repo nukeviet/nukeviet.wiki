@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 03/03/2023  Fix lỗi login openid khi sử dụng chung 1 email 
+```sql
+ALTER TABLE `nv4_users_openid` DROP INDEX `email`;
+```
 ### 03/03/2023  Thêm dữ liệu tùy biến dạng file
 ```sql
 ALTER TABLE `nv4_users_field`
