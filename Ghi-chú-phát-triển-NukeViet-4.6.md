@@ -1,6 +1,39 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 03/03/2023  Thêm dữ liệu tùy biến dạng file
+```sql
+ALTER TABLE `nv4_users_field`
+	CHANGE COLUMN `field_type` `field_type` ENUM('number','date','textbox','textarea','editor','select','radio','checkbox','multiselect','file') NOT NULL DEFAULT 'textbox' COLLATE 'utf8mb4_unicode_ci' AFTER `weight`,
+	ADD COLUMN `limited_values` TEXT NULL DEFAULT NULL AFTER `max_length`;
+```
+- Mở file themes/tên_theme/css/users.css, thêm vào đoạn như ở đây:
+https://github.com/nukeviet/nukeviet/blob/82f30b649f644c03aaaf77733af53fa2b181571a/themes/default/css/users.css#L352-L386
+
+- Mở file themes/tên_theme/js/users.js, tìm đến khu vực
+```js
+$(function() {
+...
+});
+```
+Thêm vào đoạn như ở đây:
+https://github.com/nukeviet/nukeviet/blob/82f30b649f644c03aaaf77733af53fa2b181571a/themes/default/js/users.js#L591-L722
+
+- Mở file themes/tên_theme/modules/users/info.tpl, tìm đến:
+```html
+                    <!-- END: multiselect -->
+```
+Thêm xuống dưới đoạn như ở đây:
+https://github.com/nukeviet/nukeviet/blob/82f30b649f644c03aaaf77733af53fa2b181571a/themes/default/modules/users/info.tpl#L642-L678
+
+- Mở file themes/tên_theme/modules/users/register_form.tpl, tìm đến đoạn:
+```html
+        <!-- END: multiselect -->
+```
+Thêm xuống dưới đoạn như ở đây:
+https://github.com/nukeviet/nukeviet/blob/82f30b649f644c03aaaf77733af53fa2b181571a/themes/default/modules/users/register_form.tpl#L231-L266
+
+
 ### 14/02/2023 Bổ sung cấu hình và chức năng hiển thị dung lượng thư mục upload
 ```sql
 INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'site', 'show_folder_size', '0');
