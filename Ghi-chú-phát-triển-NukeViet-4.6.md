@@ -26,6 +26,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ```
 Thay toàn bộ nội dung của block đó bằng đoạn:
 ```html
+        // Breadcrumbs
         if (!$home) {
             if ($global_config['rewrite_op_mod'] != $module_name) {
                 array_unshift($array_mod_title, [
