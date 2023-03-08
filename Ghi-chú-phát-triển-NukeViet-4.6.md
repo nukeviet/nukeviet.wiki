@@ -1,6 +1,53 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 08/03/2023 Quản lý thiết lập Dữ liệu có cấu trúc dành cho Google Search
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'organization_logo', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'breadcrumblist', '0');
+```
+- Mở file themes\tên_theme\layout\header_only.tpl, tìm và xóa đoạn:
+```html
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "url": "{NV_MY_DOMAIN}",
+            "logo": "{NV_MY_DOMAIN}{LOGO_SRC}"
+        }
+        </script>
+```
+- Mở file themes\tên_theme\theme.php, tìm đến:
+```html
+        // Breadcrumbs
+        if (!$home) {
+...
+        }
+```
+Thay toàn bộ nội dung của block đó bằng đoạn:
+```html
+        if (!$home) {
+            if ($global_config['rewrite_op_mod'] != $module_name) {
+                array_unshift($array_mod_title, [
+                    'catid' => 0,
+                    'title' => $module_info['custom_title'],
+                    'link' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name
+                ]);
+            }
+            if (!empty($array_mod_title)) {
+                $border = 1;
+                foreach ($array_mod_title as $arr_cat_title_i) {
+                    ++$border;
+                    $arr_cat_title_i['position'] = $border;
+                    $xtpl->assign('BREADCRUMBS', $arr_cat_title_i);
+                    $xtpl->parse('main.breadcrumbs.loop');
+                }
+            }
+            $xtpl->parse('main.breadcrumbs');
+        }
+```
+
+
 ### 05/03/2023 Thêm Hộp tìm kiếm liên kết trang web
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'sitelinks_search_box_schema', '1');
