@@ -1,6 +1,9 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 10/03/2023 Cập nhật block.push.js: Không cho lấy dữ liệu cookie liên tục
+
+Cập nhật lại nội dung file themes\tên_theme\js\block.push.js (nếu có) giống như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/2e0aebad35400593aac544b6d51ea0e654b8bad0/themes/default/js/block.push.js)
 ### 09/03/2023 Thêm Dữ liệu có cấu trúc: Thông tin doanh nghiệp
 ```sql
 INSERT INTO `nv4_config` (`module`, `config_name`, `config_value`) VALUES ('site', 'localbusiness', '0');
