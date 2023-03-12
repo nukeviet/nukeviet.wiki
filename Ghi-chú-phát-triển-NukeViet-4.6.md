@@ -23,7 +23,7 @@ $xtpl->assign('NV_ASSETS_DIR', NV_ASSETS_DIR);
 $xtpl->assign('NV_LANG_VARIABLE', NV_LANG_VARIABLE);
 $xtpl->assign('NV_MY_DOMAIN', NV_MY_DOMAIN);
 ```
-(Chú ý: trong XTemplate không nên viết kiểu như $xtpl->assign('ABC', ABC); Vì ABC nếu đã là hằng thì nó tự động được thay thế cho {ABC} trong file tpl rồi).
+(Chú ý: Khi sử dụng XTemplate không nên viết kiểu như $xtpl->assign('ABC', ABC); Vì ABC nếu đã là hằng thì nó tự động được thay thế cho {ABC} trong file tpl rồi).
 
 TÌm:
 ```php
