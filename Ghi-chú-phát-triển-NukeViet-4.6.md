@@ -1,6 +1,45 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 12/03/2023 Thêm files: sload.php và mload.php
+Tìm và xóa tất cả các dòng:
+```php
+$xtpl->assign('SRC_CAPTCHA', ...);
+$xtpl->assign('GFX_WIDTH', ...);
+$xtpl->assign('GFX_HEIGHT', ..);
+$xtpl->assign('NV_GFX_NUM', ...);
+$xtpl->assign('GFX_NUM', NV_GFX_NUM);
+$xtpl->assign('CAPTCHA_REFR_SRC', ...);
+$xtpl->assign('CAPTCHA_REFRESH', ...);
+$xtpl->assign('GFX_MAXLENGTH', NV_GFX_NUM);
+$xtpl->assign('NV_BASE_SITEURL', NV_BASE_SITEURL);
+$xtpl->assign('NV_LANG_INTERFACE', NV_LANG_INTERFACE);
+$xtpl->assign('NV_BASE_ADMINURL', NV_BASE_ADMINURL);
+$xtpl->assign('NV_NAME_VARIABLE', NV_NAME_VARIABLE);
+$xtpl->assign('NV_OP_VARIABLE', NV_OP_VARIABLE);
+$xtpl->assign('NV_LANG_DATA', NV_LANG_DATA);
+$xtpl->assign('NV_ADMINDIR', NV_ADMINDIR);
+$xtpl->assign('NV_ASSETS_DIR', NV_ASSETS_DIR);
+$xtpl->assign('NV_LANG_VARIABLE', NV_LANG_VARIABLE);
+$xtpl->assign('NV_MY_DOMAIN', NV_MY_DOMAIN);
+```
+TÌm:
+```php
+index.php?scaptcha
+```
+Thay bằng:
+```php
+sload.php?scaptcha
+```
+Tìm:
+```php
+index.php?rewritesupport
+```
+Thay bằng:
+```php
+sload.php?rewritesupport
+```
+Nếu bật rewrite ở máy chủ, tìm `index.php?rewritesupport` và thay bằng: `sload.php?rewritesupport`
 ### 10/03/2023 Cập nhật block.push.js: Không cho lấy dữ liệu cookie liên tục
 
 Cập nhật lại nội dung file themes\tên_theme\js\block.push.js (nếu có) giống như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/2e0aebad35400593aac544b6d51ea0e654b8bad0/themes/default/js/block.push.js)
