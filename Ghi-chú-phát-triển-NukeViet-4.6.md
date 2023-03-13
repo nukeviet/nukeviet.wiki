@@ -17,7 +17,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ```
 $url = mload_url_generate($module, $op);
 ```
-Sau đó sửa lại Code theo hướng dẫn:
+**Sau đó sửa lại Code theo hướng dẫn:**
 
 TÌm:
 ```php
@@ -37,6 +37,21 @@ sload.php?rewritesupport
 ```
 Nếu bật rewrite ở máy chủ, tìm `index.php?rewritesupport` và thay bằng: `sload.php?rewritesupport`
 
+**Khi dùng mload.php, sload.php không được dùng**
+```php
+include NV_ROOTDIR . '/includes/header.php';
+echo $content_html
+include NV_ROOTDIR . '/includes/footer.php';
+```
+
+Mà thay vào đó hãy dùng:
+```php
+nv_htmlOutput($content_html);
+```
+Hoặc:
+```php
+nv_jsonOutput($json)
+```
 
 ### 12/03/2023 Tìm và xóa tất cả các dòng assign trong XTemplate :
 Khi sử dụng XTemplate không nên viết kiểu như $xtpl->assign('ABC', ABC); Vì ABC nếu đã là hằng thì nó tự động được thay thế cho {ABC} trong file tpl rồi
