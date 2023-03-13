@@ -1,8 +1,42 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+
 ### 12/03/2023 Thêm files: sload.php và mload.php
-Tìm và xóa tất cả các dòng:
+
+2 file này giúp giảm tải lưu lượng truy vấn vào file index.php
+1. File sload.php áp dụng cho các truy vấn được xử lý và trả về kết quả ở mức hệ thống (trong file mainfile.php, không truy vấn vào module cụ thể nào).
+2. File mload.php được áp dụng cho các truy vấn vào module nhất định nào đó bằng cách chạy ngầm qua trình duyệt nhưng không hiển thị kết quả trực quan. Truy vấn này không kết nối với giao diện, không sử dụng headr.php và footer.php, không được xác định tư cách thành viên và bắt buộc phải truyền dạng POST hoặc GET 3 tham số: $module (tên module), $op (chức năng cũng là file của module, được chứa trong thư mục funcs hoặc load), $_csrf (mã chống truy vấn giả, được tạo bởi hàm mhash_create)
+
+Để tạo URL thông qua mload.php, hãy sử dụng hàm:
+
+```
+$url = mload_url_generate($module, $op);
+```
+Sau đó sửa lại Code theo hướng dẫn:
+
+TÌm:
+```php
+index.php?scaptcha
+```
+Thay bằng:
+```php
+sload.php?scaptcha
+```
+Tìm:
+```php
+index.php?rewritesupport
+```
+Thay bằng:
+```php
+sload.php?rewritesupport
+```
+Nếu bật rewrite ở máy chủ, tìm `index.php?rewritesupport` và thay bằng: `sload.php?rewritesupport`
+
+
+### 12/03/2023 Tìm và xóa tất cả các dòng assign trong XTemplate :
+Khi sử dụng XTemplate không nên viết kiểu như $xtpl->assign('ABC', ABC); Vì ABC nếu đã là hằng thì nó tự động được thay thế cho {ABC} trong file tpl rồi
+
 ```php
 $xtpl->assign('SRC_CAPTCHA', ...);
 $xtpl->assign('GFX_WIDTH', ...);
@@ -23,25 +57,6 @@ $xtpl->assign('NV_ASSETS_DIR', NV_ASSETS_DIR);
 $xtpl->assign('NV_LANG_VARIABLE', NV_LANG_VARIABLE);
 $xtpl->assign('NV_MY_DOMAIN', NV_MY_DOMAIN);
 ```
-(Chú ý: Khi sử dụng XTemplate không nên viết kiểu như $xtpl->assign('ABC', ABC); Vì ABC nếu đã là hằng thì nó tự động được thay thế cho {ABC} trong file tpl rồi).
-
-TÌm:
-```php
-index.php?scaptcha
-```
-Thay bằng:
-```php
-sload.php?scaptcha
-```
-Tìm:
-```php
-index.php?rewritesupport
-```
-Thay bằng:
-```php
-sload.php?rewritesupport
-```
-Nếu bật rewrite ở máy chủ, tìm `index.php?rewritesupport` và thay bằng: `sload.php?rewritesupport`
 ### 10/03/2023 Cập nhật block.push.js: Không cho lấy dữ liệu cookie liên tục
 
 Cập nhật lại nội dung file themes\tên_theme\js\block.push.js (nếu có) giống như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/2e0aebad35400593aac544b6d51ea0e654b8bad0/themes/default/js/block.push.js)
