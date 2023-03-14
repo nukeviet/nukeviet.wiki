@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 14/03/2023 Thêm phân quyền xem chi tiết ở cấp độ bài viết 
+```sql
+ALTER TABLE `nv4_vi_news_detail` ADD COLUMN `group_view` VARCHAR(255) NULL DEFAULT '' AFTER `auto_nav`;
+ALTER TABLE `nv4_vi_news_row_histories` ADD COLUMN `group_view` VARCHAR(255) NULL DEFAULT '' AFTER `auto_nav`;
+```
 ### 13/03/2023 Hỗ trợ Google Tag Manager 
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'google_tag_manager', '');
