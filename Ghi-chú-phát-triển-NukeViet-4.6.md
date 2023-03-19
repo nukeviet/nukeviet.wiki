@@ -1,6 +1,13 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 19/03/2023 Tích hợp đăng nhập Google Identity
+Các file:
+- themes\tên_theme\modules\users\ajax_login.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/ajax_login.tpl)
+- themes\tên_theme\modules\users\confirm.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/confirm.tpl)
+- themes\tên_theme\modules\users\login.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/login.tpl)
+- themes\tên_theme\modules\users\login_form.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/login_form.tpl)
+- themes\tên_theme\modules\users\openid_login.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/openid_login.tpl)
 ### 14/03/2023 Thêm phân quyền xem chi tiết ở cấp độ bài viết 
 ```sql
 ALTER TABLE `nv4_vi_news_detail` ADD COLUMN `group_view` VARCHAR(255) NULL DEFAULT '' AFTER `auto_nav`;
