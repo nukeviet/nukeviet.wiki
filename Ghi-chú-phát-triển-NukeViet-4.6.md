@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 28/03/2023 Cập nhật module Users
+Các file sau cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0b9d27cfc1d162dafb052cb9aabdf65b6d71e4f)
+- themes/tên_theme/modules/users/info.tpl
+- themes/tên_theme/modules/users/register_form.tpl
+
 ### 28/03/2023 Cập nhật các block của module Users 
 Cập nhật nội dung các file giống như [ở đây](https://github.com/nukeviet/nukeviet/commit/d0b7ea2bde55342b44225060644aa2d5c5e5938f):
 - themes/tên_theme/modules/users/block.login.tpl
