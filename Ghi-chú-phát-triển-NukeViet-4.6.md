@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 28/03/2023 Cập nhật các block của module Users 
+Cập nhật nội dung các file giống như [ở đây](https://github.com/nukeviet/nukeviet/commit/d0b7ea2bde55342b44225060644aa2d5c5e5938f):
+- themes/tên_theme/modules/users/block.login.tpl
+- themes/tên_theme/modules/users/block.user_button.tpl
+
 ### 28/03/2023 Cập nhật module Contact 
 ```sql
 ALTER TABLE `nv4_vi_contact_send` ADD COLUMN `auto_forward` VARCHAR(250) NOT NULL DEFAULT '' AFTER `sender_ip`;
