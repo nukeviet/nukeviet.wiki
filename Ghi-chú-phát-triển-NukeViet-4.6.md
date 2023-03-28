@@ -1,6 +1,26 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 28/03/2023 Cập nhật module Contact 
+```sql
+ALTER TABLE `nv4_vi_contact_send` ADD COLUMN `auto_forward` VARCHAR(250) NOT NULL DEFAULT '' AFTER `sender_ip`;
+ALTER TABLE `nv4_vi_contact_send` ADD COLUMN `read_admins` TEXT NULL DEFAULT NULL AFTER `is_reply`;
+ALTER TABLE `nv4_vi_contact_reply` ADD COLUMN `reply_recipient` VARCHAR(255) NOT NULL DEFAULT '' AFTER `id`;
+ALTER TABLE `nv4_vi_contact_reply` ADD COLUMN `reply_cc` VARCHAR(255) NOT NULL DEFAULT '' AFTER `reply_recipient`;
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'silent_mode', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'feedback_phone', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'contact', 'feedback_address', '0');
+```
+Cập nhật lại các file tương ứng như [ở đây](https://github.com/nukeviet/nukeviet/commit/2f818a31480285a10a42796652532e9dcf9d4936):
+- themes/tên_theme/css/contact.css
+- themes/tên_theme/js/contact.js
+- themes/tên_theme/modules/contact/block.contact_default.tpl
+- themes/tên_theme/modules/contact/block.contact_list.tpl
+- themes/tên_theme/modules/contact/block.department.tpl
+- themes/tên_theme/modules/contact/block.supporter.tpl
+- themes/tên_theme/modules/contact/form.tpl
+- themes/tên_theme/modules/contact/main.tpl
+
 ### 19/03/2023 Tích hợp đăng nhập Google Identity
 Các file:
 - themes\tên_theme\modules\users\ajax_login.tpl cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/57a96e14d8815962d9793ea99f2a9c13e44cb38e/themes/default/modules/users/ajax_login.tpl)
