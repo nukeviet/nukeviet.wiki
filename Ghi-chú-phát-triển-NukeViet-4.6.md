@@ -1,6 +1,19 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 29/03/2023 Quản lý việc thêm tiêu đề Access-Control-Allow-Origin
+```sql
+INSERT INTO `nv46`.`nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'auto_acao', '1');
+```
+- Sau khi cập nhật, cần vào Thiết lập an ninh => Thiết lập Cross-Site, tích chọn dòng: "Thêm tiêu đề Access-Control-Allow-Origin" và lưu cấu hình.
+- Nếu máy chủ là Apache, mở file .htaccess và xóa đoạn:
+```
+  <IfModule mod_setenvif.c>
+    SetEnvIf Origin "https?://(www\.)?(.*)$" cors_origins=$0
+    Header add Access-Control-Allow-Origin %{cors_origins}e env=cors_origins
+    Header merge Vary Origin
+  </IfModule>
+```
 ### 28/03/2023 Cập nhật module Users
 Các file sau cần cập nhật lại như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0b9d27cfc1d162dafb052cb9aabdf65b6d71e4f)
 - themes/tên_theme/modules/users/info.tpl
