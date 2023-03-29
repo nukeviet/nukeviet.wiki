@@ -8,7 +8,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ```
 ### 29/03/2023 Quản lý việc thêm tiêu đề Access-Control-Allow-Origin
 ```sql
-INSERT INTO `nv46`.`nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'auto_acao', '1');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'auto_acao', '1');
 ```
 - Sau khi cập nhật, cần vào Thiết lập an ninh => Thiết lập Cross-Site, tích chọn dòng: "Thêm tiêu đề Access-Control-Allow-Origin" và lưu cấu hình.
 - Nếu máy chủ là Apache, mở file .htaccess và xóa đoạn:
