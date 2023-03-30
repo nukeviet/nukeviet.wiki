@@ -1,11 +1,16 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
-### 29/03/2023 Cập nhật cấu hình thumbnail 
+### 29/03/2023 Cập nhật cấu hình thumbnai: 
+Sửa theo https://github.com/nukeviet/nukeviet/issues/3583
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'thumb_max_width', '350');
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'thumb_max_height', '350');
 ```
+Trong trường hợp nếu buộc phải thay đổi tham số này, Lập trình viên vào CSDL và xóa Cache để thay đổi
+
+Các cấu hình ảnh thumb của các thư mục cụ thể khác (ví dụ như trong ảnh là: uploads/news) không bị ảnh hướng vởi cấu hình này.
+
 ### 29/03/2023 Quản lý việc thêm tiêu đề Access-Control-Allow-Origin
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'auto_acao', '1');
