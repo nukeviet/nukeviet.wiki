@@ -1,7 +1,15 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
-### 29/03/2023 Cập nhật cấu hình thumbnai: 
+### 02/04/2023 Thêm tính năng quản lý chia sẻ Cookies cho subdomains
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_share', '0');
+```
+Sau khi cập nhật xong cần:
+- Vào ACP => Cấu hình => Cấu hình cookie, session => Chọn/bỏ chọn ở dòng "Chia sẻ cookie cho tên miền phụ", sau đó Lưu cấu hình.
+- Xóa toàn bộ cookie cũ ở trình duyệt.
+
+### 29/03/2023 Cập nhật cấu hình thumbnail: 
 Sửa theo https://github.com/nukeviet/nukeviet/issues/3583
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'thumb_max_width', '350');
