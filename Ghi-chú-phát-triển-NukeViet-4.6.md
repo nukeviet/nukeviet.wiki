@@ -58,7 +58,7 @@ Cập nhật lại các file tương ứng như [ở đây](https://github.com/n
 - themes/tên_theme/modules/contact/block.contact_default.tpl
 - themes/tên_theme/modules/contact/block.contact_list.tpl
 - themes/tên_theme/modules/contact/block.department.tpl
-- themes/tên_theme/modules/contact/block.supporter.tpl
+- themes/tên_theme/modules/contact/block.supporter.tpl (đã sửa lại như [ở đây](https://github.com/nukeviet/nukeviet/blob/a10771c1aaca0e5501642b8a17ec83d81654a519/themes/default/modules/contact/block.supporter.tpl))
 - themes/tên_theme/modules/contact/form.tpl
 - themes/tên_theme/modules/contact/main.tpl
 
