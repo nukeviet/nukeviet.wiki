@@ -1,6 +1,9 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 06/04/2023 Thêm "Đọc nhật ký lỗi" vào module Công cụ web
+Lưu ý: Bắt buộc sau khi cập nhật xong cần vào "Dọn dẹp hệ thống" và xóa hết các bản ghi nhật ký lỗi trước đó. Công cụ này chỉ tương thích với nội dung ghi log mới từ class Error.
+
 ### 02/04/2023 Thêm tính năng quản lý chia sẻ Cookies cho subdomains
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'cookie_share', '0');
