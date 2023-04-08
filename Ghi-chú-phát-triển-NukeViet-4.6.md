@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 07/04/2023 Fix lỗi CKEDITOR.instances[i] is undefined ở module Users
+themes/tên_theme/modules/users/info.tpl, tìm và xóa block:
+```html
+<!-- BEGIN: ckeditor --><script>for(var i in CKEDITOR.instances){CKEDITOR.instances[i].on('change',function(){CKEDITOR.instances[i].updateElement()})}</script><!-- END: ckeditor -->
+```
 ### 06/04/2023 Thêm "Đọc nhật ký lỗi" vào module Công cụ web
 Lưu ý: Bắt buộc sau khi cập nhật xong cần vào "Dọn dẹp hệ thống" và xóa hết các bản ghi nhật ký lỗi trước đó. Công cụ này chỉ tương thích với nội dung ghi log mới từ class Error.
 
