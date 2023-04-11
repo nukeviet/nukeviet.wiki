@@ -1,6 +1,18 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 11/04/2023 Thêm JS bật cửa sổ chọn file cho toàn ACP 
+Từ giờ sẽ không cần viết riêng từng đoạn mã JS để xử lý việc bật cửa sổ chọn file. Để thêm nút bật cửa sổ chọn file, chỉ cần đặt trong html đoạn mã như sau:
+```html
+<button type="button" data-toggle="selectfile" data-target="input-id" data-alt="input-alt-id" data-path="{UPLOADS_DIR}" data-currentpath="{CURRENT_DIR}" data-type="file" class="btn btn-info" title="{GLANG.browse_file}"><em class="fa fa-folder-open-o"></em></button>
+```
+Trong đó:
+- `data-toggle="selectfile"`: Bắt buộc
+- `data-target="input-id"`: Bắt buộc, là id của input chứa file trả về
+- `data-alt="input-alt-id"`: Không bắt buộc, là id của input chứa mô tả file trả về
+- `data-path="{UPLOADS_DIR}"`: Không bắt buộc, là thư mục gốc chứa file cần chọn
+- `data-currentpath="{CURRENT_DIR}"`: Không bắt buộc, là thư mục chứa file hiện tại
+- `data-type="file"`: Không bắt buộc, là loại file. Không được liệt kê = image
 ### 07/04/2023 Fix lỗi CKEDITOR.instances[i] is undefined ở module Users
 themes/tên_theme/modules/users/info.tpl, tìm và xóa block:
 ```html
