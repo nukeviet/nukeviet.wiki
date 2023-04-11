@@ -249,6 +249,13 @@ Thêm xuống dưới đoạn như [ở đây](https://github.com/nukeviet/nukev
 ```
 Thêm xuống dưới đoạn như [ở đây](https://github.com/nukeviet/nukeviet/blob/82f30b649f644c03aaaf77733af53fa2b181571a/themes/default/modules/users/register_form.tpl#L231-L266)
 
+### 23/02/2023 Đa ngôn ngữ phần tùy biến dữ liệu module users
+
+Vào khu vực quản lý dữ liệu tùy biến và khai báo lại: Ấn nút sửa vào các trường dữ liệu cần đa ngôn ngữ, ấn nút lưu lại. Các loại trường dữ liệu cần sửa:
+- Nhiều lựa chọn thả xuống (multi selectbox)
+- Nhiều lựa chọn (checkbox)
+- Lựa chọn thả xuống (selectbox)
+- Một lựa chọn (radio)
 
 ### 14/02/2023 Bổ sung cấu hình và chức năng hiển thị dung lượng thư mục upload
 ```sql
