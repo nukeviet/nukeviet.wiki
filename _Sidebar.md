@@ -17,6 +17,7 @@
 * [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
 
 **Các tài liệu khác**
+* [[ Tool quét và xây dựng tài liệu hook NukeViet 4.6 | hook-scan.php ]]
 * [[ Tạo gói cập nhật cho các module | Tạo-gói-cập-nhật-cho-các-module ]]
 * [ Hướng dẫn nâng cấp module và giao diện ](https://github.com/nukeviet/update/wiki)
 * [[ Lưu ý khi nâng cấp từ php 7.x lên php 8.x ]]
