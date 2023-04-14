@@ -1,6 +1,26 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 14/04/2023 Sửa đăng nhập Google Identity 
+Nếu giao diện của bạn có file themes/ten-theme/modules/users/theme.php mở nó tìm hàm user_login, trong đó xác định đoạn code
+```php
+    if (!empty($nv_redirect)) {
+        $xtpl->assign('REDIRECT', $nv_redirect);
+```
+Sửa thành
+```php
+    $xtpl->assign('REDIRECT', $nv_redirect);
+    if (!empty($nv_redirect)) {
+```
+Mở file themes/ten-theme/modules/users/login_form.tpl tìm
+```html
+        <div id="g_id_onload" data-client_id="{GOOGLE_CLIENT_ID}" data-context="signin" data-ux_mode="popup" data-callback="GIDHandleCredentialResponse" data-itp_support="true" data-url="{GOOGLE_IDENTITY_URL}" data-csrf="{CHECKSS}">
+```
+Thay lại thành
+```html
+        <div id="g_id_onload" data-client_id="{GOOGLE_CLIENT_ID}" data-context="signin" data-ux_mode="popup" data-callback="GIDHandleCredentialResponse" data-itp_support="true" data-url="{GOOGLE_IDENTITY_URL}" data-csrf="{CHECKSS}" data-redirect="{REDIRECT}">
+```
+
 ### 11/04/2023 Thêm JS bật cửa sổ chọn file cho toàn ACP 
 Từ giờ sẽ không cần viết riêng từng đoạn mã JS để xử lý việc bật cửa sổ chọn file. Để thêm nút bật cửa sổ chọn file, chỉ cần đặt trong html đoạn mã như sau:
 ```html
