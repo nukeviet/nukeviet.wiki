@@ -1,3 +1,11 @@
+## Phiên bản 4.4.07
+
+### Thêm chức năng quản lý chia sẻ cookie
+
+```php
+$sql_create_table[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'cookie_share', '0')";
+```
+
 ## Phiên bản 4.4.06
 
 ### 12/08/2022 thêm chức năng đọc báo cho module news.
