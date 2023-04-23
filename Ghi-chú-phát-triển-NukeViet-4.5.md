@@ -3,7 +3,7 @@
 ### Thêm chức năng quản lý chia sẻ cookie
 
 ```php
-$sql_create_table[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('sys', 'global', 'cookie_share', '0')";
+INSERT INTO nv4_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'cookie_share', '0');
 ```
 
 ### Thêm cấu hình hiển thị dung lượng thư mục
