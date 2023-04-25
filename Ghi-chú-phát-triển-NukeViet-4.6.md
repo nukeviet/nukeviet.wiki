@@ -1,6 +1,11 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 26/04/2023 Thêm cấu hình bật/tắt hiển thị tác giả của News
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'hide_author', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'hide_inauthor', '0');
+```
 ### 14/04/2023 Sửa đăng nhập Google Identity 
 Nếu giao diện của bạn có file themes/ten-theme/modules/users/theme.php mở nó tìm hàm user_login, trong đó xác định đoạn code
 ```php
