@@ -1,6 +1,23 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 28/04/2023 Thêm nút xác nhận khi người dùng gửi dữ liệu
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'data_warning', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'antispam_warning', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'data_warning_content', '');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'antispam_warning_content', '');
+```
+Cần sửa lại như [ở đây](https://github.com/nukeviet/nukeviet/commit/b40f12a6147e9d31154ba13814a32a0aff1b263d):
+- themes/tên_theme/js/comment.js
+- themes/tên_theme/js/contact.js
+- themes/tên_theme/js/news.js
+- themes/tên_theme/modules/comment/main.tpl
+- themes/tên_theme/modules/contact/form.tpl
+- themes/tên_theme/modules/news/content.tpl
+- themes/tên_theme/modules/news/sendmail.tpl
+- themes/tên_theme/modules/news/theme.php (nếu có)
+
 ### 26/04/2023 Thêm cấu hình bật/tắt hiển thị tác giả của News
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'hide_author', '0');
