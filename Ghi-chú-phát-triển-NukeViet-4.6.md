@@ -9,6 +9,7 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'antispam_warning_content', '');
 ```
 Cần sửa lại như [ở đây](https://github.com/nukeviet/nukeviet/commit/b40f12a6147e9d31154ba13814a32a0aff1b263d):
+- themes/tên_theme/css/style.css
 - themes/tên_theme/js/comment.js
 - themes/tên_theme/js/contact.js
 - themes/tên_theme/js/news.js
