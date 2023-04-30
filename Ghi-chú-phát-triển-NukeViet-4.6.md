@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 30/04/2023 Thêm đa ngôn ngữ cho thông báo đẩy
+Cần thay đổi nội dung giống [ở đây](https://github.com/nukeviet/nukeviet/commit/dd1054fb98546fdd253b5bce9b9118ae933a428d):
+- themes/tên_theme/js/push-manager.js
+- themes/tên_theme/modules/push/main.tpl
 ### 28/04/2023 Thêm nút xác nhận khi người dùng gửi dữ liệu
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'global', 'data_warning', '0');
