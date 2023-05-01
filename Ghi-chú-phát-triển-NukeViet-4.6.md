@@ -35,7 +35,7 @@ Tạo file:
 - themes/tên_theme/css/block.inform.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/block.inform.css)
 - themes/tên_theme/css/inform-manager.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/inform-manager.css)
 - themes/tên_theme/css/inform.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/inform.css)
-- themes/tên_theme/js/block.inform.js như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/js/block.inform.js)
+- themes/tên_theme/js/block.inform.js như [ở đây](https://github.com/nukeviet/nukeviet/blob/c99448b7a01b622e9a8702c82ebf1825d537af9c/themes/default/js/block.inform.js)
 - themes/tên_theme/js/inform-manager.js như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/js/inform-manager.js)
 - themes/tên_theme/modules/inform/block.inform.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/modules/inform/block.inform.tpl)
 - themes/tên_theme/modules/inform/main.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/modules/inform/main.tpl)
