@@ -1,6 +1,46 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 01/05/2023 Đổi tên module Push thành Inform 
+```sql
+RENAME TABLE `nv4_push` TO `nv4_inform`;
+RENAME TABLE `nv4_push_status` TO `nv4_inform_status`;
+UPDATE `nv4_config` SET `config_name`='inform_active' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_active';
+UPDATE `nv4_config` SET `config_name`='inform_default_exp' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_default_exp';
+UPDATE `nv4_config` SET `config_name`='inform_exp_del' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_exp_del';
+UPDATE `nv4_config` SET `config_name`='inform_refresh_time' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_refresh_time';
+UPDATE `nv4_config` SET `config_name`='inform_max_characters' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_max_characters';
+UPDATE `nv4_config` SET `config_name`='inform_numrows' WHERE  `lang`='sys' AND `module`='site' AND `config_name`='push_numrows';
+UPDATE `nv4_cronjobs` SET `run_file`='remove_expired_inform.php', `run_func`='cron_remove_expired_inform' WHERE  `run_func`='cron_remove_expired_push';
+UPDATE `nv4_setup_extensions` SET `title`='inform', `basename`='inform', `table_prefix`='inform' WHERE  `type`='module' AND `title`='push';
+UPDATE `nv4_upload_dir` SET `dirname`='uploads/inform' WHERE  `dirname`='uploads/push';
+UPDATE `nv4_vi_blocks_groups` SET `module`='inform', `file_name`='global.inform.php', `title`='Thông báo' WHERE  `module`='push' AND `file_name`='global.push.php';
+UPDATE `nv4_vi_modfuncs` SET `in_module`='inform' WHERE  `in_module`='push';
+UPDATE `nv4_vi_modules` SET `title`='inform', `module_file`='inform', `module_data`='inform', `module_upload`='inform', `module_theme`='inform', `custom_title`='Thông báo' WHERE  `title`='push';
+```
+Sửa lại như [ở đây](https://github.com/nukeviet/nukeviet/commit/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65):
+- themes/tên_theme/config.ini
+- themes/tên_theme/modules/users/groups.tpl
+
+Xóa file:
+- themes/tên_theme/css/block.push.css
+- themes/tên_theme/css/push-manager.css
+- themes/tên_theme/css/push.css
+- themes/tên_theme/js/block.push.js
+- themes/tên_theme/js/push-manager.js
+- themes/tên_theme/modules/push/block.push.tpl
+- themes/tên_theme/modules/push/main.tpl
+
+Tạo file:
+- themes/tên_theme/css/block.inform.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/block.inform.css)
+- themes/tên_theme/css/inform-manager.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/inform-manager.css)
+- themes/tên_theme/css/inform.css như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/css/inform.css)
+- themes/tên_theme/js/block.inform.js như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/js/block.inform.js)
+- themes/tên_theme/js/inform-manager.js như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/js/inform-manager.js)
+- themes/tên_theme/modules/inform/block.inform.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/modules/inform/block.inform.tpl)
+- themes/tên_theme/modules/inform/main.tpl như [ở đây](https://github.com/nukeviet/nukeviet/blob/f6db5d852cf8b313da1c4eeb9c4394b67be6ab65/themes/default/modules/inform/main.tpl)
+
+
 ### 30/04/2023 Thêm đa ngôn ngữ cho thông báo đẩy
 Cần thay đổi nội dung giống [ở đây](https://github.com/nukeviet/nukeviet/commit/dd1054fb98546fdd253b5bce9b9118ae933a428d):
 - themes/tên_theme/js/push-manager.js
