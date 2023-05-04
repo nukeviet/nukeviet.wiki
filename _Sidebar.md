@@ -16,6 +16,7 @@
 **Dành cho người quản lý**
 * [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
 * [[ Tool xuất file thay đổi cho gói cập nhật | Tool-xuất-file-thay-đổi-cho-gói-cập-nhật ]]
+* [[ Tool xuất file phát hành phiên bản | Tool-xuất-file-phát-hành-phiên-bản ]]
 * [[ Hướng dẫn thêm lệnh zip vào Git Bash trên Windows | Hướng-dẫn-thêm-lệnh-zip-vào-Git-Bash-trên-Windows ]]
 
 **Các tài liệu khác**
