@@ -122,7 +122,6 @@ rm -rf "$DIR_PATH/tmp/nukeviet/.github"
 rm -f "$DIR_PATH/tmp/nukeviet/.gitattributes"
 rm -f "$DIR_PATH/tmp/nukeviet/.gitignore"
 rm -f "$DIR_PATH/tmp/nukeviet/README.md"
-rm -f "$DIR_PATH/tmp/nukeviet/README.md"
 
 mv "$DIR_PATH/tmp/nukeviet/CHANGELOG.txt" "$DIR_PATH/tmp/CHANGELOG.txt"
 
