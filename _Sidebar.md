@@ -15,6 +15,7 @@
 
 **Dành cho người quản lý**
 * [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
+* [[ Tool xuất file thay đổi cho gói cập nhật | export-for-update-package ]]
 
 **Các tài liệu khác**
 * [[ Tool quét và xây dựng tài liệu hook NukeViet 4.6 | hook-scan.php ]]
