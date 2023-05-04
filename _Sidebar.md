@@ -16,6 +16,7 @@
 **Dành cho người quản lý**
 * [[ Tìm số đóng góp của các thành viên trên kho code | Tìm-số-đóng-góp-của-các-thành-viên-trên-kho-code ]]
 * [[ Tool xuất file thay đổi cho gói cập nhật | Tool-xuất-file-thay-đổi-cho-gói-cập-nhật ]]
+* [[ Hướng dẫn thêm lệnh zip vào Git Bash trên Windows | Hướng-dẫn-thêm-lệnh-zip-vào-Git-Bash-trên-Windows ]]
 
 **Các tài liệu khác**
 * [[ Tool quét và xây dựng tài liệu hook NukeViet 4.6 | hook-scan.php ]]
