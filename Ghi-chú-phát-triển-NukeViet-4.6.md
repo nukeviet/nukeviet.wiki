@@ -1,6 +1,50 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 14/05/2023 Tách html-code ra khỏi php-code
+File themes/tên_theme/css/admin.css (nếu có), tìm đến:
+```css
+.column .add em {
+    display: inline-block;
+    vertical-align: middle;
+}
+```
+Thay bằng:
+```css
+.column .ic::before {
+    display: inline-block;
+    font-family: FontAwesome;
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.column .add > .ic::before {
+    content: "\f067";
+}
+
+.column .block_content:not(.add) > .ic::before {
+    content: "\f0ad";
+}
+
+.column .delblock > .ic::before {
+    content: "\f1f8";
+}
+
+.column .actblock > .ic::before {
+    content: "\f046";
+}
+
+.column .actblock > .ic.act0::before {
+    content: "\f096";
+}
+
+.column .outgroupblock > .ic::before {
+    content: "\f045";
+}
+```
 ### 01/05/2023 Đổi tên module Push thành Inform 
 ```sql
 RENAME TABLE `nv4_push` TO `nv4_inform`;
