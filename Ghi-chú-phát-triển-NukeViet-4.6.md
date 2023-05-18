@@ -1,6 +1,9 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 18/05/2023 Thêm cấu hình API module cho API-role ở tất cả ngôn ngữ
+File themes/tên_theme/modules/myapi/main.tpl cần sửa lại như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/910c1dfaaf8950cb95a3be5e2722342b64f0043e/themes/default/modules/myapi/main.tpl)
+
 ### 14/05/2023 Tách html-code ra khỏi php-code
 File themes/tên_theme/css/admin.css (nếu có), tìm đến:
 ```css
