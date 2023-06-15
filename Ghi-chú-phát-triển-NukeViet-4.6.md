@@ -1,6 +1,51 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### Chuyển cấu hình email sang hỗ trợ đa ngôn ngữ
+Tạo và cho chạy file db_update.php ở thư mục gốc với nội dung:
+```php
+<?php
+define('NV_SYSTEM', true);
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+require NV_ROOTDIR . '/includes/mainfile.php';
+$array_config = [];
+$array_config['mailer_mode'] = $global_config['mailer_mode'];
+$array_config['smtp_host'] = $global_config['smtp_host'];
+$array_config['smtp_port'] = $global_config['smtp_port'];
+$array_config['smtp_username'] = $global_config['smtp_username'];
+$array_config['smtp_password'] = $global_config['smtp_password'];
+$array_config['sender_name'] = $global_config['sender_name'];
+$array_config['sender_email'] = $global_config['sender_email'];
+$array_config['reply_name'] = $global_config['reply_name'];
+$array_config['reply_email'] = $global_config['reply_email'];
+$array_config['force_sender'] = $global_config['force_sender'];
+$array_config['force_reply'] = $global_config['force_reply'];
+$array_config['smtp_ssl'] = $global_config['smtp_ssl'];
+$array_config['verify_peer_ssl'] = $global_config['verify_peer_ssl'];
+$array_config['verify_peer_name_ssl'] = $global_config['verify_peer_name_ssl'];
+$array_config['notify_email_error'] = $global_config['notify_email_error'];
+$array_config['dkim_included'] = $global_config['dkim_included'];
+$array_config['smime_included'] = $global_config['smime_included'];
+
+$dbs = [];
+foreach ($global_config['setup_langs'] as $lg) {
+    foreach ($array_config as $key => $value) {
+        $dbs[] = "('" . $lg . "', 'global', '" . $key . "', '" . $value . "')";
+    }
+}
+
+$db->query('INSERT INTO ' . NV_CONFIG_GLOBALTABLE . ' (lang, module, config_name, config_value) VALUES ' . implode(', ', $dbs));
+
+foreach (array_keys($array_config) as $key) {
+    $db->query('DELETE FROM ' . NV_CONFIG_GLOBALTABLE . " WHERE lang = 'sys' AND module = 'site' AND config_name = '" . $key . "'");
+}
+
+$nv_Cache->delAll(true);
+echo "Updated";
+
+```
+Sau đó xóa file này
+
 ### 18/05/2023 Thêm cấu hình API module cho API-role ở tất cả ngôn ngữ
 File themes/tên_theme/modules/myapi/main.tpl cần sửa lại như [ở đây](https://raw.githubusercontent.com/nukeviet/nukeviet/910c1dfaaf8950cb95a3be5e2722342b64f0043e/themes/default/modules/myapi/main.tpl)
 
