@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
-###  Giải quyết vấn đề ngôn ngữ trong gửi mail 
+###  20/06/2023 Giải quyết vấn đề ngôn ngữ trong gửi mail 
 Tạo và cho chạy file db_update.php ở thư mục gốc với nội dung:
 ```php
 <?php
