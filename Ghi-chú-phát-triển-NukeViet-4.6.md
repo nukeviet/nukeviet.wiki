@@ -1,6 +1,25 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+###  Giải quyết vấn đề ngôn ngữ trong gửi mail 
+Tạo và cho chạy file db_update.php ở thư mục gốc với nội dung:
+```php
+<?php
+define('NV_SYSTEM', true);
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+require NV_ROOTDIR . '/includes/mainfile.php';
+
+foreach ($global_config['setup_langs'] as $lg) {
+    $dbs[] = "('" . $lg . "', 'global', 'mail_tpl', '')";
+}
+
+$db->query('INSERT INTO ' . NV_CONFIG_GLOBALTABLE . ' (lang, module, config_name, config_value) VALUES ' . implode(', ', $dbs));
+
+$nv_Cache->delAll(true);
+echo "Updated";
+
+```
+Sau đó xóa file này
 ### Chuyển cấu hình email sang hỗ trợ đa ngôn ngữ
 Tạo và cho chạy file db_update.php ở thư mục gốc với nội dung:
 ```php
