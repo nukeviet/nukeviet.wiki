@@ -1,6 +1,26 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 22/06/2023 Không cho kiểm tra lại captcha khi xác thực 2 bước
+Mở file themes/default/js/users.js, function login_validForm, tìm đến:
+```js
+            } else {
+                $("input,button", a).prop("disabled", !1);
+                $('.loginstep1, .loginstep2, .loginCaptcha', a).toggleClass('hidden');
+            }
+```
+Thay bằng:
+```js
+            } else if (d.status == "2step") {
+                $(a).removeAttr('data-captcha data-recaptcha2 data-recaptcha3');
+                $("input,button", a).prop("disabled", !1);
+                $('[data-toggle=validReset]', a).on('click', function(e) {
+                    e.preventDefault();
+                    location.reload()
+                });
+                $('.loginstep1, .loginstep2, .loginCaptcha', a).toggleClass('hidden');
+            }
+```
 ###  20/06/2023 Giải quyết vấn đề ngôn ngữ trong gửi mail 
 Tạo và cho chạy file db_update.php ở thư mục gốc với nội dung:
 ```php
