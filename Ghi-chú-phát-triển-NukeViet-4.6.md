@@ -2,7 +2,7 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 22/06/2023 Không cho kiểm tra lại captcha khi xác thực 2 bước
-Mở file themes/default/js/users.js, function login_validForm, tìm đến:
+Mở file themes/tên_theme/js/users.js, function login_validForm, tìm đến:
 ```js
             } else {
                 $("input,button", a).prop("disabled", !1);
