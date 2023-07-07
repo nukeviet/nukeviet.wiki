@@ -1,6 +1,23 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 07/07/2023 [Tạo cache danh sách các file trong thư mục modules và themes](https://github.com/nukeviet/nukeviet/commit/5d85bf212502b8fcea0d0ce710a76718cc70d95c)
+Tìm kiếm:
+```php
+file_exists(NV_ROOTDIR . '/themes
+```
+Thay `file_exists` bằng `theme_file_exists`. Đường dẫn file cần kiểm tra không nhất thiết phải chứa `NV_ROOTDIR . '/themes/'`
+
+Tìm kiếm:
+```php
+file_exists(NV_ROOTDIR . '/modules
+```
+Thay `file_exists` bằng `module_file_exists`. Đường dẫn file cần kiểm tra không nhất thiết phải chứa `NV_ROOTDIR . '/modules/'`
+
+Chú ý:
+- Khi thêm/xóa file trong các thư mục modules hoặc themes cần vào xóa cache
+- Không nên áp dụng `module_file_exists`, `theme_file_exists` để kiểm tra các file được thêm hoặc xóa tức thì.
+ 
 ### 22/06/2023 Không cho kiểm tra lại captcha khi xác thực 2 bước
 Mở file themes/tên_theme/js/users.js, function login_validForm, tìm đến:
 ```js
