@@ -8,7 +8,7 @@ new XTemplate\(([^,]+), NV_ROOTDIR \. '\/themes\/' \. \$module_info\['template'\
 ```
 Thay thế tự động bằng:
 ```php
-new XTemplate($1, get_module_tpl_dir($1)
+new XTemplate($1, get_module_tpl_dir($1))
 ```
 
 ### 07/07/2023 [Tạo cache danh sách các file trong thư mục modules và themes](https://github.com/nukeviet/nukeviet/commit/5d85bf212502b8fcea0d0ce710a76718cc70d95c)
