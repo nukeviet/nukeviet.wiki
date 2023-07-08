@@ -1,6 +1,16 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 08/07/2023 [Cải thiện việc dùng chung các file TPL của module](https://github.com/nukeviet/nukeviet/commit/a470f230e72c22a74a02921e1c9b5985e3ca4489)
+Tìm kiếm theo kiểu Regular Experssion trong thư mục modules:
+```php
+new XTemplate\(([^,]+), NV_ROOTDIR \. '\/themes\/' \. \$module_info\['template'\] \. '\/modules\/' \. \$module_info\['module_theme'\]\)
+```
+Thay thế tự động bằng:
+```php
+new XTemplate($1, get_module_tpl_dir($1)
+```
+
 ### 07/07/2023 [Tạo cache danh sách các file trong thư mục modules và themes](https://github.com/nukeviet/nukeviet/commit/5d85bf212502b8fcea0d0ce710a76718cc70d95c)
 Tìm kiếm:
 ```php
