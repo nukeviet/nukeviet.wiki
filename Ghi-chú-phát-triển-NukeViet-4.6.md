@@ -1,6 +1,107 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 20/07/2023 Thay đổi cách quản lý ngôn ngữ bằng class Language
+```sql
+ALTER TABLE `nv4_language` ADD COLUMN `weight` SMALLINT(4) UNSIGNED NOT NULL DEFAULT 0 AFTER `lang_key`;
+```
+1. Tìm và thay thế trong các file PHP không phải trong các thư mục language:
+
+Từ:
+```php
+sprintf($lang_global['xxx'], $a, $b,...)
+```
+thành:
+```php
+$nv_Lang->getGlobal('xxx', $a, $b,...)
+```
+Từ:
+```php
+sprintf($lang_module['xxx'], $a, $b,...)
+```
+thành:
+```php
+$nv_Lang->getModule('xxx', $a, $b,...)
+```
+Từ:
+```php
+$xtpl->assign('GLANG', $lang_global);
+```
+thành:
+```php
+$xtpl->assign('GLANG', \NukeViet\Core\Language::$lang_global);
+```
+Từ:
+```php
+$xtpl->assign('LANG', $lang_module);
+```
+thành:
+```php
+$xtpl->assign('LANG', \NukeViet\Core\Language::$lang_module);
+```
+Từ:
+```php
+$lang_global['xxx']
+```
+thành:
+```php
+$nv_Lang->getGlobal('xxx')
+```
+Từ:
+```php
+$lang_module['xxx']
+```
+thành:
+```php
+$nv_Lang->getModule('xxx')
+```
+Từ
+```php
+global ...$lang_global/$lang_module
+```
+Thành:
+```php
+global ...$nv_Lang
+```
+
+2. Tìm ở trong các thư mục blocks:
+```php
+function xyz(...$lang_block)
+```
+Xóa tham số `$lang_block`. Nếu ở trong function đó có sử dụng $lang_block:
+Tìm:
+```php
+$lang_block['xyz']
+```
+Thay bằng:
+```php
+$nv_Lang->getModule('xyz')
+```
+Và thêm vào dòng global `$nv_Lang`
+
+3. Để load tạm thời các biến ngôn ngữ của một module khác:
+- Nếu module chỉ dành cho ACP (Nằm trong thư mục admin):
+```php
+$nv_Lang->loadModule($ten_module_khac, true, true);
+```
+- Nếu module cho cả ngoài site (Nằm trong thư mục modules):
+```php
+$nv_Lang->loadModule($ten_module_khac, false, true);
+```
+Sau khi xử lý xong, cần xóa các biến ngôn ngữ tạm thời đó:
+```php
+$nv_Lang->changeLang();
+```
+
+4. Để load tạm thời các biến ngôn ngữ của một ngôn ngữ khác:
+```php
+$nv_Lang->loadFile('đường_dẫn_đến_file_ngôn_ngữ_cần_load', true);
+```
+Sau khi xử lý xong, cần xóa các biến ngôn ngữ tạm thời đó:
+```php
+$nv_Lang->changeLang();
+```
+
 ### 08/07/2023 [Cải thiện việc dùng chung các file TPL của module](https://github.com/nukeviet/nukeviet/commit/a470f230e72c22a74a02921e1c9b5985e3ca4489)
 Tìm kiếm theo kiểu Regular Experssion trong thư mục modules:
 ```php
