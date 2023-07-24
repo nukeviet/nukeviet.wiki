@@ -133,6 +133,7 @@ Sau khi xử lý xong, cần xóa các biến ngôn ngữ tạm thời đó:
 ```php
 $nv_Lang->changeLang();
 ```
+5. Gộp tất cả các file ngôn ngữ kiểu như: modules/tên_module/language/en.php, modules/tên_module/language/admin_en.php, modules/tên_module/language/block..._en.php vào một file duy nhất modules/tên_module/language/en.php với tên biến là $lang_module
 
 ### 08/07/2023 [Cải thiện việc dùng chung các file TPL của module](https://github.com/nukeviet/nukeviet/commit/a470f230e72c22a74a02921e1c9b5985e3ca4489)
 Tìm kiếm theo kiểu Regular Experssion trong thư mục modules:
