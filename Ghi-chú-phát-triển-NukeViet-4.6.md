@@ -43,7 +43,7 @@ hoặc (nếu như ngôn ngữ sử dụng là ngôn ngữ của module khác mo
 ```php
 $xtpl->assign('LANG', \NukeViet\Core\Language::$tmplang_module);
 ```
-Xem ví dụ [ở đây.](https://github.com/nukeviet/nukeviet/blob/c7bcd47ac6c50a61f28007ff853a03b7e3e1a21c/modules/users/blocks/global.login.php#L43-L44).
+Xem ví dụ [ở đây.](https://github.com/nukeviet/nukeviet/blob/c7bcd47ac6c50a61f28007ff853a03b7e3e1a21c/modules/users/blocks/global.login.php#L42-L47).
 
 Từ:
 ```php
