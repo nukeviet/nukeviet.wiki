@@ -57,6 +57,22 @@ $nv_Lang->existsGlobal('xxx')
 ```
 Từ:
 ```php
+$lang_module['xxx'] = 'yyy'
+```
+Thành:
+```php
+$nv_Lang->setModule('xxx', 'yyy')
+```
+Từ:
+```php
+$lang_global['xxx'] = 'yyy'
+```
+Thành:
+```php
+$nv_Lang->setGlobal('xxx', 'yyy')
+```
+Từ:
+```php
 $lang_global['xxx']
 ```
 thành:
