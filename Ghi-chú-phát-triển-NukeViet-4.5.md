@@ -1,5 +1,12 @@
 ## Phiên bản 4.5.04
 
+### Thêm cấu hình bật tắt hiển thị tác giả bên ngoài/bên trong module news
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'hide_author', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'hide_inauthor', '0');
+```
+
 ### Thêm chức năng quản lý chia sẻ cookie
 
 ```php
