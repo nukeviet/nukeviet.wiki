@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 30/08/2023 Cập nhật module Inform
+```sql
+ALTER TABLE `nv4_users_info` ADD COLUMN `inform` CHAR(30) NOT NULL DEFAULT '' AFTER `userid`;
+```
 ### 20/07/2023 Thay đổi cách quản lý ngôn ngữ bằng class Language
 ```sql
 ALTER TABLE `nv4_language` ADD COLUMN `weight` SMALLINT(4) UNSIGNED NOT NULL DEFAULT 0 AFTER `lang_key`;
