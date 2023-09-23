@@ -3,7 +3,7 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 18/09/2023 Thêm tùy chọn "Ghi từng lỗi vào một tệp riêng"
 ```sql
-INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global, 'error_separate_file', '0');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'error_separate_file', '0');
 ```
 ### 30/08/2023 Cập nhật module Inform
 ```sql
