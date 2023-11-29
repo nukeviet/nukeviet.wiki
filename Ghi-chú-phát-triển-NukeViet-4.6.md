@@ -1,7 +1,7 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
-### 16/11/2023 Cập nhật module Zalo
+### 29/11/2023 Thêm tính năng Tắt xác thực 2 bước khi mất điện thoại
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'remove_2step_method', '0');
 ```
