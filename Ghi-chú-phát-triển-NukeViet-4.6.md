@@ -3,6 +3,127 @@
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
 ### 16/11/2023 Cập nhật module Zalo
 ```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'remove_2step_method', '0');
+```
+themes\tên_theme\js\users.js (nếu có), tìm đến:
+```js
+            } else if (d.status == "2step") {
+```
+Thêm lên trên:
+```js
+            } else if (d.status == 'remove2step') {
+                window.location.href = d.input
+```
+Tìm đến:
+```js
+                $('.loginstep1, .loginstep2, .loginCaptcha', a).toggleClass('hidden');
+```
+Thay bằng:
+```js
+                $('[name=cant_do_2step]', a).on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('.loginstep2,.loginstep3', a).addClass('hidden');
+                    } else {
+                        $('.loginstep2', a).removeClass('hidden');
+                    }
+                });
+                $('.loginstep1, .loginstep2, .cant_do_2step, .loginCaptcha', a).toggleClass('hidden');
+```
+Tìm đến:
+```js
+function changemail_validForm(a) {
+```
+Thêm lên trên:
+```js
+function remove2step_submit(a) {
+    $(".has-error", a).removeClass("has-error");
+    var c = 0,
+        b = [];
+    $(a).find(".required").each(function() {
+        $(this).val(trim(strip_tags($(this).val())));
+        if (!validCheck(this)) return c++, $(".tooltip-current", a).removeClass("tooltip-current"), $(this).addClass("tooltip-current").attr("data-current-mess", $(this).attr("data-mess")), validErrorShow(this), !1
+    });
+    c || (b.type = $(a).prop("method"), b.url = $(a).prop("action"), b.data = $(a).serialize(), formErrorHidden(a), $(a).find("input,button").prop("disabled", !0), $.ajax({
+        type: b.type,
+        cache: !1,
+        url: b.url,
+        data: b.data,
+        dataType: "json",
+        success: function(d) {
+            if (d.status == "error") {
+                if ("undefined" != typeof d.redirect && "" != d.redirect) {
+                    $(".nv-info", a).html('<a href="' + d.redirect + '">' + d.mess + '<span class="load-bar"></span></a>').removeClass("error").removeClass("info").addClass("success").show();
+                    $(".form-detail", a).hide();
+                    setTimeout(function() {
+                        window.location.href = d.redirect
+                    }, 5E3)
+                } else {
+                    $("input,button", a).not("[type=submit]").prop("disabled", !1);
+                    $(".tooltip-current", a).removeClass("tooltip-current");
+                    ("" != d.input && $("[name=\"" + d.input + "\"]:visible", a).length) ? $(a).find("[name=\"" + d.input + "\"]:visible").each(function() {
+                        $(this).addClass("tooltip-current").attr("data-current-mess", d.mess);
+                        validErrorShow(this)
+                    }): $(".nv-info", a).html(d.mess).removeClass("success").removeClass("info").addClass("error").show();
+                    setTimeout(function() {
+                        $("[type=submit]", a).prop("disabled", !1)
+                    }, 1E3)
+                }
+            } else if (d.status == "OK") {
+                $(".nv-info", a).html('<a href="' + d.redirect + '">' + d.mess + '<span class="load-bar"></span></a>').removeClass("error").removeClass("info").addClass("success").show();
+                $(".form-detail", a).hide();
+                setTimeout(function() {
+                    window.location.href = d.redirect
+                }, 5E3)
+            } else if (d.status == "failed") {
+                $(".nv-info", a).html('<a href="' + d.redirect + '">' + d.mess + '<span class="load-bar"></span></a>').removeClass("success").removeClass("info").addClass("error").show();
+                $(".form-detail", a).hide();
+                setTimeout(function() {
+                    window.location.href = d.redirect
+                }, 5E3)
+            } else if (d.status == "step2") {
+                $('[name=email_sent]', a).val(1);
+                $("input,button", a).not("[type=submit]").prop("disabled", !1);
+                $(".step1", a).hide(), $(".step2", a).show();
+                $(".nv-info", a).html(d.mess).removeClass("error").removeClass("success").addClass("info").show();
+                setTimeout(function() {
+                    $("[type=submit]", a).prop("disabled", !1)
+                }, 1E3)
+            }
+        }
+    }));
+    return !1
+}
+
+```
+Tìm đến:
+```js
+    $('body').on('click', '[data-toggle=validReset]', function(e) {
+```
+Thêm lên trên:
+```js
+    $('body').on('submit', '#remove2step', function(e) {
+        e.preventDefault();
+        return remove2step_submit(this)
+    });
+
+```
+themes\tên_theme\modules\users\login_form.tpl (nếu có), tìm đến:
+```html
+        <div class="form-group loginstep3 hidden">
+...
+        </div>
+```
+Thêm xuống dưới:
+```html
+        <div class="form-group text-center cant_do_2step hidden">
+            <label class="check-box small"><input type="checkbox" name="cant_do_2step" id="cant_do_2step" value="1" style="margin-top:0"> {GLANG.cant_do_2step}</label>
+        </div>
+```
+- Vào khu vực quản lý modules => Danh sách các function thuộc module “Tài khoản người dùng” (https://tên_site.com/admin/index.php?language=vi&nv=modules&op=show&mod=users) để hệ thống nhận diện function "r2s".
+- Vào khu vực Thiết lập layout để thiết lập cho function Tài khoản người dùng=>R2s (left-main)
+
+### 16/11/2023 Cập nhật module Zalo
+```sql
 ALTER TABLE `nv4_zalo_followers` ADD COLUMN `is_sensitive` TINYINT(1) NOT NULL DEFAULT 0 AFTER `display_name`;
 ```
 
