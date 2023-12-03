@@ -1,6 +1,195 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+### 03/12/2023 Nâng cấp tính năng tạo mục lục bài viết tự động
+- themes/tên_theme/css/news.css, tìm đến:
+```css
+ol.navigation {
+    list-style-type: upper-roman;
+    padding-left:10px;
+    margin-left:10px;
+}
+
+ol.sub-navigation {
+    list-style-type: decimal;
+    padding-left:20px;
+    margin-top: 7px;
+}
+
+ol.navigation a {
+    font-size: 14px;
+    outline: none;
+}
+
+ol.navigation > li > a {
+    font-weight: 600;
+}
+
+ol.navigation li:not(:last-child) {
+    margin-bottom: 7px;
+}
+
+h2[data-id], h3[data-id] {
+    cursor: pointer;
+}
+```
+Thay bằng:
+```css
+ol.navigation {
+    list-style-type: upper-roman;
+    padding-left:15px;
+    margin-left:0;
+    margin-bottom: 0;
+}
+
+.auto_nav2 ol.navigation {
+    list-style-type:disc !important;
+}
+
+.auto_nav3 ol.navigation {
+    list-style-type:none !important;
+    padding-left:0 !important;
+}
+
+ol.sub-navigation {
+    list-style-type: decimal;
+    padding-left:15px;
+    margin-top: 7px;
+}
+
+.auto_nav2 ol.sub-navigation {
+    list-style-type:circle !important;
+}
+
+.auto_nav3 ol.sub-navigation {
+    list-style-type:none !important;
+    padding-left:0 !important;
+}
+
+ol.navigation a {
+    font-size: 14px;
+    outline: none;
+}
+
+ol.navigation > li > a {
+    font-weight: 600;
+}
+
+ol.navigation li:not(:last-child) {
+    margin-bottom: 7px;
+}
+
+h2[data-id], h3[data-id] {
+    margin-top: 15px !important;
+    margin-bottom: 12px !important;
+}
+
+h2[data-id] .btns, h3[data-id] .btns {
+    float: right;
+    margin-left: 4px;
+}
+
+h2[data-id] button, h3[data-id] button {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: 0 0;
+    appearance: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .2;
+}
+
+h2[data-id] button:not(:last-child), h3[data-id] button:not(:last-child) {
+    margin-right: 4px;
+}
+
+h2[data-id] button:hover,
+h2[data-id] button:focus,
+h3[data-id] button:hover,
+h3[data-id] button:focus {
+    opacity: 1;
+}
+```
+- themes/tên_theme,/js/news.js, tìm đến:
+```js
+    // Mục lục bài viết
+    $('a[data-scroll-to]').on('click', function(e) {
+        e.preventDefault;
+        var id = $(this).data('scroll-to');
+        $("html, body").animate({
+            scrollTop: $('[data-id=' + id + ']').offset().top
+        }, 800);
+    });
+    $('h2[data-id], h3[data-id]').on('click', function() {
+        $("html, body").animate({
+            scrollTop: $('#navigation').offset().top
+        }, 800);
+    });
+```
+Thay bằng:
+```js
+    // Mục lục bài viết
+    if ($('#navigation').length) {
+        $('a[data-scroll-to]').on('click', function(e) {
+            e.preventDefault;
+            var id = $(this).data('scroll-to');
+            $("html, body").animate({
+                scrollTop: $('[data-id=' + id + ']').offset().top
+            }, 800);
+        });
+        $('h2[data-id] button.gonav, h3[data-id] button.gonav').on('click', function() {
+            $("html, body").animate({
+                scrollTop: $('#navigation').offset().top
+            }, 800);
+        });
+        var clipboard = new ClipboardJS('[data-clipboard-text]');
+        clipboard.on('success', function(e) {
+            $(e.trigger).on('hidden.bs.tooltip', function() {
+                setTimeout(function() {
+                    $(e.trigger).tooltip('destroy');
+                })
+            }).tooltip({title: 'Link is copied to clipboard!', placement: 'top', container: 'body', trigger: 'hover focus', animation: false});
+            $(e.trigger).tooltip('show');
+        });
+        var match = /[\?\&]ml\=([a-zA-Z0-9\-]+)/i.exec(window.location);
+        if (match != null && match[1] && $('[data-id="' + match[1] + '"]').length) {
+            $("html, body").animate({
+                scrollTop: $('[data-id=' + match[1] + ']').offset().top
+            }, 800);
+        }
+    }
+```
+- themes/tên_theme/modules/news/detail.tpl, tìm đến:
+```html
+        <!-- BEGIN: navigation -->
+        <div id="navigation" class="navigation-cont">
+```
+Thay bằng:
+```html
+        <!-- BEGIN: navigation -->
+        <script type="text/javascript" src="{ASSETS_STATIC_URL}/js/clipboard/clipboard.min.js"></script>
+        <div id="navigation" class="navigation-cont auto_nav{DETAIL.auto_nav}">
+```
+Tìm đến:
+```html
+<a href="#" data-scroll-to="{NAVIGATION.1}">{NAVIGATION.0}</a>
+```
+Thay bằng:
+```html
+<a href="#" data-scroll-to="{NAVIGATION.1}" data-location="{NAVIGATION.2}">{NAVIGATION.0}</a>
+```
+Tìm đến:
+```html
+<a href="#" data-scroll-to="{SUBNAVIGATION.1}">{SUBNAVIGATION.0}</a>
+```
+Thay bằng:
+```html
+<a href="#" data-scroll-to="{SUBNAVIGATION.1}" data-location="{SUBNAVIGATION.2}">{SUBNAVIGATION.0}</a>
+```
 ### 29/11/2023 Thêm tính năng Tắt xác thực 2 bước khi mất điện thoại
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'remove_2step_method', '0');
