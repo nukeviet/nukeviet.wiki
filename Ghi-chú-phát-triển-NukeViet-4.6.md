@@ -14,9 +14,9 @@ $mail_message = $nv_Lang->getModule('key', $full_name,...);
 ```
 Thay `$full_name` bằng `$greeting`. Thêm lên phía trên dòng này:
 ```php
-$greeting = greeting_for_user_create($username, $first_name, $last_name, $gender);
+$greeting = greeting_for_user_create($username, $first_name, $last_name, $gender, $userlang);
 ```
-Trong đó các tham số `$username`, `$first_name`, `$last_name`, `$gender` phải được xác định từ trước (Tên của các tham số này có thể khác nhau, tùy vào từng trường hợp).
+Trong đó các tham số `$username`, `$first_name`, `$last_name`, `$gender`, `$userlang` phải được xác định từ trước (Tên của các tham số này có thể khác nhau, tùy vào từng trường hợp).
 
 ### 03/12/2023 Nâng cấp tính năng tạo mục lục bài viết tự động
 - themes/tên_theme/css/news.css, tìm đến:
