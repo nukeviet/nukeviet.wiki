@@ -1,6 +1,23 @@
 ## Phát triển 4.6.00
 
-Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**! 
+Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 04/12/2023 Quản lý Lời chào trong email
+1. tìm và xóa trong các file ngôn ngữ tiếng Anh: `<br />Site administration`, `<br />Administrator`, `<br />Administration site`, `<br />Site Admin` (Nếu trước các cụm từ này còn <br /> thì xóa luôn nó)
+1. Tìm và xóa trong các file ngô ngữ tiếng Pháp: `<br />Administration du site`, `<br />Administrator`, `<br />Site Administration`, `<br />Site d\'administration` (Nếu trước các cụm từ này còn <br /> thì xóa luôn nó)
+1. Tìm và xóa trong các file ngô ngữ tiếng Việt: `<br />Ban quản trị website`, `<br />Quản trị site` (Nếu trước các cụm từ này còn <br /> thì xóa luôn nó)
+1. Tìm và thay thế trong các file ngôn ngữ tiếng Anh: `Hello, %1$s!` => `%1$s`, `Hello %1$s,` => `%1$s`, `Hi %1$s,` => `%1$s`
+1. Tìm và thay thế trong các file ngôn ngữ tiếng Pháp: `Salut, %1$s!` => `%1$s`, `Bonjour %1$s,` => `%1$s`, `Hello %1$s,` => `%1$s`, `Hi %1$s,` => `%1$s`
+1. Tìm và thay thế trong các file ngôn ngữ tiếng Việt: `Xin chào, %1$s!` => `%1$s`, `Xin chào %1$s,` => `%1$s`
+1. Tìm đến khu vực gửi mail bằng từ khóa là key ngôn ngữ đã sửa ở mục 4, 5 và 6 sẽ thấy dạng tương tự như:
+```php
+$mail_message = $nv_Lang->getModule('key', $full_name,...);
+```
+Thay `$full_name` bằng `$greeting`. Thêm lên phía trên dòng này:
+```php
+$greeting = greeting_for_user_create($username, $first_name, $last_name, $gender);
+```
+Trong đó các tham số `$username`, `$first_name`, `$last_name`, `$gender` phải được xác định từ trước (Tên của các tham số này có thể khác nhau, tùy vào từng trường hợp).
+
 ### 03/12/2023 Nâng cấp tính năng tạo mục lục bài viết tự động
 - themes/tên_theme/css/news.css, tìm đến:
 ```css
