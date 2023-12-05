@@ -1,6 +1,23 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 05/12/2023 Nâng cấp tính năng tạo mục lục bài viết tự động
+- themes/tên_theme/js/news.js, tìm đến:
+```js
+            }).tooltip({title: 'Link is copied to clipboard!', placement: 'top', container: 'body', trigger: 'hover focus', animation: false});
+```
+Thay bằng:
+```js
+            }).tooltip({title: $('#navigation').data('copied'), placement: 'top', container: 'body', trigger: 'hover focus', animation: false});
+```
+- themes/tên_theme/modules/news/detail.tpl, tìm đến:
+```html
+        <div id="navigation" class="navigation-cont auto_nav{DETAIL.auto_nav}">
+```
+Thay bằng:
+```html
+        <div id="navigation" class="navigation-cont auto_nav{DETAIL.auto_nav}" data-copied="{LANG.link_copied}">
+```
 ### 04/12/2023 Quản lý Lời chào trong email
 1. tìm và xóa trong các file ngôn ngữ tiếng Anh: `<br />Site administration`, `<br />Administrator`, `<br />Administration site`, `<br />Site Admin` (Nếu trước các cụm từ này còn <br /> thì xóa luôn nó)
 1. Tìm và xóa trong các file ngô ngữ tiếng Pháp: `<br />Administration du site`, `<br />Administrator`, `<br />Site Administration`, `<br />Site d\'administration` (Nếu trước các cụm từ này còn <br /> thì xóa luôn nó)
