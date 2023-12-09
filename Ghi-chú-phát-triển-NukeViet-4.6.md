@@ -1,6 +1,15 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 09/12/2023 Cho phép truy cập vào các tập tin ngôn ngữ của admin mà không cần phải từ khu vực quản trị
+Mở tất cả các file ngôn ngữ có tên gọi bắt đầu bằng `admin_` trong các thư mục `inludes/language/en`, `inludes/language/vi`, `inludes/language/fr`, tìm đến:
+```php
+if (!defined('NV_ADMIN') or !defined('NV_MAINFILE')) {
+```
+Thay bằng:
+```php
+if (!defined('NV_MAINFILE')) {
+```
 ### 05/12/2023 Nâng cấp tính năng tạo mục lục bài viết tự động
 - themes/tên_theme/js/news.js, tìm đến:
 ```js
