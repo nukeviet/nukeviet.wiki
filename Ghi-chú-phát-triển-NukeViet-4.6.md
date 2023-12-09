@@ -1,6 +1,12 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 09/12/2023 Thêm thời gian hết hạn quyền quản trị
+```sql
+ALTER TABLE `nv4_authors` ADD COLUMN `lev_expired` INT(11) UNSIGNED NOT NULL DEFAULT 0 AFTER `lev`;
+ALTER TABLE `nv4_authors` ADD COLUMN `after_exp_action` MEDIUMTEXT NULL DEFAULT NULL AFTER `lev_expired`;
+INSERT INTO `nv4_cronjobs` (`start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`) VALUES (1701774543, 60, 0, 'expadmin_handling.php', 'cron_expadmin_handling', '', 0, 1, 1, 0, 0, 'Xử lý admin quá hạn');
+```
 ### 09/12/2023 Cho phép truy cập vào các tập tin ngôn ngữ của admin mà không cần phải từ khu vực quản trị
 Mở tất cả các file ngôn ngữ có tên gọi bắt đầu bằng `admin_` trong các thư mục `inludes/language/en`, `inludes/language/vi`, `inludes/language/fr`, tìm đến:
 ```php
