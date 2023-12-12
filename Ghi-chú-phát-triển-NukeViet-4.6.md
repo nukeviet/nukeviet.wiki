@@ -1,6 +1,17 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 12/12/2023: Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Feedback form)
+- themes/tên_theme/js/contact.js (nếu có), thêm function `feedback_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6c1405ebb894902b4310abb37f3d62bea9081398/themes/default/js/contact.js#L46-L61), sửa lại function `nv_validForm` giống[ở đây](https://github.com/nukeviet/nukeviet/blob/6c1405ebb894902b4310abb37f3d62bea9081398/themes/default/js/contact.js#L63-L106)
+- themes/tên_theme/modules/contact/form.tpl (nếu có), tìm đến:
+```html
+    <form method="post" action="{ACTION_FILE}" data-toggle="feedback" novalidate<!-- BEGIN: captcha --> data-captcha="fcode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+Thay bằng:
+```html
+    <form method="post" action="{ACTION_FILE}" data-toggle="feedback" data-precheck="feedback_precheck" novalidate<!-- BEGIN: captcha --> data-captcha="fcode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+
 ### 09/12/2023 Thêm thời gian hết hạn quyền quản trị
 ```sql
 ALTER TABLE `nv4_authors` ADD COLUMN `lev_expired` INT(11) UNSIGNED NOT NULL DEFAULT 0 AFTER `lev`;
