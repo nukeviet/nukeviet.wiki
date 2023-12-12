@@ -1,8 +1,19 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (NewSendMail form)
+- themes/tên_theme/js/news.js (nếu có), thêm function `newsSendMail_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/977be92236f181ab9b4b0b3a6d3c1db0afe498cf/themes/default/js/news.js#L149-L195), sửa lại function `newsSendMail` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/977be92236f181ab9b4b0b3a6d3c1db0afe498cf/themes/default/js/news.js#L197-L214)
+- themes/tên_theme/modules/news/sendmail.tpl (nếu có), tìm đến:
+```html
+<form id="sendmailForm" action="{SENDMAIL.action}" method="post" class="margin-lg" role="form" data-toggle="newsSendMail" <!-- BEGIN: captcha --> data-captcha="nv_seccode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+Thay bằng:
+```html
+<form id="sendmailForm" action="{SENDMAIL.action}" method="post" class="margin-lg" role="form" data-toggle="newsSendMail" data-precheck="newsSendMail_precheck" <!-- BEGIN: captcha --> data-captcha="nv_seccode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+
 ### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Comment form)
-- themes/tên_theme/js/comment.js, tìm và xóa:
+- themes/tên_theme/js/comment.js (nếu có), tìm và xóa:
 ```js
         // Comment form submit button
         commentform.on('submit', function() {
