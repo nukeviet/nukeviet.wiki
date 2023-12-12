@@ -1,6 +1,22 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Comment form)
+- themes/tên_theme/js/comment.js, tìm và xóa:
+```js
+        // Comment form submit button
+        commentform.on('submit', function() {
+            return commFormSubmit(this)
+        });
+```
+- themes/tên_theme/modules/comment/main.tpl, tìm đến:
+```html
+        <form method="post" role="form" target="submitcommentarea" action="{FORM_ACTION}" autocomplete="off" novalidate data-gfxnum="{GFX_NUM}" data-editor="{EDITOR_COMM}" {ENCTYPE}<!-- BEGIN: captcha --> data-captcha="code"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+Thay bằng:
+```html
+        <form method="post" role="form" target="submitcommentarea" action="{FORM_ACTION}" data-precheck="commFormSubmit" autocomplete="off" novalidate data-gfxnum="{GFX_NUM}" data-editor="{EDITOR_COMM}" {ENCTYPE}<!-- BEGIN: captcha --> data-captcha="code"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
 ### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (User login form)
 - themes/tên_theme/js/users.js (nếu có), thêm function `login_form_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/f8f86ae8e6bc8cc454405080bc955763296ef391/themes/default/js/users.js#L212-L227), sửa lại function `login_validForm` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/f8f86ae8e6bc8cc454405080bc955763296ef391/themes/default/js/users.js#L229-L284)
 - themes/tên_theme/modules/users/login_form.tpl (nếu có), tìm đến:
