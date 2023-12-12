@@ -357,6 +357,9 @@ Thêm xuống dưới:
             <label class="check-box small"><input type="checkbox" name="cant_do_2step" id="cant_do_2step" value="1" style="margin-top:0"> {GLANG.cant_do_2step}</label>
         </div>
 ```
+
+Nếu giao diện của bạn có themes\tên_theme\modules\users thì chép themes\default\modules\users\r2s.tpl sang themes\tên_theme\modules\users\r2s.tpl sau đó chỉnh sửa cho phù hợp
+
 - Vào khu vực quản lý modules => Danh sách các function thuộc module “Tài khoản người dùng” (https://tên_site.com/admin/index.php?language=vi&nv=modules&op=show&mod=users) để hệ thống nhận diện function "r2s".
 - Vào khu vực Thiết lập layout để thiết lập cho function Tài khoản người dùng=>R2s (left-main)
 
