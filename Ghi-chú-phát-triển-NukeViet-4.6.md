@@ -1,6 +1,16 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (User register form)
+- themes/tên_theme/js/users.js (nếu có), thêm function `reg_form_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/e54708b5b15f2c1622a0f4e2842b2dd1c52c0107/themes/default/js/users.js#L274-L293), sửa lại function `reg_validForm` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/e54708b5b15f2c1622a0f4e2842b2dd1c52c0107/themes/default/js/users.js#L295-L339)
+- themes/tên_theme/modules/users/register_form.tpl (nếu có), tìm đến:
+```html
+<form class="user-reg-form" action="{USER_REGISTER}" method="post" data-toggle="reg_validForm" autocomplete="off" novalidate<!-- BEGIN: reg_captcha --> data-captcha="nv_seccode"<!-- END: reg_captcha --><!-- BEGIN: reg_recaptcha --> data-recaptcha2="1"<!-- END: reg_recaptcha --><!-- BEGIN: reg_recaptcha3 --> data-recaptcha3="1"<!-- END: reg_recaptcha3 -->>
+```
+Thay bằng:
+```html
+<form class="user-reg-form" action="{USER_REGISTER}" method="post" data-toggle="reg_validForm" data-precheck="reg_form_precheck" autocomplete="off" novalidate<!-- BEGIN: reg_captcha --> data-captcha="nv_seccode"<!-- END: reg_captcha --><!-- BEGIN: reg_recaptcha --> data-recaptcha2="1"<!-- END: reg_recaptcha --><!-- BEGIN: reg_recaptcha3 --> data-recaptcha3="1"<!-- END: reg_recaptcha3 -->>
+```
 ### 12/12/2023: Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Feedback form)
 - themes/tên_theme/js/contact.js (nếu có), thêm function `feedback_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/6c1405ebb894902b4310abb37f3d62bea9081398/themes/default/js/contact.js#L46-L61), sửa lại function `nv_validForm` giống[ở đây](https://github.com/nukeviet/nukeviet/blob/6c1405ebb894902b4310abb37f3d62bea9081398/themes/default/js/contact.js#L63-L106)
 - themes/tên_theme/modules/contact/form.tpl (nếu có), tìm đến:
