@@ -20,7 +20,7 @@ Thay bằng:
             return commFormSubmit(this)
         });
 ```
-- themes/tên_theme/modules/comment/main.tpl, tìm đến:
+- themes/tên_theme/modules/comment/main.tpl (nếu có), tìm đến:
 ```html
         <form method="post" role="form" target="submitcommentarea" action="{FORM_ACTION}" autocomplete="off" novalidate data-gfxnum="{GFX_NUM}" data-editor="{EDITOR_COMM}" {ENCTYPE}<!-- BEGIN: captcha --> data-captcha="code"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
 ```
