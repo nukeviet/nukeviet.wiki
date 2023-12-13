@@ -1,6 +1,16 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 13/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Add banner form)
+- themes/tên_theme/js/banners.js (nếu có), thêm function `afSubmit_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L10-L41), sửa lại function `afSubmit` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L43-L69)
+- themes/tên_theme/modules/banners/addads.tpl (nếu có), tìm đến:
+```html
+<form id="frm" action="{FORM_ACTION}" method="post" enctype="multipart/form-data" role="form" class="form-horizontal" data-toggle="afSubmit"<!-- BEGIN: captcha --> data-captcha="captcha"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+Thay bằng:
+```html
+<form id="frm" action="{FORM_ACTION}" method="post" enctype="multipart/form-data" role="form" class="form-horizontal" data-toggle="afSubmit" data-precheck="afSubmit_precheck"<!-- BEGIN: captcha --> data-captcha="captcha"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
 ### 12/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (NewSendMail form)
 - themes/tên_theme/js/news.js (nếu có), thêm function `newsSendMail_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/977be92236f181ab9b4b0b3a6d3c1db0afe498cf/themes/default/js/news.js#L149-L195), sửa lại function `newsSendMail` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/977be92236f181ab9b4b0b3a6d3c1db0afe498cf/themes/default/js/news.js#L197-L214)
 - themes/tên_theme/modules/news/sendmail.tpl (nếu có), tìm đến:
