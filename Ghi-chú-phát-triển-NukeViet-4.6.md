@@ -1,6 +1,37 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 18/12/2023: api.php: Chấp nhận dạng GET của các biến language, module, action
+- Nếu dùng Apache: Mở file rootdir/.htaccess, tìm đến:
+```conf
+RewriteRule ^(.*?)sitemap\-([a-z]{2})\.([a-zA-Z0-9-]+)\.([a-zA-Z0-9-]+)\.xml$ index.php?language=$2&nv=$3&op=sitemap/$4 [L]
+```
+Thêm xuống dưới:
+```conf
+RewriteRule ^(.*)nvapi([a-zA-Z0-9\-]*)/.* api.php [L]
+```
+- Nếu sử dụng IIS, mở file web.conf, tìm đến:
+```conf
+        <rule name="nv_rule_10" stopProcessing="true">
+          <match url="^([a-zA-Z0-9-]+)$" ignoreCase="false"/>
+          <action type="Redirect" redirectType="Permanent" url="/{R:1}/"/>
+        </rule>
+```
+Thêm xuống dưới:
+```conf
+        <rule name="nv_rule_11">
+          <match url="^(.*?)nvapi([a-zA-Z0-9\-]*)/.*" ignoreCase="false"/>
+          <action type="Rewrite" url="api.php"/>
+        </rule>
+```
+- Nếu dùng Nginx, mở file cấu hình của site, tìm đến:
+```conf
+rewrite ^/sitemap\-([a-z]+)\.([a-zA-Z0-9\-]+)\.([a-zA-Z0-9\-]+)\.xml$ /index.php?language=$1&nv=$2&op=sitemap/$3 last;
+```
+Thêm xuống dưới:
+```conf
+rewrite ^/nvapi([a-zA-Z0-9\-]*)/.* /api.php last;
+```
 ### 13/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Add banner form)
 - themes/tên_theme/js/banners.js (nếu có), thêm function `afSubmit_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L10-L41), sửa lại function `afSubmit` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L43-L69)
 - themes/tên_theme/modules/banners/addads.tpl (nếu có), tìm đến:
