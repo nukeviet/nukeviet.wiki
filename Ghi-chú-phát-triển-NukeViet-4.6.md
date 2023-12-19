@@ -4,33 +4,54 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 ### 18/12/2023: api.php: Chấp nhận dạng GET của các biến language, module, action
 - Nếu dùng Apache: Mở file rootdir/.htaccess, tìm đến:
 ```conf
+<IfModule mod_rewrite.c>
+```
+Thêm lên trên:
+```conf
+<IfModule mod_negotiation.c>
+  Options -MultiViews
+</IfModule>
+```
+```conf
 RewriteRule ^(.*?)sitemap\-([a-z]{2})\.([a-zA-Z0-9-]+)\.([a-zA-Z0-9-]+)\.xml$ index.php?language=$2&nv=$3&op=sitemap/$4 [L]
 ```
 Thêm xuống dưới:
 ```conf
-RewriteRule ^(.*)nvapi([a-zA-Z0-9\-]*)/.* api.php [L]
+  RewriteRule ^(.*?)api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$ api.php?language=$2&module=$3&action=$4 [L]
+  RewriteRule ^(.*?)api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/?$ api.php?language=$2&action=$3 [L]
+  RewriteRule ^(.*?)api\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$ api.php?module=$2&action=$3 [L]
+  RewriteRule ^(.*?)api\/([a-zA-Z0-9]+)\/?$ api.php?action=$2 [L]
 ```
-- Nếu sử dụng IIS, mở file web.conf, tìm đến:
+- Nếu sử dụng IIS, mở file web.conf, tìm đến sector `<rules></rules>` và thêm vào bên trong:
 ```conf
-        <rule name="nv_rule_10" stopProcessing="true">
-          <match url="^([a-zA-Z0-9-]+)$" ignoreCase="false"/>
-          <action type="Redirect" redirectType="Permanent" url="/{R:1}/"/>
+        <rule name="nv_rule_7">
+          <match url="^(.*?)api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$" ignoreCase="false"/>
+          <action type="Rewrite" url="api.php?language={R:2}&amp;module={R:3}&amp;action={R:4}" appendQueryString="false"/>
+        </rule>
+        <rule name="nv_rule_8">
+          <match url="^(.*?)api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/?$" ignoreCase="false"/>
+          <action type="Rewrite" url="api.php?language={R:2}&amp;action={R:3}" appendQueryString="false"/>
+        </rule>
+        <rule name="nv_rule_9">
+          <match url="^(.*?)api\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$" ignoreCase="false"/>
+          <action type="Rewrite" url="api.php?module={R:2}&amp;action={R:3}" appendQueryString="false"/>
+        </rule>
+        <rule name="nv_rule_10">
+          <match url="^(.*?)api\/([a-zA-Z0-9]+)\/?$" ignoreCase="false"/>
+          <action type="Rewrite" url="api.php?action={R:2}" appendQueryString="false"/>
         </rule>
 ```
-Thêm xuống dưới:
-```conf
-        <rule name="nv_rule_11">
-          <match url="^(.*?)nvapi([a-zA-Z0-9\-]*)/.*" ignoreCase="false"/>
-          <action type="Rewrite" url="api.php"/>
-        </rule>
-```
+Trong đó tên của rule (nv_rule_8, nv_rule_9, nv_rule_10) là nv_rule_... (... là số tiếp theo của rule cuối cùng)
 - Nếu dùng Nginx, mở file cấu hình của site, tìm đến:
 ```conf
 rewrite ^/sitemap\-([a-z]+)\.([a-zA-Z0-9\-]+)\.([a-zA-Z0-9\-]+)\.xml$ /index.php?language=$1&nv=$2&op=sitemap/$3 last;
 ```
 Thêm xuống dưới:
 ```conf
-rewrite ^/nvapi([a-zA-Z0-9\-]*)/.* /api.php last;
+        rewrite ^/api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$ api.php?language=$1&module=$2&action=$3 last;
+        rewrite ^/api\/(en|fr|vi)\/([a-zA-Z0-9]+)\/?$ api.php?language=$1&action=$2 last;
+        rewrite ^/api\/([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\/?$ api.php?module=$1&action=$2 last;
+        rewrite ^/api\/([a-zA-Z0-9]+)\/?$ api.php?action=$1 last;
 ```
 ### 13/12/2024 Kiểm tra tính hợp lệ của biểu mẫu trước khi kiểm tra captcha (Add banner form)
 - themes/tên_theme/js/banners.js (nếu có), thêm function `afSubmit_precheck` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L10-L41), sửa lại function `afSubmit` giống [ở đây](https://github.com/nukeviet/nukeviet/blob/95cce727409eaa892f24571da33f9264ef23f637/themes/default/js/banners.js#L43-L69)
