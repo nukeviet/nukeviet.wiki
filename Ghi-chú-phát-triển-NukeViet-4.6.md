@@ -1,6 +1,10 @@
 ## Phát triển 4.6.00
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
+### 05/01/2024 Cho phép khai báo phiên bản ngôn ngữ của bài viết
+```sql
+ALTER TABLE `nv4_vi_news_detail` ADD COLUMN `localization` TEXT NULL DEFAULT NULL AFTER `group_view`;
+```
 ### 18/12/2023: api.php: Chấp nhận dạng GET của các biến language, module, action
 - Nếu dùng Apache: Mở file rootdir/.htaccess, tìm đến:
 ```conf
