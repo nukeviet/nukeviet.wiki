@@ -1,3 +1,63 @@
+## Phiên bản 4.5.05
+
+### Thêm iframe live.com
+
+Vào cấu hình CSP mục `frame-src` thêm  `*.live.com` vào hoặc chạy tool sau nếu muốn xử lý hàng loạt.
+
+```php
+<?php
+
+/**
+ * NukeViet Content Management System
+ * @version 4.x
+ * @author VINADES.,JSC <contact@vinades.vn>
+ * @copyright (C) 2009-2021 VINADES.,JSC. All rights reserved
+ * @license GNU/GPL version 2 or any later version
+ * @see https://github.com/nukeviet The NukeViet CMS GitHub project
+ */
+
+define('NV_SYSTEM', true);
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+
+require NV_ROOTDIR . '/includes/mainfile.php';
+
+$sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
+$nv_csp = $db->query($sql)->fetchColumn();
+if (!empty($nv_csp)) {
+    $nv_csp = nv_unhtmlspecialchars($nv_csp);
+
+    $matches = [];
+    preg_match_all("/([a-zA-Z0-9\-]+)[\s]+([^\;]+)/i", $nv_csp, $matches);
+    $directives = [];
+    foreach ($matches[1] as $key => $name) {
+        $directives[$name] = trim($matches[2][$key]);
+    }
+
+    $frame_src = empty($directives['frame-src']) ? "'self' *.google.com *.youtube.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me" : $directives['frame-src'];
+    if (strpos($frame_src, '*.live.com') === false) {
+        $frame_src .= ' *.live.com';
+    }
+    $directives['frame-src'] = $frame_src;
+
+    $nv_csp = '';
+    foreach ($directives as $key => $directive) {
+        $directive = trim(strip_tags($directive));
+        if (!empty($directive)) {
+            $directive = str_replace(["\r\n", "\r", "\n"], ' ', $directive);
+            $nv_csp .= $key . ' ' . preg_replace('/[ ]+/', ' ', str_replace(["'", '"', '<', '>'], ['&#039;', '&quot;', '&lt;', '&gt;'], $directive)) . ';';
+        }
+    }
+
+    $sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($nv_csp) . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
+    $db->query($sql);
+
+    echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thống để có hiệu lực";
+} else {
+    echo "Không có CSP không cần làm gì";
+}
+
+```
+
 ## Phiên bản 4.5.04
 
 ### Thêm cấu hình bật tắt hiển thị tác giả bên ngoài/bên trong module news
