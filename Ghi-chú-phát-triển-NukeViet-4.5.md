@@ -2,7 +2,7 @@
 
 ### Thêm iframe live.com
 
-Vào cấu hình CSP mục `frame-src` thêm  `*.live.com` vào, vào cấu hình => Thiết lập an ninh thêm vào  **Tên miền tin cậy** dòng view.officeapps.live.com
+Vào cấu hình CSP mục `frame-src` thêm  `*.live.com` vào; vào cấu hình => Thiết lập an ninh thêm vào  **Tên miền tin cậy** dòng view.officeapps.live.com    
 Hoặc chạy tool sau nếu muốn xử lý hàng loạt.
 
 ```php
