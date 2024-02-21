@@ -22,6 +22,20 @@ define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), P
 
 require NV_ROOTDIR . '/includes/mainfile.php';
 
+$domain = 'view.officeapps.live.com';
+$sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='global' AND lang='sys' AND config_name='domains_whitelist'";
+$domains_whitelist = $db->query($sql)->fetchColumn();
+$domains_whitelist = json_decode($domains_whitelist, true);
+if (!is_array($domains_whitelist)) {
+    $domains_whitelist = [];
+}
+if (!in_array($domain, $domains_whitelist)) {
+    $domains_whitelist[] = $domain;
+}
+$domains_whitelist = json_encode($domains_whitelist);
+$sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($domains_whitelist) . " WHERE module='global' AND lang='sys' AND config_name='domains_whitelist'";
+$db->query($sql);
+
 $sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
 $nv_csp = $db->query($sql)->fetchColumn();
 if (!empty($nv_csp)) {
@@ -51,11 +65,9 @@ if (!empty($nv_csp)) {
 
     $sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($nv_csp) . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
     $db->query($sql);
-
-    echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thống để có hiệu lực";
-} else {
-    echo "Không có CSP không cần làm gì";
 }
+
+echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thống để có hiệu lực";
 
 ```
 
