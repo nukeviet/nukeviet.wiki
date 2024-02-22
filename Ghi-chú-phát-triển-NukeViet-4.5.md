@@ -71,6 +71,26 @@ echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thố
 
 ```
 
+**Sửa giao diện (tùy chọn, không bắt buộc)**
+
+Mở themes/theme-cua-ban/css/style.css tìm
+
+```css
+.fix-box {
+    position: inherit !important;
+    margin-left: 0 !important;
+}
+```
+
+Thêm xuống dưới:
+
+```css
+
+.nv-docviewer {
+    margin-bottom: 8px;
+}
+```
+
 ## Phiên bản 4.5.04
 
 ### Thêm cấu hình bật tắt hiển thị tác giả bên ngoài/bên trong module news
