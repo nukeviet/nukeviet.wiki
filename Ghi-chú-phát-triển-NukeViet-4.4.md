@@ -1,3 +1,96 @@
+## Phiên bản 4.4.08
+
+### Thêm iframe live.com
+
+Vào cấu hình CSP mục `frame-src` thêm  `*.live.com` vào; vào cấu hình => Thiết lập an ninh thêm vào  **Tên miền tin cậy** dòng view.officeapps.live.com    
+Hoặc chạy tool sau nếu muốn xử lý hàng loạt.
+
+```php
+<?php
+
+/**
+ * NukeViet Content Management System
+ * @version 4.x
+ * @author VINADES.,JSC <contact@vinades.vn>
+ * @copyright (C) 2009-2021 VINADES.,JSC. All rights reserved
+ * @license GNU/GPL version 2 or any later version
+ * @see https://github.com/nukeviet The NukeViet CMS GitHub project
+ */
+
+define('NV_SYSTEM', true);
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+
+require NV_ROOTDIR . '/includes/mainfile.php';
+
+$domain = 'view.officeapps.live.com';
+$sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='global' AND lang='sys' AND config_name='domains_whitelist'";
+$domains_whitelist = $db->query($sql)->fetchColumn();
+$domains_whitelist = json_decode($domains_whitelist, true);
+if (!is_array($domains_whitelist)) {
+    $domains_whitelist = [];
+}
+if (!in_array($domain, $domains_whitelist)) {
+    $domains_whitelist[] = $domain;
+}
+$domains_whitelist = json_encode($domains_whitelist);
+$sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($domains_whitelist) . " WHERE module='global' AND lang='sys' AND config_name='domains_whitelist'";
+$db->query($sql);
+
+$sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
+$nv_csp = $db->query($sql)->fetchColumn();
+if (!empty($nv_csp)) {
+    $nv_csp = nv_unhtmlspecialchars($nv_csp);
+
+    $matches = [];
+    preg_match_all("/([a-zA-Z0-9\-]+)[\s]+([^\;]+)/i", $nv_csp, $matches);
+    $directives = [];
+    foreach ($matches[1] as $key => $name) {
+        $directives[$name] = trim($matches[2][$key]);
+    }
+
+    $frame_src = empty($directives['frame-src']) ? "'self' *.google.com *.youtube.com *.facebook.com *.facebook.net *.twitter.com *.zalo.me" : $directives['frame-src'];
+    if (strpos($frame_src, '*.live.com') === false) {
+        $frame_src .= ' *.live.com';
+    }
+    $directives['frame-src'] = $frame_src;
+
+    $nv_csp = '';
+    foreach ($directives as $key => $directive) {
+        $directive = trim(strip_tags($directive));
+        if (!empty($directive)) {
+            $directive = str_replace(["\r\n", "\r", "\n"], ' ', $directive);
+            $nv_csp .= $key . ' ' . preg_replace('/[ ]+/', ' ', str_replace(["'", '"', '<', '>'], ['&#039;', '&quot;', '&lt;', '&gt;'], $directive)) . ';';
+        }
+    }
+
+    $sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($nv_csp) . " WHERE module='site' AND lang='sys' AND config_name='nv_csp'";
+    $db->query($sql);
+}
+
+echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thống để có hiệu lực";
+
+```
+
+**Sửa giao diện (tùy chọn, không bắt buộc)**
+
+Mở themes/theme-cua-ban/css/style.css tìm
+
+```css
+.fix-box {
+    position: inherit !important;
+    margin-left: 0 !important;
+}
+```
+
+Thêm xuống dưới:
+
+```css
+
+.nv-docviewer {
+    margin-bottom: 8px;
+}
+```
+
 ## Phiên bản 4.4.07
 
 ### Thêm chức năng quản lý chia sẻ cookie
