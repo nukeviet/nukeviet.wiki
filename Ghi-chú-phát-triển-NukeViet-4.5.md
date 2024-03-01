@@ -1,5 +1,9 @@
 ## Phiên bản 4.5.05
 
+### Hỗ trợ thêm thẻ mark
+
+Vào cấu hình => Thiết lập an ninh thêm `mark` vào ô **Mã HTML được chấp nhận sử dụng trong hệ thống** hoặc chạy tool sau
+
 ### Thêm iframe live.com
 
 Vào cấu hình CSP mục `frame-src` thêm  `*.live.com` vào; vào cấu hình => Thiết lập an ninh thêm vào  **Tên miền tin cậy** dòng view.officeapps.live.com    
