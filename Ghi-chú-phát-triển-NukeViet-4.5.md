@@ -1,5 +1,11 @@
 ## Phiên bản 4.5.05
 
+### CSS cho giao diện hỗ trợ CKEditor 5
+
+Nếu bạn muốn giao diện của mình hỗ trợ CKEditor 5 thì thêm vào style.css của giao diện đoạn CSS như [ở đây](https://github.com/nukeviet/nukeviet45-ckeditor5-classic/blob/main/contents.css)
+
+Nếu bạn không có kế hoạch đó thì không cần phải làm gì.
+
 ### Hỗ trợ thêm thẻ mark
 
 Vào cấu hình => Thiết lập an ninh thêm `mark` vào ô **Mã HTML được chấp nhận sử dụng trong hệ thống** hoặc chạy tool sau   
