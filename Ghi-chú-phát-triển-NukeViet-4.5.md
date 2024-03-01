@@ -2,7 +2,37 @@
 
 ### Hỗ trợ thêm thẻ mark
 
-Vào cấu hình => Thiết lập an ninh thêm `mark` vào ô **Mã HTML được chấp nhận sử dụng trong hệ thống** hoặc chạy tool sau
+Vào cấu hình => Thiết lập an ninh thêm `mark` vào ô **Mã HTML được chấp nhận sử dụng trong hệ thống** hoặc chạy tool sau   
+```php
+<?php
+
+/**
+ * NukeViet Content Management System
+ * @version 4.x
+ * @author VINADES.,JSC <contact@vinades.vn>
+ * @copyright (C) 2009-2021 VINADES.,JSC. All rights reserved
+ * @license GNU/GPL version 2 or any later version
+ * @see https://github.com/nukeviet The NukeViet CMS GitHub project
+ */
+
+define('NV_SYSTEM', true);
+define('NV_ROOTDIR', pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME));
+
+require NV_ROOTDIR . '/includes/mainfile.php';
+
+$sql = "SELECT config_value FROM " . NV_CONFIG_GLOBALTABLE . " WHERE module='define' AND lang='sys' AND config_name='nv_allowed_html_tags'";
+$nv_allowed_html_tags = $db->query($sql)->fetchColumn();
+$nv_allowed_html_tags = array_filter(array_unique(array_map('trim', explode(',', $nv_allowed_html_tags))));
+if (!in_array('mark', $nv_allowed_html_tags)) {
+    $nv_allowed_html_tags[] = 'mark';
+}
+$nv_allowed_html_tags = implode(', ', $nv_allowed_html_tags);
+
+$sql = "UPDATE " . NV_CONFIG_GLOBALTABLE . " SET config_value=" . $db->quote($nv_allowed_html_tags) . " WHERE module='define' AND lang='sys' AND config_name='nv_allowed_html_tags'";
+$db->query($sql);
+
+echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thống để có hiệu lực";
+```
 
 ### Thêm iframe live.com
 
