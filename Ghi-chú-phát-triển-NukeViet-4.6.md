@@ -78,13 +78,10 @@ echo "Thực hiện xong, đăng nhập quản trị vào dọn dẹp hệ thố
 Mở themes/theme-cua-ban/css/style.css tìm
 
 ```css
-.fix-box {
-    position: inherit !important;
-    margin-left: 0 !important;
-}
+figure.avatar figcaption
 ```
 
-Thêm xuống dưới:
+Thêm xuống dưới khối đó:
 
 ```css
 
