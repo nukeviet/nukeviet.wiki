@@ -130,6 +130,8 @@ do
     fi
 done
 
+rm -f "$DIR_PATH/delete.tmp"
+
 echo "Xong!"
 
 ```
