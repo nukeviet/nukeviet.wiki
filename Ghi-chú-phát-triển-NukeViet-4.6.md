@@ -2,6 +2,11 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 31/03/2024 CKEDitor 5 Classic
+
+- Thêm vào style.css của giao diện đoạn CSS như [ở đây](https://github.com/nukeviet/nukeviet45-ckeditor5-classic/blob/main/contents.css)
+- Vào cấu hình => Thiết lập an ninh thêm `mark` vào ô **Mã HTML được chấp nhận sử dụng trong hệ thống**
+
 ### 08/03/2024 Hỗ trợ chọn layout cho chuyên mục module news
 ```sql
 ALTER TABLE `nv4_vi_news_cat` ADD layout_func varchar(100) NOT NULL DEFAULT '' COMMENT 'Layout khi xem chuyên mục' AFTER ad_block_cat;
