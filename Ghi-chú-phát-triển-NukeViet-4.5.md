@@ -1,3 +1,37 @@
+## Phiên bản 4.5.06
+
+### Cập nhật giao diện (không bắt buộc)
+
+Mở themes/theme-cua-ban/css/style.css tìm đoạn:
+```css
+/* Media */
+figure.media {
+    clear: both;
+    margin: 5px 0 10px 0;
+    display: block;
+    min-width: 10px;
+}
+```
+Thêm xuống dưới
+```css
+
+/* NV-Media */
+figure.nv-media {
+    clear: both;
+    margin: 5px 0 10px 0;
+    display: block;
+    min-width: 10px;
+}
+
+figure.nv-media video,
+figure.nv-media audio {
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+}
+```
+Để hỗ trợ chèn media trong ckeditor 5
+
 ## Phiên bản 4.5.05
 
 ### Hỗ trợ chọn layout cho chuyên mục module news
