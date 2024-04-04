@@ -2,6 +2,15 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 04/04/2024 Thời gian kiểm tra xác thực API
+```
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'api_check_time', '5');
+```
+Hãy thực hiện theo thứ tự sau để đảm bảo API hoạt động thông suốt:
+- Chạy SQL trên
+- Dọn dẹp hệ thống
+- Upload code thay đổi (file api.php)
+
 ### 31/03/2024 CKEditor 5 Classic
 
 - Thêm vào style.css của giao diện đoạn CSS như [ở đây](https://github.com/nukeviet/nukeviet45-ckeditor5-classic/blob/main/contents.css)

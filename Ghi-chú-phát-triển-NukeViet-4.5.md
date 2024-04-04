@@ -1,5 +1,14 @@
 ## Phiên bản 4.5.06
 
+### Thời gian kiểm tra xác thực API
+```
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'api_check_time', '5');
+```
+Hãy thực hiện theo thứ tự sau để đảm bảo API hoạt động thông suốt:
+- Chạy SQL trên
+- Dọn dẹp hệ thống
+- Upload code thay đổi (file api.php)
+
 ### Cập nhật giao diện (không bắt buộc)
 
 Mở themes/theme-cua-ban/css/style.css tìm đoạn:
