@@ -2,6 +2,11 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 18/04/2024 Xem email phụ là phiên bản của email chính
+```
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'email_plus_equivalent', '1');
+```
+
 ### 04/04/2024 Thời gian kiểm tra xác thực API
 ```
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'api_check_time', '5');
