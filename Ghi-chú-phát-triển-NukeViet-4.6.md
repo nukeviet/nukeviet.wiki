@@ -90,7 +90,7 @@ ADD UNIQUE en_title (en_title(191));
 
 - Import CSDL từ [[ file này | emailtemplates46/vi_en.sql ]] nếu có tiếng Anh, từ [[ file này | emailtemplates46/vi.sql ]] nếu chỉ có tiếng Việt
 - Upload code modules/users + news + two-step-verification/language/email_*.php lên server.
-- Tạo và chạy file [[ update.php | emailtemplates46/update.php ]] tại thư mục gốc của website để cập nhật các mẫu email. Khi có thông báo `Xong!` là hoàn tất.
+- Tạo và chạy file [[ emailtemplates46.php | emailtemplates46/emailtemplates46.php ]] tại thư mục gốc của website để cài đặt các mẫu email của module. Khi có thông báo `Xong!` là hoàn tất.
 - Upload code tất cả các file thay đổi.
 - Chạy SQL này
 
