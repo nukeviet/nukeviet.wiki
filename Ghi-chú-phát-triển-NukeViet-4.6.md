@@ -2,6 +2,104 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 11/05/2024 Thay đổi hàm nv_setup_data_module
+Trước đây trả về `OK_TenModule` hoặc `NO_TenModule` giờ trả về `['success' => 1]` hoặc `['success' => 0]`
+
+### 24/04/2024 Module emailtemplates
+
+Hướng dẫn cập nhật:
+
+- Chép các file includes/plugin/emf_xxx.php và modules/users/hooks/*.php lên server trước.
+- Chạy đoạn SQL bên dưới
+
+```sql
+INSERT INTO nv4_plugins (pid, plugin_file, plugin_area, plugin_module_name, plugin_module_file, weight) VALUES
+(3, 'emf_code_user.php', 'get_email_merge_fields', 'users', 'users', 1),
+(4, 'emf_core_author.php', 'get_email_merge_fields', '', '', 2),
+(5, 'emf_all.php', 'get_email_merge_fields', '', '', 3)
+```
+
+- Vào quản trị dọn dẹp hệ thống để ghi nhận các hook mới.
+- Chạy đoạn SQL này:
+
+```
+CREATE TABLE nv4_emailtemplates (
+  emailid mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+  lang varchar(2) NOT NULL DEFAULT '' COMMENT 'Ngôn ngữ',
+  module_file varchar(50) NOT NULL DEFAULT '' COMMENT 'Module file của email',
+  module_name varchar(50) NOT NULL DEFAULT '' COMMENT 'Module name của email',
+  id int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'ID mẫu theo module',
+  sys_pids varchar(255) NOT NULL DEFAULT '' COMMENT 'Các plugin xử lý dữ liệu của hệ thống',
+  pids varchar(255) NOT NULL DEFAULT '' COMMENT 'Các plugin xử lý dữ liệu',
+  catid smallint(4) unsigned NOT NULL DEFAULT '0',
+  time_add int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Tạo lúc',
+  time_update int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Cập nhật lúc',
+  send_name varchar(255) NOT NULL DEFAULT '' COMMENT 'Tên người gửi',
+  send_email varchar(255) NOT NULL DEFAULT '' COMMENT 'Email người gửi',
+  send_cc text NOT NULL COMMENT 'CC Emails',
+  send_bcc text NOT NULL COMMENT 'BCC Emails',
+  attachments text NOT NULL COMMENT 'Đính kèm',
+  is_system tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT 'Của hệ thống hay không',
+  is_plaintext tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'Gửi dạng text thuần hay có định dạng',
+  is_disabled tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'Đình chỉ gửi mail hay không',
+  is_selftemplate tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '1 thì không dùng template của giao diện, 0 thì dùng',
+  mailtpl varchar(255) NOT NULL DEFAULT '' COMMENT 'Tên mẫu cứng trong file nếu chọn',
+  default_subject varchar(250) NOT NULL DEFAULT '' COMMENT 'Tiêu đề email tất cả các ngôn ngữ',
+  default_content mediumtext NOT NULL COMMENT 'Nội dung email tất cả các ngôn ngữ',
+  PRIMARY KEY (emailid),
+  UNIQUE KEY module_id (lang, module_name, id),
+  KEY lang (lang),
+  KEY module_file (module_file),
+  KEY catid (catid),
+  KEY time_add (time_add),
+  KEY time_update (time_update)
+) ENGINE=InnoDB COMMENT 'Bảng mẫu email';
+ALTER TABLE nv4_emailtemplates AUTO_INCREMENT=1001;
+CREATE TABLE nv4_emailtemplates_categories (
+  catid smallint(4) unsigned NOT NULL AUTO_INCREMENT,
+  time_add int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Tạo lúc',
+  time_update int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Cập nhật lúc',
+  weight smallint(4) unsigned NOT NULL DEFAULT '0' COMMENT 'Sắp thứ tự',
+  is_system tinyint(1) unsigned NOT NULL DEFAULT '1',
+  status tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '0 ẩn, 1 hiển thị',
+  PRIMARY KEY (catid),
+  KEY status (status)
+) ENGINE=InnoDB COMMENT 'Bảng danh mục mẫu email';
+ALTER TABLE nv4_emailtemplates_categories AUTO_INCREMENT=101;
+
+# Chạy nếu có tiếng Việt
+ALTER TABLE nv4_emailtemplates
+ADD vi_title varchar(250) NOT NULL DEFAULT '',
+ADD vi_subject varchar(250) NOT NULL DEFAULT '',
+ADD vi_content mediumtext NOT NULL,
+ADD INDEX vi_title (vi_title(191));
+ALTER TABLE nv4_emailtemplates_categories
+ADD vi_title varchar(250) NOT NULL,
+ADD UNIQUE vi_title (vi_title(191));
+
+# Chạy nếu có tiếng Anh
+ALTER TABLE nv4_emailtemplates
+ADD en_title varchar(250) NOT NULL DEFAULT '',
+ADD en_subject varchar(250) NOT NULL DEFAULT '',
+ADD en_content mediumtext NOT NULL,
+ADD INDEX en_title (en_title(191));
+ALTER TABLE nv4_emailtemplates_categories
+ADD en_title varchar(250) NOT NULL,
+ADD UNIQUE en_title (en_title(191));
+```
+
+- Import CSDL từ [[ file này | emailtemplates46/vi_en.sql ]] nếu có tiếng Anh, từ [[ file này | emailtemplates46/vi.sql ]] nếu chỉ có tiếng Việt
+- Upload code modules/users + news + two-step-verification/language/email_*.php lên server.
+- Tạo và chạy file [[ update.php | emailtemplates46/update.php ]] tại thư mục gốc của website để cập nhật các mẫu email. Khi có thông báo `Xong!` là hoàn tất.
+- Upload code tất cả các file thay đổi.
+- Chạy SQL này
+
+```sql
+INSERT INTO nv4_authors_module (mid, module, lang_key, weight, act_1, act_2, act_3, checksum) VALUES (12, 'emailtemplates', 'mod_emailtemplates', 12, 1, 1, 0, '');
+```
+
+- Dọn dẹp hệ thống
+
 ### 18/04/2024 Xem email phụ là phiên bản của email chính
 ```
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'email_plus_equivalent', '1');
