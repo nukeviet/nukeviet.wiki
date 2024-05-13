@@ -89,8 +89,18 @@ ADD UNIQUE en_title (en_title(191));
 ```
 
 - Import CSDL từ [[ file này | /emailtemplates46/vi_en.sql ]] nếu có tiếng Anh, từ [[ file này | /emailtemplates46/vi.sql ]] nếu chỉ có tiếng Việt
-- Upload code modules/users + news + two-step-verification/language/email_*.php lên server.
-- Tạo và chạy file [[ emailtemplates46.php | /emailtemplates46/emailtemplates46.php ]] tại thư mục gốc của website để cài đặt các mẫu email của module. Khi có thông báo `Xong!` là hoàn tất.
+- Upload các thư mục/file này lên server:
+
+```
+modules/news/language/email_*.php
+modules/news/Shared/Emails.php
+modules/two-step-verification/language/email_*.php
+modules/users/language/email_*.php
+modules/users/Shared/*
+includes/vendor/vinades/nukeviet/Template/Email/*
+```
+
+- Tạo và chạy qua https file [[ emailtemplates46.php | /emailtemplates46/emailtemplates46.php ]] tại thư mục gốc của website để cài đặt các mẫu email của module. Khi cuối cùng của kết quả hiển thị có chữ `Xong!` là hoàn tất. Nhớ xóa emailtemplates46.php và emailtemplates46.txt khi hoàn tất.
 - Upload code tất cả các file thay đổi.
 - Chạy SQL này
 
@@ -99,6 +109,7 @@ INSERT INTO nv4_authors_module (mid, module, lang_key, weight, act_1, act_2, act
 ```
 
 - Dọn dẹp hệ thống
+- Lưu ý: Nếu site của bạn ảo hóa module users thì module ảo đó sẽ không gửi email được. Cần nghiên cứu cập nhật riêng
 
 ### 18/04/2024 Xem email phụ là phiên bản của email chính
 ```
