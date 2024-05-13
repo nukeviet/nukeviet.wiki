@@ -7,6 +7,8 @@ Trước đây trả về `OK_TenModule` hoặc `NO_TenModule` giờ trả về 
 
 ### 24/04/2024 Module emailtemplates
 
+> Lưu ý: Nếu site của bạn ảo hóa module users thì bước chạy emailtemplates46.php bên dưới sẽ không chạy được. Cần tự nghiên cứu xử lý phần đó riêng.
+
 Hướng dẫn cập nhật:
 
 - Chép các file includes/plugin/emf_xxx.php và modules/users/hooks/*.php lên server trước.
@@ -109,7 +111,6 @@ INSERT INTO nv4_authors_module (mid, module, lang_key, weight, act_1, act_2, act
 ```
 
 - Dọn dẹp hệ thống
-- Lưu ý: Nếu site của bạn ảo hóa module users thì module ảo đó sẽ không gửi email được. Cần nghiên cứu cập nhật riêng
 
 ### 18/04/2024 Xem email phụ là phiên bản của email chính
 ```
