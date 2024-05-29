@@ -2,6 +2,25 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 28/05/2024 Thêm các config tạm thời của quản trị
+```sql
+CREATE TABLE nv4_authors_vars (
+  id mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+  admin_id int(11) unsigned NOT NULL COMMENT 'ID của quản trị',
+  lang varchar(3) NOT NULL DEFAULT 'all' COMMENT 'Ngôn ngữ hoặc tất cả',
+  theme varchar(100) NOT NULL DEFAULT '' COMMENT 'Giao diện',
+  config_name varchar(60) NOT NULL DEFAULT '' COMMENT 'Khóa cấu hình',
+  config_value text NULL DEFAULT NULL COMMENT 'Nội dung cấu hình',
+  weight smallint(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Sắp xếp',
+  PRIMARY KEY (id),
+  KEY admin_id (admin_id),
+  KEY lang (lang),
+  KEY theme (theme),
+  KEY config_name (config_name),
+  KEY weight (weight)
+) ENGINE=InnoDB COMMENT 'Các config khác của quản trị';
+```
+
 ### 11/05/2024 Thay đổi hàm nv_setup_data_module
 Trước đây trả về `OK_TenModule` hoặc `NO_TenModule` giờ trả về `['success' => 1]` hoặc `['success' => 0]`
 
