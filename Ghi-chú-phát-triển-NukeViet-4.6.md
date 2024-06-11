@@ -2,6 +2,42 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 10/06/2024 Icon của các module
+```sql
+ALTER TABLE `nv4_vi_modules` ADD `icon` VARCHAR(100) NOT NULL DEFAULT '' COMMENT 'Icon' AFTER `keywords`;
+ALTER TABLE `nv4_authors_module` ADD `icon` VARCHAR(100) NOT NULL DEFAULT '' COMMENT 'Icon' AFTER `checksum`;
+
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-server' WHERE `module`='siteinfo';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-user-gear' WHERE `module`='authors';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-gears' WHERE `module`='settings';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-database' WHERE `module`='database';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-toolbox' WHERE `module`='webtools';
+UPDATE `nv4_authors_module` SET `icon`='fa-brands fa-searchengin' WHERE `module`='seotools';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-language' WHERE `module`='language';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-cubes' WHERE `module`='modules';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-palette' WHERE `module`='themes';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-cubes-stacked' WHERE `module`='extensions';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-folder-plus' WHERE `module`='upload';
+UPDATE `nv4_authors_module` SET `icon`='fa-solid fa-at' WHERE `module`='emailtemplates';
+
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-rectangle-ad' WHERE module_file='banners';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-comments' WHERE module_file='comment';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-phone' WHERE module_file='contact';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-rss' WHERE module_file='feeds';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-cube' WHERE module_file='freecontent';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-bell' WHERE module_file='inform';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-network-wired' WHERE module_file='menu';
+UPDATE `nv4_vi_modules` SET `icon`='fa-brands fa-nfc-symbol' WHERE module_file='myapi';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-newspaper' WHERE module_file='news';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-file-pen' WHERE module_file='page';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-magnifying-glass' WHERE module_file='seek';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-chart-simple' WHERE module_file='statistics';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-shield-halved' WHERE module_file='two-step-verification';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-users' WHERE module_file='users';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-square-poll-vertical' WHERE module_file='voting';
+UPDATE `nv4_vi_modules` SET `icon`='fa-solid fa-z' WHERE module_file='zalo';
+```
+
 ### 30/05/2024 Dùng giao diện admin_future để trải nghiệm và test.
 Tích hợp plugin get_module_admin_theme.php trước và get_global_admin_theme.php sau.
 
