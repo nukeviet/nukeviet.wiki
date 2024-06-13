@@ -18,6 +18,12 @@ Thành
 $xtpl->assign('NV_CURRENTTIME', nv_date_format(0) . ' ' . nv_time_format());
 ```
 
+**Thay đổi khi lập trình**
+
+- Nếu viết `nv_date('H:i d/m/Y', $time)` sửa lại thành `nv_datetime_format($time, 1)`
+- Nếu viết `nv_date('d/m/Y H:i', $time)` sửa lại thành `nv_datetime_format($time)`
+- Nếu viết `number_format($num)` hoặc `number_format($num, 2, ',', '.')` hoặc tương đương, sửa lại thành `nv_number_format($num)`
+
 ### 10/06/2024 Icon của các module
 ```sql
 ALTER TABLE `nv4_vi_modules` ADD `icon` VARCHAR(100) NOT NULL DEFAULT '' COMMENT 'Icon' AFTER `keywords`;
