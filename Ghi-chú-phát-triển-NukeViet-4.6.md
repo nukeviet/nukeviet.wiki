@@ -15,7 +15,7 @@ $xtpl->assign('NV_CURRENTTIME', nv_date($global_config['date_pattern'] . ', ' . 
 ```
 Thành
 ```php
-$xtpl->assign('NV_CURRENTTIME', nv_date_format(null, 0) . ' ' . nv_time_format());
+$xtpl->assign('NV_CURRENTTIME', nv_date_format(0) . ' ' . nv_time_format());
 ```
 
 ### 10/06/2024 Icon của các module
