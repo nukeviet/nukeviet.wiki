@@ -2,6 +2,22 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 10/06/2024 Cấu hình hiển thị thời gian, tiền tệ và số theo ngôn ngữ.
+```sql
+DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'date_pattern';
+DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'time_pattern';
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'region', '');
+```
+
+Tìm trong code php `$global_config['date_pattern']` và `$global_config['time_pattern']` nếu có phải xóa nó. Đồng thời chuyển dùng nó sang hàm `nv_date_format` và `nv_time_format`. Ví dụ sửa từ
+```php
+$xtpl->assign('NV_CURRENTTIME', nv_date($global_config['date_pattern'] . ', ' . $global_config['time_pattern'], NV_CURRENTTIME));
+```
+Thành
+```php
+$xtpl->assign('NV_CURRENTTIME', nv_date_format(null, 0) . ' ' . nv_time_format());
+```
+
 ### 10/06/2024 Icon của các module
 ```sql
 ALTER TABLE `nv4_vi_modules` ADD `icon` VARCHAR(100) NOT NULL DEFAULT '' COMMENT 'Icon' AFTER `keywords`;
