@@ -15,14 +15,66 @@ $xtpl->assign('NV_CURRENTTIME', nv_date($global_config['date_pattern'] . ', ' . 
 ```
 Thành
 ```php
-$xtpl->assign('NV_CURRENTTIME', nv_date_format(0) . ' ' . nv_time_format());
+$xtpl->assign('NV_CURRENTTIME', nv_datetime_format(NV_CURRENTTIME, 0, 0));
 ```
 
 **Thay đổi khi lập trình**
 
 - Nếu viết `nv_date('H:i d/m/Y', $time)` sửa lại thành `nv_datetime_format($time, 1)`
 - Nếu viết `nv_date('d/m/Y H:i', $time)` sửa lại thành `nv_datetime_format($time)`
-- Nếu viết `number_format($num)` hoặc `number_format($num, 2, ',', '.')` hoặc tương đương, sửa lại thành `nv_number_format($num)`
+- Nếu viết `nv_date('d/m/Y', $time)` sửa lại thành `nv_date_format(1, $time)`
+- Nếu viết `number_format($num)` hoặc `number_format($num, 2, ',', '.')` hoặc tương đương, sửa lại thành `nv_number_format($num)`. Nếu số là dạng số tiền thì dùng hàm `nv_currency_format`
+- Thay đổi khi submit một form tìm kiếm, form nhập liệu và xử lý thời gian từ PHP trả về html.
+
+Trong js trước đây viết kiểu
+
+```js
+$('.datepicker').datepicker({
+    language: '{NV_LANG_INTERFACE}',
+    format: 'dd-mm-yyyy', // Hoặc dd/mm/yyyy
+    weekStart: 1,
+    todayBtn: 'linked',
+    autoclose: true,
+    todayHighlight: true,
+    zIndexOffset: 1000
+});
+```
+
+Bây giờ không dùng `dd-mm-yyyy` hay `dd/mm/yyyy` nữa mà dùng `nv_jsdate_get` nếu ô đó trong form GET và `nv_jsdate_post` nếu ô đó trong form POST. Lưu ý nếu thư viện JS của bạn định dạng yy thay vì yyyy (giả sử jquery UI datepicker) hãy dùng `nv_jsdate_get.replace('yyyy', 'yy')` hoặc `nv_jsdate_post.replace('yyyy', 'yy')`
+
+Trong php để lấy và xử lý chuỗi ngày tháng submit lên trước đây dùng dạng 
+```php
+if (preg_match('/^([0-9]{1,2})\-([0-9]{1,2})\-([0-9]{4})$/', $array_search['from'], $m)) {
+    $array_search['from'] = mktime(0, 0, 0, intval($m[2]), intval($m[1]), intval($m[3]));
+} else {
+    $array_search['from'] = 0;
+}
+if (preg_match('/^([0-9]{1,2})\-([0-9]{1,2})\-([0-9]{4})$/', $array_search['to'], $m)) {
+    $array_search['to'] = mktime(23, 59, 59, intval($m[2]), intval($m[1]), intval($m[3]));
+} else {
+    $array_search['to'] = 0;
+}
+```
+
+Bây giờ sửa lại thành
+```php
+$array_search['from'] = nv_d2u_get($array_search['from']);
+$array_search['to'] = nv_d2u_get($array_search['to'], 23, 59, 59);
+```
+
+Nếu form của bạn phương thức POST hãy thay thế bằng hàm `nv_d2u_post`.
+
+Để xuất ngược lại value cho các thẻ input trước đây viết
+```php
+$array_search['from'] = empty($array_search['from']) ? '' : nv_date('d-m-Y', $array_search['from']);
+$array_search['from'] = empty($array_search['from']) ? '' : nv_date('d/m/Y', $array_search['from']);
+```
+
+Bây giờ sửa lại Thành
+```php
+$array_search['from'] = nv_u2d_get($array_search['from']);
+$array_search['from'] = nv_u2d_post($array_search['from']);
+```
 
 ### 10/06/2024 Icon của các module
 ```sql
