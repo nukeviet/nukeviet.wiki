@@ -2,6 +2,25 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 17/06/2024 Cập nhật hiển thị ngày tháng module users
+
+> Nội dung này quan trọng, cần làm cẩn thận nếu không website sẽ không đăng kí thành viên, không chỉnh sửa thông tin tài khoản được.
+
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì:  
+Xác định vị trí của hàm `datepickerShow`, bên trong nó tìm `"dd/mm/yy"` sửa thành `nv_jsdate_post.replace('yyyy', 'yy')`
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì:  
+
+Tìm `date(` thay cách dùng hàm đó thành `nv_u2d_post`:
+- Hàm user_register có 2 chỗ
+- Hàm user_info có 2 chỗ
+
+Và thay thành `nv_date_format`:
+- Hàm `user_welcome` 1 chỗ
+- Hàm `nv_memberslist_detail_theme` 1 chỗ
+
+Giống như [ở đây](https://github.com/nukeviet/nukeviet/commit/f9d29b3120ce9353ce86b64d925358302b982cc4#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959)
+
 ### 10/06/2024 Cấu hình hiển thị thời gian, tiền tệ và số theo ngôn ngữ.
 ```sql
 DELETE FROM `nv4_config` WHERE `lang` = 'sys' AND `module` = 'site' AND `config_name` = 'date_pattern';
