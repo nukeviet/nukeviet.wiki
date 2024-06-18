@@ -2,6 +2,10 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 18/06/2024 Cập nhật hiển thị ngày tháng module news
+Nếu giao diện của bạn có themes/ten-theme/modules/news/search.tpl thì mở nó lên:  
+Tìm `dateFormat: "dd.mm.yy",` sửa thành `dateFormat: nv_jsdate_get.replace('yyyy', 'yy'),`
+
 ### 17/06/2024 Cập nhật hiển thị ngày tháng module users
 
 > Nội dung này quan trọng, cần làm cẩn thận nếu không website sẽ không đăng kí thành viên, không chỉnh sửa thông tin tài khoản được.
