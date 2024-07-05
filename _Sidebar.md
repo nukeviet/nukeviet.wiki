@@ -24,3 +24,4 @@
 * [[ Tạo gói cập nhật cho các module | Tạo-gói-cập-nhật-cho-các-module ]]
 * [ Hướng dẫn nâng cấp module và giao diện ](https://github.com/nukeviet/update/wiki)
 * [[ Lưu ý khi nâng cấp từ php 7.x lên php 8.x ]]
+* [[ Xây dựng giao diện module cho theme admin_future ]]
