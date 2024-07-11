@@ -2,6 +2,99 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 11/07/2024 Sửa lỗi giao diện module news
+Nếu giao diện của bạn có themes/ten-theme/js/news.js thì tìm  
+```js
+    // Xóa tin
+    $('body').on('click', '[data-toggle=nv_del_content]', function(e) {
+        e.preventDefault();
+        nv_del_content($(this).data('id'), $(this).data('checkss'), $(this).data('adminurl'), $(this).data('detail'))
+    });
+```
+Thay lại thành  
+```js
+    // Admin xóa tin
+    $('body').on('click', '[data-toggle=nv_del_content]', function(e) {
+        e.preventDefault();
+        nv_del_content($(this).data('id'), $(this).data('checkss'), $(this).data('adminurl'), $(this).data('detail'))
+    });
+
+    // Người dùng xóa tin
+    $('body').on('click', '[data-toggle=author_del_content]', function(e) {
+        e.preventDefault();
+        if (!confirm(nv_is_del_confirm[0])) {
+            return;
+        }
+        window.location = $(this).data('href');
+    });
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/content.tpl thì mở nó tìm 
+```html
+                <!-- BEGIN: del --><a class="btn btn-outline-main btn-sm" href="#" data-toggle="author_del_content" data-href="{DELLINK}"><em class="fa fa-trash-o"></em> {LANG_GLOBAL.delete}</a><!-- END: del -->
+```
+Thay lại thành  
+```html
+                <!-- BEGIN: del --><a class="btn btn-danger btn-xs" href="#" data-toggle="author_del_content" data-href="{DELLINK}"><em class="fa fa-trash-o"></em> {LANG_GLOBAL.delete}</a><!-- END: del -->
+```
+Tìm  
+```html
+                <a href="{CONTENT.link}" title="{CONTENT.title}" {CONTENT.target_blank}>{CONTENT.title}</a>
+```
+Thay lại thành  
+```html
+                <!-- BEGIN: title_link --><a href="{CONTENT.link}" title="{CONTENT.title}" {CONTENT.target_blank}>{CONTENT.title}</a><!-- END: title_link -->
+                <!-- BEGIN: title_text -->{CONTENT.title}<!-- END: title_text -->
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì mở nó tìm 
+```php
+        if (!empty($array_row_i['status_note'])) {
+            $xtpl->parse('your_articles.news.status_note');
+        }
+```
+Thêm xuống dưới
+```php
+        if ($array_row_i['status'] != 1 and !defined('NV_IS_MODADMIN')) {
+            $xtpl->parse('your_articles.news.title_text');
+        } else {
+            $xtpl->parse('your_articles.news.title_link');
+        }
+```
+
+### 09/07/2024 Chuyển ckeditor 4 sang 5
+
+**Module comment**   
+Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/c3dcb83c37b205c0caa0b73bc06f9726c36a15f8#diff-ac207ae9e8bf09af3479bebba6ae0ed7174c717d3ce3132abff46b889a4a7e5d)
+
+Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/c3dcb83c37b205c0caa0b73bc06f9726c36a15f8#diff-f642c85f1dc1626726f792e59c9149eba8ce45cf08956f13fcf5fa3089ae349b)
+
+**Module users**  
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì tìm trong nó và xóa đoạn   
+```js
+    // Xử lý các trình soạn thảo
+    if ("undefined" != typeof CKEDITOR)
+        for (var c in CKEDITOR.instances) $("#" + c).val(CKEDITOR.instances[c].getData());
+```
+
+**Module news**  
+Nếu giao diện của bạn có themes/ten-theme/modules/news/detail.tpl thì mở nó tìm 
+```html
+<link href="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor/plugins/codesnippet/lib/highlight/styles/github.css" rel="stylesheet">
+```
+Thay lại thành  
+```html
+<link href="{ASSETS_STATIC_URL}/js/highlight/github.min.css" rel="stylesheet">
+```
+Tìm   
+```html
+<script type="text/javascript" src="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor/plugins/codesnippet/lib/highlight/highlight.pack.js"></script>
+```
+Thay lại thành  
+```html
+<script type="text/javascript" src="{ASSETS_STATIC_URL}/js/highlight/highlight.min.js"></script>
+```
+
 ### 18/06/2024 Cập nhật hiển thị ngày tháng module news
 Nếu giao diện của bạn có themes/ten-theme/modules/news/search.tpl thì mở nó lên:  
 Tìm `dateFormat: "dd.mm.yy",` sửa thành `dateFormat: nv_jsdate_get.replace('yyyy', 'yy'),`
