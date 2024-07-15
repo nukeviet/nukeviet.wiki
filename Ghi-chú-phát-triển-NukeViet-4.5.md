@@ -16,7 +16,7 @@ Nếu giao diện của bạn có themes/ten_theme/module/users/info.tpl thì m�
             <!-- BEGIN: ckeditor --><script>for(var i in CKEDITOR.instances){CKEDITOR.instances[i].on('change',function(){CKEDITOR.instances[i].updateElement()})}</script><!-- END: ckeditor -->
 ```
 
-Nếu giao diện của bạn có themes/ten_theme/js/comment.js thì mở lên tìm xóa đoạn code sau trong hàm `reg_validForm`   
+Nếu giao diện của bạn có themes/ten_theme/js/users.js thì mở lên tìm xóa đoạn code sau trong hàm `reg_validForm`   
 ```js 
     // Xử lý các trình soạn thảo
     if ("undefined" != typeof CKEDITOR)
