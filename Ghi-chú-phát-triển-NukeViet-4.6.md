@@ -2,6 +2,23 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 19/08/2024 Cập nhật các block có cấu hình
+> Cập nhật này không bắt buộc, làm nó nếu muốn cấu hình các block khi thêm/sửa đẹp hơn
+
+Mở block có cấu hình trong các giao diện, module của bạn tìm đến hàm cấu hình của block chỉnh sửa như sau:
+
+- Thay `form-group` thành `row mb-3`
+- Thay `control-label col-sm-6` hoặc `col-sm-6 control-label` thành `col-sm-3 col-form-label text-sm-end text-truncate fw-medium`
+- Thay `col-sm-9` thành `col-sm-5`
+- Thay `col-sm-18` thành `col-sm-9`
+- Thay `btn-default` thành `btn-secondary`
+- Thay `btn-xs` thành `btn-sm`
+- Thay `margin-bottom` thành `mb-3`
+- Thay `class="ellipsis"` thành `class="text-truncate"`
+- Thay `input-group-addon` thành `input-group-text`
+- Thay `form-control` thành `form-select` cho các select box 
+- Thực hiện các cập nhật khác để tương thích Bootstrap 5.3
+
 ### 11/07/2024 Sửa lỗi giao diện module news
 Nếu giao diện của bạn có themes/ten-theme/js/news.js thì tìm  
 ```js
