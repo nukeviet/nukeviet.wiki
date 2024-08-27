@@ -2,6 +2,47 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 27/08/2024 Chỉnh sửa cấu hình module users
+```sql
+UPDATE nv4_config SET config_value='username' WHERE lang='sys' AND module='site' AND config_name='login_name_type' AND config_value NOT IN('email', 'email_username', 'username');
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'remove_2step_allow', '0');
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì mở nó lên tìm  
+```php
+function user_login($is_ajax = false)
+```
+
+Bên trong hàm đó xác định dòng  
+```php
+    $_lis = $module_info['funcs'];
+    $_alias = $module_info['alias'];
+```
+
+Thêm lên trên  
+```php
+    // Cho phép gửi yêu cầu tắt xác thực 2 bước
+    if (!empty($global_config['remove_2step_allow'])) {
+        $xtpl->parse('main.cant_do_2step');
+    }
+
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/login_form.tpl thì mở nó lên tìm  
+```html
+        <div class="form-group text-center cant_do_2step hidden">
+            <label class="check-box small"><input type="checkbox" name="cant_do_2step" id="cant_do_2step" value="1" style="margin-top:0"> {GLANG.cant_do_2step}</label>
+        </div>
+```
+Thêm lên trên   
+```html
+        <!-- BEGIN: cant_do_2step -->
+```
+Thêm xuống dưới  
+```html
+        <!-- END: cant_do_2step -->
+```
+
 ### 19/08/2024 Cập nhật các block có cấu hình
 > Cập nhật này không bắt buộc, làm nó nếu muốn cấu hình các block khi thêm/sửa đẹp hơn
 
