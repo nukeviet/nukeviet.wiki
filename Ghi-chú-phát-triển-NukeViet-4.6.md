@@ -2,6 +2,11 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 12/09/2024 Thêm config blank_operation
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'blank_operation', '1');
+```
+
 ### 27/08/2024 Chỉnh sửa cấu hình module users
 ```sql
 UPDATE nv4_config SET config_value='username' WHERE lang='sys' AND module='site' AND config_name='login_name_type' AND config_value NOT IN('email', 'email_username', 'username');
