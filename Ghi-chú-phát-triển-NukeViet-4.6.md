@@ -2,7 +2,16 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 29/10/2024 Rewrite link trong quản trị
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_rewrite', '1');
+```
+
+Dọn dẹp hệ thống để ghi ra file config_global.php một lần
+
 ### 15/10/2024 Cập nhật nội dung email yêu cầu lấy lại mật khẩu
+
+Nếu có tiếng Anh + Việt thì chạy:
 ```sql
 UPDATE nv4_emailtemplates SET
 default_content='{$greeting_user}<br /><br />Bạn vừa gửi đề nghị thay đổi mật khẩu tài khoản người dùng tại website {$site_name}. Để thay đổi mật khẩu, bạn cần nhập mã xác minh dưới đây vào ô tương ứng tại khu vực thay đổi mật khẩu.<br /><br />Mã xác minh: <strong>{$code}</strong><br /><br />Mã này chỉ được sử dụng một lần và trước thời hạn: {$deadline}.<br />Yêu cầu này xuất phát từ:<br />- IP: <strong>{$ip}</strong><br />- Trình duyệt: <strong>{$user_agent}</strong><br />- Thời gian gửi yêu cầu: <strong>{$request_time}</strong><br /><br />Đây là thư tự động được gửi đến email của bạn từ website {$site_name}. Nếu bạn không hiểu gì về nội dung bức thư này, đơn giản hãy xóa nó đi.',
@@ -12,6 +21,13 @@ UPDATE nv4_emailtemplates SET
 default_content='{$greeting_user}<br /><br />You propose to change my login password at the website {$site_name}. To change your password, you will need to enter the verification code below in the corresponding box at the password change area.<br /><br />Verification code: <strong>{$code}</strong><br /><br />This code is only used once and before the deadline of {$deadline}.<br />More information about this request:<br />- IP: <strong>{$ip}</strong><br />- Browser: <strong>{$user_agent}</strong><br />- Time: <strong>{$request_time}</strong><br /><br />This letter is automatically sent to your email inbox from site {$site_name}. If you do not know anything about the contents of this letter, just delete it.',
 vi_content='{$greeting_user}<br /><br />Bạn vừa gửi đề nghị thay đổi mật khẩu tài khoản người dùng tại website {$site_name}. Để thay đổi mật khẩu, bạn cần nhập mã xác minh dưới đây vào ô tương ứng tại khu vực thay đổi mật khẩu.<br /><br />Mã xác minh: <strong>{$code}</strong><br /><br />Mã này chỉ được sử dụng một lần và trước thời hạn: {$deadline}.<br />Yêu cầu này xuất phát từ:<br />- IP: <strong>{$ip}</strong><br />- Trình duyệt: <strong>{$user_agent}</strong><br />- Thời gian gửi yêu cầu: <strong>{$request_time}</strong><br /><br />Đây là thư tự động được gửi đến email của bạn từ website {$site_name}. Nếu bạn không hiểu gì về nội dung bức thư này, đơn giản hãy xóa nó đi.'
 WHERE lang='en' AND module_name='users' AND id=14;
+```
+
+Nếu chỉ có tiếng Việt thì chạy:
+```sql
+UPDATE nv4_emailtemplates SET
+default_content='{$greeting_user}<br /><br />Bạn vừa gửi đề nghị thay đổi mật khẩu tài khoản người dùng tại website {$site_name}. Để thay đổi mật khẩu, bạn cần nhập mã xác minh dưới đây vào ô tương ứng tại khu vực thay đổi mật khẩu.<br /><br />Mã xác minh: <strong>{$code}</strong><br /><br />Mã này chỉ được sử dụng một lần và trước thời hạn: {$deadline}.<br />Yêu cầu này xuất phát từ:<br />- IP: <strong>{$ip}</strong><br />- Trình duyệt: <strong>{$user_agent}</strong><br />- Thời gian gửi yêu cầu: <strong>{$request_time}</strong><br /><br />Đây là thư tự động được gửi đến email của bạn từ website {$site_name}. Nếu bạn không hiểu gì về nội dung bức thư này, đơn giản hãy xóa nó đi.'
+WHERE lang='vi' AND module_name='users' AND id=14;
 ```
 
 ### 16/09/2024 Đưa module zalo vào module hệ thống
