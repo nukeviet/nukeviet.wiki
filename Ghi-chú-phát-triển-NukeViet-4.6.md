@@ -2,6 +2,29 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 02/11/2024 Thay đổi cách hiển thị N/A ở module users
+Nếu giao diện của bạn có themes\tên_theme\modules\users\theme.php thì mở nó tìm hàm user_welcome, trong hàm đó tìm:
+```php
+    $_user_info['gender'] = ($user_info['gender'] == 'M') ? $nv_Lang->getModule('male') : ($user_info['gender'] == 'F' ? $nv_Lang->getModule('female') : $nv_Lang->getModule('na'));
+    $_user_info['birthday'] = empty($user_info['birthday']) ? $nv_Lang->getModule('na') : nv_date_format(1, $user_info['birthday']);
+```
+Sửa lại thành
+```php
+    $_user_info['gender'] = ($user_info['gender'] == 'M') ? $nv_Lang->getModule('male') : ($user_info['gender'] == 'F' ? $nv_Lang->getModule('female') : '');
+    $_user_info['birthday'] = empty($user_info['birthday']) ? '' : nv_date_format(1, $user_info['birthday']);
+```
+
+Tìm hàm nv_memberslist_detail_theme, trong đó tìm:
+```php
+    $item['gender'] = ($item['gender'] == 'M') ? $nv_Lang->getModule('male') : ($item['gender'] == 'F' ? $nv_Lang->getModule('female') : $nv_Lang->getModule('na'));
+    $item['birthday'] = empty($item['birthday']) ? $nv_Lang->getModule('na') : nv_date_format(1, $item['birthday']);
+```
+Sửa lại thành:
+````php
+    $item['gender'] = ($item['gender'] == 'M') ? $nv_Lang->getModule('male') : ($item['gender'] == 'F' ? $nv_Lang->getModule('female') : '');
+    $item['birthday'] = empty($item['birthday']) ? '' : nv_date_format(1, $item['birthday']);
+```
+
 ### 29/10/2024 Rewrite link trong quản trị
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'admin_rewrite', '1');
