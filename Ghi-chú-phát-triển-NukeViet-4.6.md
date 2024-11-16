@@ -32,6 +32,7 @@ Mở themes/tên_theme/theme.php tìm đoạn như này
         }
     }
 ```
+
 Sửa lại thành   
 ```php
     if (!empty($opensearch_link)) {
