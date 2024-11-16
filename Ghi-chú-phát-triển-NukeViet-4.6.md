@@ -80,7 +80,7 @@ Tìm hàm nv_memberslist_detail_theme, trong đó tìm:
 ```
 
 Sửa lại thành:
-````php
+```php
     $item['gender'] = ($item['gender'] == 'M') ? $nv_Lang->getModule('male') : ($item['gender'] == 'F' ? $nv_Lang->getModule('female') : '');
     $item['birthday'] = empty($item['birthday']) ? '' : nv_date_format(1, $item['birthday']);
 ```
