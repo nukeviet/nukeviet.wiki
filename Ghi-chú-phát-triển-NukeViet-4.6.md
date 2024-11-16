@@ -2,12 +2,70 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 02/11/2024 Cập nhật phần cấu hình opensearch
+Chép tệp tools/opensearch_update.php vào thư mục gốc của website (ngang hàng sload.php)  
+Đăng nhập quản trị tối cao sau đó chạy https://domain.com/opensearch_update.php khi có dòng `Success!` trên màn hình là thành công.
+
+**Cập nhật giao diện**
+
+Mở themes/tên_theme/theme.php tìm đoạn như này  
+```php
+    if (!empty($opensearch_link)) {
+        foreach ($opensearch_link as $ol => $nd) {
+            if ($ol == 'site') {
+                $html_links[] = [
+                    'rel' => 'search',
+                    'type' => 'application/opensearchdescription+xml',
+                    'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch',
+                    'title' => $nd[0]
+                ];
+            } else {
+                if (!empty($site_mods[$ol]['is_search'])) {
+                    $html_links[] = [
+                        'rel' => 'search',
+                        'type' => 'application/opensearchdescription+xml',
+                        'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch/' . $ol,
+                        'title' => $nd[0]
+                    ];
+                }
+            }
+        }
+    }
+```
+Sửa lại thành   
+```php
+    if (!empty($opensearch_link)) {
+        foreach ($opensearch_link as $ol => $nd) {
+            if ($ol == '_site') {
+                if (!empty($nd['active'])) {
+                    $html_links[] = [
+                        'rel' => 'search',
+                        'type' => 'application/opensearchdescription+xml',
+                        'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch',
+                        'title' => $nd['shortname']
+                    ];
+                }
+                continue;
+            }
+            if (isset($site_mods[$ol]) and !empty($site_mods[$ol]['is_search']) and !empty($nd['active'])) {
+                $html_links[] = [
+                    'rel' => 'search',
+                    'type' => 'application/opensearchdescription+xml',
+                    'href' => NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=seek&' . NV_OP_VARIABLE . '=opensearch/' . $ol,
+                    'title' => $nd['shortname']
+                ];
+            }
+        }
+    }
+```
+
 ### 02/11/2024 Thay đổi cách hiển thị N/A ở module users
 Nếu giao diện của bạn có themes\tên_theme\modules\users\theme.php thì mở nó tìm hàm user_welcome, trong hàm đó tìm:
 ```php
     $_user_info['gender'] = ($user_info['gender'] == 'M') ? $nv_Lang->getModule('male') : ($user_info['gender'] == 'F' ? $nv_Lang->getModule('female') : $nv_Lang->getModule('na'));
     $_user_info['birthday'] = empty($user_info['birthday']) ? $nv_Lang->getModule('na') : nv_date_format(1, $user_info['birthday']);
 ```
+
 Sửa lại thành
 ```php
     $_user_info['gender'] = ($user_info['gender'] == 'M') ? $nv_Lang->getModule('male') : ($user_info['gender'] == 'F' ? $nv_Lang->getModule('female') : '');
@@ -19,6 +77,7 @@ Tìm hàm nv_memberslist_detail_theme, trong đó tìm:
     $item['gender'] = ($item['gender'] == 'M') ? $nv_Lang->getModule('male') : ($item['gender'] == 'F' ? $nv_Lang->getModule('female') : $nv_Lang->getModule('na'));
     $item['birthday'] = empty($item['birthday']) ? $nv_Lang->getModule('na') : nv_date_format(1, $item['birthday']);
 ```
+
 Sửa lại thành:
 ````php
     $item['gender'] = ($item['gender'] == 'M') ? $nv_Lang->getModule('male') : ($item['gender'] == 'F' ? $nv_Lang->getModule('female') : '');
