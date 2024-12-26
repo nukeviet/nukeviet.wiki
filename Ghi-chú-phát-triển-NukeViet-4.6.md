@@ -2,6 +2,30 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 26/12/2024 Cập nhật giao diện block của theme
+Mở themes/ten-theme/theme.php thêm vào cuối:
+```php
+/**
+ * Giao diện xử lý khung các block
+ *
+ * @param string $content
+ * @param array $row
+ * @param string $template
+ * @return string
+ */
+function nv_block_theme($content, $row, $template)
+{
+    $xtpl = new XTemplate('block.' . $row['template'] . '.tpl', NV_ROOTDIR . '/themes/' . $template . '/layout');
+    $xtpl->assign('BLOCK_ID', $row['bid']);
+    $xtpl->assign('BLOCK_TITLE', $row['blockTitle']);
+    $xtpl->assign('BLOCK_CONTENT', $content);
+    $xtpl->assign('TEMPLATE', $template);
+
+    $xtpl->parse('mainblock');
+    return $xtpl->text('mainblock');
+}
+```
+
 ### 02/11/2024 Cập nhật phần cấu hình opensearch
 Chép tệp tools/opensearch_update.php vào thư mục gốc của website (ngang hàng sload.php)  
 Đăng nhập quản trị tối cao sau đó chạy https://domain.com/opensearch_update.php khi có dòng `Success!` trên màn hình là thành công.
