@@ -2,6 +2,18 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 27/12/2024 Thêm bài đăng liên quan module news
+```sql
+ALTER TABLE `nv4_vi_news_detail`
+ADD related_ids varchar(255) NOT NULL DEFAULT '' COMMENT 'ID bài đăng liên quan' AFTER localization,
+ADD related_pos tinyint(1) NOT NULL DEFAULT '2' COMMENT 'Vị trí bài liên quan: 0 tắt, 1 dưới mô tả ngắn gọn, 2 dưới cùng bài đăng' AFTER related_ids;
+```
+
+Chú ý ảo hóa news và đa ngôn ngữ. 
+- Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php mở nó thêm vào [như ở đây](https://github.com/nukeviet/nukeviet/commit/a5255ab9643398597914fe90da1bc64a14fff0e6#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10cR1047-R1077)
+- CSS chính của giao diện tối ưu như [ở đây](https://github.com/nukeviet/nukeviet/commit/a5255ab9643398597914fe90da1bc64a14fff0e6#diff-282c2898b1777621a1b4ab2cb4610431c9e65412ac234d842c114b54165063c4L1081-R1089) nếu cần thiết
+- Nếu giao diện của bạn có themes/ten-theme/modules/news/detail.tpl mở nó và sửa [như ở đây](https://github.com/nukeviet/nukeviet/commit/a5255ab9643398597914fe90da1bc64a14fff0e6#diff-c1b0c574db07bd6968d9400f57b4e7bfe9b4486b6f62f8836ec285462a4cf9f1)
+
 ### 26/12/2024 Cập nhật giao diện block của theme
 Mở themes/ten-theme/theme.php thêm vào cuối:
 ```php
