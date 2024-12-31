@@ -2,6 +2,13 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+### 31/12/2024 Tệp cấu hình block mới
+Giờ đây bạn có thể sử dụng định dạng json thay thế cho các tệp .ini cấu hình block trước đây.  
+Chúng tôi khuyến cáo nên dùng định dạng mới vì định dạng ini có thể sẽ bị loại bỏ trong tương lai.  
+Vào thư mục `tools/blocks/` chạy `php block-config-ini2json.php` nếu bạn có nhu cầu chuyển tệp ini sang json trong các block viết riêng của mình. Điều này không bắt buộc, các tệp ini cũ vẫn hoạt động bình thường mà không gặp vấn đề gì.
+
+Hướng dẫn về tệp cấu hình json [xem tại đây](https://wiki.nukeviet.vn/programming4:block#c%E1%BA%A5u_hinh_block_b%E1%BA%B1ng_t%E1%BB%87p_json)
+
 ### 27/12/2024 Thêm bài đăng liên quan module news
 ```sql
 ALTER TABLE `nv4_vi_news_detail`
