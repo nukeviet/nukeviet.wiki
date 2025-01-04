@@ -7,8 +7,7 @@
 * [Tài liệu lập trình NukeViet 5](https://wiki.nukeviet.vn/technical_manual5)
 
 **Các ghi chú phát triển**
-* [[ NukeViet 5 | Ghi-chú-phát-triển-NukeViet-5 ]]
-* [[ NukeViet 4.6 | Ghi-chú-phát-triển-NukeViet-4.6 ]]
+* [[ NukeViet 5.0 | Ghi-chú-phát-triển-NukeViet-5.0 ]]
 * [[ NukeViet 4.5 | Ghi-chú-phát-triển-NukeViet-4.5 ]]
 * [[ NukeViet 4.4 | Ghi-chú-phát-triển-NukeViet-4.4 ]]
 * [[ NukeViet 4.3 | Ghi-chú-phát-triển-NukeViet-4.3 ]]
@@ -25,3 +24,5 @@
 * [ Hướng dẫn nâng cấp module và giao diện ](https://github.com/nukeviet/update/wiki)
 * [[ Lưu ý khi nâng cấp từ php 7.x lên php 8.x ]]
 * [[ Xây dựng giao diện module cho theme admin_future ]]
+* [[ Ghi chú phát triển NukeViet 5 cũ đã bỏ | Ghi-chú-phát-triển-NukeViet-5-cũ ]]
+* [[ NukeViet 4.6 cũ đã chuyển thành 5.0 | Ghi-chú-phát-triển-NukeViet-4.6 ]]
