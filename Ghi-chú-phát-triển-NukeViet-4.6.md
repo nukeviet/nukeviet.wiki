@@ -4,6 +4,9 @@ Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập 
 
 > Lưu ý: Các cập nhật ở bản 4.6 dừng lại tại đây. Các cập nhật sau này được thực hiện trên bản 5.0.00
 
+### 04/01/2024 Sửa lỗi phân quyền module news
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật [như ở đây](https://github.com/nukeviet/nukeviet/commit/68465c106e693da1ff25b7a82f0a7869b900aea5#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
+
 ### 31/12/2024 Tự động lưu bài đăng ở trạng thái nháp vào CSDL
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'auto_save', '0');
