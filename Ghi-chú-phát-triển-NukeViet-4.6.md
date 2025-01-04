@@ -2,6 +2,30 @@
 
 Ghi chú: Đây là code được phát triển từ nhánh NukeViet 4.5, cập nhật code ở nhánh này sẽ phải sửa lại giao diện. Cập nhật theo hướng dẫn dưới đây **với trình tự từ dưới lên trên**!
 
+> Lưu ý: Các cập nhật ở bản 4.6 dừng lại tại đây. Các cập nhật sau này được thực hiện trên bản 5.0.00
+
+### 31/12/2024 Tự động lưu bài đăng ở trạng thái nháp vào CSDL
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'auto_save', '0');
+DROP TABLE `nv4_vi_news_tmp`;
+CREATE TABLE nv4_vi_news_tmp (
+  id int(11) unsigned NOT NULL AUTO_INCREMENT,
+  type tinyint(1) NOT NULL DEFAULT '0' COMMENT '0: thao tác sửa bài, 1: bản nháp',
+  new_id int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'ID bài viết',
+  admin_id int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'ID người thao tác',
+  time_edit int(11) NOT NULL DEFAULT '0' COMMENT 'Thời gian thao tác',
+  time_late int(11) NOT NULL DEFAULT '0' COMMENT 'Thời gian cuối cùng thao tác',
+  ip varchar(40) NOT NULL DEFAULT '' COMMENT 'IP thao tác',
+  uuid varchar(36) NOT NULL DEFAULT '' COMMENT 'ID bản nháp nếu soạn bài mới',
+  properties mediumtext NULL DEFAULT NULL COMMENT 'Json khác',
+  PRIMARY KEY (id),
+  KEY tmp_id (new_id, type, admin_id),
+  KEY draft_id (admin_id, type),
+  KEY uuid (uuid)
+) ENGINE=MyISAM COMMENT 'Bản nháp và ghi nhận sửa bài';
+```
+Chú ý ảo hóa và đa ngôn ngữ news
+
 ### 31/12/2024 Tệp cấu hình block mới
 Giờ đây bạn có thể sử dụng định dạng json thay thế cho các tệp .ini cấu hình block trước đây.  
 Chúng tôi khuyến cáo nên dùng định dạng mới vì định dạng ini có thể sẽ bị loại bỏ trong tương lai.  
