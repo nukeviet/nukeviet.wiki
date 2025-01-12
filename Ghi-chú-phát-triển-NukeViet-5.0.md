@@ -26,7 +26,9 @@ Tại dòng đầu tiên tìm được ấn nút sửa, kéo xuống đoạn "B�
 - Email thông báo cho người dùng khi quản trị kích hoạt tài khoản
 - Thông báo tài khoản được quản trị khởi tạo
 
-Nếu giao diện của bạn có theme
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6fbf73b4ae0e925b7c06b07dec39967fc2672db0#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959)  
+Nếu giao diện của bạn có themes/ten-theme/modules/users/info.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6fbf73b4ae0e925b7c06b07dec39967fc2672db0#diff-0c26afe22bb1c54f2f9179f7a1d366c74e11033ddd2f43a0484d1b59acdfd484)  
+Nếu giao diện của bạn có themes/ten-theme/modules/users/userinfo.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6fbf73b4ae0e925b7c06b07dec39967fc2672db0#diff-95b1f7cc399dcca13eb236b746e8eb2ea010c13604ded701524a2a3e64670de7)  
 
 ## 06/01/2025 thêm cấu hình loại trừ thống kê từ BOT
 ```sql
