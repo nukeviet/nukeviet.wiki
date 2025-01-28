@@ -91,6 +91,15 @@ ul.list-default {
 }
 ```
 
+Thêm vào
+```css
+:root {
+    --nv-primary: #337ab7;
+    --nv-success: #5cb85c;
+    --nv-white: #fff;
+}
+```
+
 **Chỉnh sửa giao diện module two-step-verification:**
 
 Nếu giao diện của bạn có tùy biến module two-step-verification thì xem xét xóa hoặc xóa rồi copy default sang chỉnh sửa vì module này gần như viết lại.
