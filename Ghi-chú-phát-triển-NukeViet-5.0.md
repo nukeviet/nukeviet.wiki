@@ -1,6 +1,6 @@
 ## Phát triển 5.0.00
 
-## 16/01/2025 tích hợp passkey (chưa xong, vui lòng chưa sử dụng)
+## 28/01/2025 tích hợp passkey
 ```sql
 CREATE TABLE IF NOT EXISTS nv5_users_passkey (
     id int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS nv5_users_passkey (
 ALTER TABLE nv5_users ADD pref_2fa tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Xác thực 2 bước ưu tiên: 0 chưa chọn để hệ thống tự xác định, 1 mã ứng dụng, 2 khóa truy cập' AFTER `secretkey`;
 ALTER TABLE `nv5_users_login` CHANGE `openid` `mode_extra` VARCHAR(255) NOT NULL DEFAULT '';
 ALTER TABLE `nv5_users` ADD last_passkey varchar(100) NOT NULL DEFAULT '' COMMENT 'Nickname của passkey cuối cùng' AFTER last_openid;
+ALTER TABLE `nv5_users` ADD sec_keys smallint(4) unsigned NOT NULL DEFAULT '0' COMMENT 'Số khóa bảo mật hoặc passkey' AFTER pref_2fa;
 ```
 
 Thêm function cho module two-step-verification:
@@ -44,7 +45,7 @@ INSERT INTO `nv5_emailtemplates` (`lang`, `module_file`, `module_name`, `id`, `s
 ('vi', 'users', 'users', 31, '3', '', 3, 1737947920, 0, '', '', '', '', '', 1, 0, 0, 0, '', 'Khóa đăng nhập đã bị xóa khỏi tài khoản của bạn', '{$greeting_user}<br /><br />Khóa đăng nhập có tên &quot;{$passkey}&quot; vừa bị xóa khỏi tài khoản của bạn tại website {$site_name}. Hành động này xuất phát từ:\n<ul>\n    <li>Trình duyệt: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Thời gian thao tác: <strong>{$action_time}</strong></li>\n</ul>\nChúng tôi gửi thông báo bắt buộc này đến email của bạn để đảm bảo chính bạn là người thực hiện. Trong trường hợp không phải là bạn, vui lòng khẩn trương truy cập <a href=\"{$passkey_link}\">trang quản lí khóa đăng nhập</a> để xem lại các khóa đăng nhập. Đồng thời thực hiện <a href=\"{$pass_link}\">đổi mật khẩu ngay</a> để đảm bảo an toàn.', 'Email xóa khóa đăng nhập', '', '');
 ```
 
-Chạy SQL sau để thêm các mẫu email mới nếu chỉ có tiếng Việt + Tiếng Anh:
+Chạy SQL sau để thêm các mẫu email mới nếu có tiếng Việt + Tiếng Anh:
 ```sql
 INSERT INTO `nv5_emailtemplates` (`lang`, `module_file`, `module_name`, `id`, `sys_pids`, `pids`, `catid`, `time_add`, `time_update`, `send_name`, `send_email`, `send_cc`, `send_bcc`, `attachments`, `is_system`, `is_plaintext`, `is_disabled`, `is_selftemplate`, `mailtpl`, `default_subject`, `default_content`, `vi_title`, `vi_subject`, `vi_content`, `en_title`, `en_subject`, `en_content`) VALUES
 ('vi', 'users', 'users', 28, '3', '', 3, 1737947920, 0, '', '', '', '', '', 1, 0, 0, 0, '', 'Khóa bảo mật đã được thêm vào tài khoản của bạn', '{$greeting_user}<br /><br />Một khóa bảo mật có tên &quot;{$security_key}&quot; vừa được thêm vào tài khoản của bạn tại website {$site_name}. Hành động này xuất phát từ:\n<ul>\n    <li>Trình duyệt: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Thời gian thao tác: <strong>{$action_time}</strong></li>\n</ul>\n<p>Chúng tôi gửi thông báo bắt buộc này đến email của bạn để đảm bảo chính bạn là người thực hiện. Trong trường hợp không phải là bạn, vui lòng khẩn trương truy cập <a href=\"{$tstep_link}\">trang quản lí xác thực hai bước</a> để xem lại các khóa bảo mật. Đồng thời thực hiện <a href=\"{$pass_link}\">đổi mật khẩu ngay</a> để đảm bảo an toàn.</p>\nNhắc nhở: Bạn đã lưu trữ mã dự phòng của mình chưa? Nếu chưa xin vui lòng dành chút thời gian tải xuống và lưu trữ cẩn thận, vì đây là phương án cuối cùng đảm bảo bạn có thể truy cập vào tài khoản trong trường hợp mất các thiết bị để truy cập các phương án xác thực hai bước. Bạn có thể <a href=\"{$code_link}\">tải chúng xuống tại đây</a>.', 'Email thêm khóa bảo mật', '', '', 'Email adding security key', 'A security key has been added to your account', '{$greeting_user}<br /><br />A security key named &quot;{$security_key}&quot; has just been added to your account on the website {$site_name}. This action originated from:\n<ul>\n    <li>Browser: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Action time: <strong>{$action_time}</strong></li>\n</ul>\n<p>We send this mandatory notification to your email to ensure that it was you who performed the action. If it was not you, please urgently visit the <a href=\"{$tstep_link}\">two-step authentication management page</a> to review the security keys. Also, <a href=\"{$pass_link}\">change your password immediately</a> to ensure safety.</p>\nReminder: Have you stored your backup codes? If not, please take a moment to download and store them carefully, as they are the last resort to ensure you can access your account in case you lose the devices used for two-step authentication. You can <a href=\"{$code_link}\">download them here</a>.'),
@@ -55,6 +56,657 @@ INSERT INTO `nv5_emailtemplates` (`lang`, `module_file`, `module_name`, `id`, `s
 ('en', 'users', 'users', 29, '3', '', 3, 1737948502, 0, '', '', '', '', '', 1, 0, 0, 0, '', 'A passkey has been added to your account', '{$greeting_user}<br /><br />A passkey named &quot;{$passkey}&quot; has just been added to your account on the website {$site_name}. This action originated from:\n<ul>\n    <li>Browser: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Action time: <strong>{$action_time}</strong></li>\n</ul>\nWe send this mandatory notification to your email to ensure that it was you who performed the action. If it was not you, please urgently visit the <a href=\"{$passkey_link}\">passkey management page</a> to review the passkeys. Also, <a href=\"{$pass_link}\">change your password immediately</a> to ensure safety.', 'Email thêm khóa đăng nhập', 'Khóa đăng nhập đã được thêm vào tài khoản của bạn', '{$greeting_user}<br /><br />Một khóa đăng nhập có tên &quot;{$passkey}&quot; vừa được thêm vào tài khoản của bạn tại website {$site_name}. Hành động này xuất phát từ:\n<ul>\n    <li>Trình duyệt: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Thời gian thao tác: <strong>{$action_time}</strong></li>\n</ul>\nChúng tôi gửi thông báo bắt buộc này đến email của bạn để đảm bảo chính bạn là người thực hiện. Trong trường hợp không phải là bạn, vui lòng khẩn trương truy cập <a href=\"{$passkey_link}\">trang quản lí khóa đăng nhập</a> để xem lại các khóa đăng nhập. Đồng thời thực hiện <a href=\"{$pass_link}\">đổi mật khẩu ngay</a> để đảm bảo an toàn.', 'Email adding passkey', '', ''),
 ('en', 'users', 'users', 30, '3', '', 3, 1737948502, 0, '', '', '', '', '', 1, 0, 0, 0, '', 'Security key has been removed from your account', '{$greeting_user}<br /><br />The security key named &quot;{$security_key}&quot; has just been removed from your account on the website {$site_name}. This action originated from:\n<ul>\n    <li>Browser: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Action time: <strong>{$action_time}</strong></li>\n</ul>\n<p>We send this mandatory notification to your email to ensure that it was you who performed the action. If it was not you, please urgently visit the <a href=\"{$tstep_link}\">two-step authentication management page</a> to review the security keys. Also, <a href=\"{$pass_link}\">change your password immediately</a> to ensure safety.</p>\nReminder: Have you stored your backup codes? If not, please take a moment to download and store them carefully, as they are the last resort to ensure you can access your account in case you lose the devices used for two-step authentication. You can <a href=\"{$code_link}\">download them here</a>.', 'Email xóa khóa bảo mật', 'Khóa bảo mật đã bị xóa khỏi tài khoản của bạn', '{$greeting_user}<br /><br />Khóa bảo mật &quot;{$security_key}&quot; vừa bị xóa khỏi tài khoản của bạn tại website {$site_name}. Hành động này xuất phát từ:\n<ul>\n    <li>Trình duyệt: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Thời gian thao tác: <strong>{$action_time}</strong></li>\n</ul>\n<p>Chúng tôi gửi thông báo bắt buộc này đến email của bạn để đảm bảo chính bạn là người thực hiện. Trong trường hợp không phải là bạn, vui lòng khẩn trương truy cập <a href=\"{$tstep_link}\">trang quản lí xác thực hai bước</a> để xem lại các khóa bảo mật. Đồng thời thực hiện <a href=\"{$pass_link}\">đổi mật khẩu ngay</a> để đảm bảo an toàn.</p>\nNhắc nhở: Bạn đã lưu trữ mã dự phòng của mình chưa? Nếu chưa xin vui lòng dành chút thời gian tải xuống và lưu trữ cẩn thận, vì đây là phương án cuối cùng đảm bảo bạn có thể truy cập vào tài khoản trong trường hợp mất các thiết bị để truy cập các phương án xác thực hai bước. Bạn có thể <a href=\"{$code_link}\">tải chúng xuống tại đây</a>.', 'Email deleting security key', '', ''),
 ('en', 'users', 'users', 31, '3', '', 3, 1737948502, 0, '', '', '', '', '', 1, 0, 0, 0, '', 'Passkey has been removed from your account', '{$greeting_user}<br /><br />The passkey named &quot;{$passkey}&quot; has just been removed from your account on the website {$site_name}. This action originated from:\n<ul>\n    <li>Browser: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Action time: <strong>{$action_time}</strong></li>\n</ul>\nWe send this mandatory notification to your email to ensure that it was you who performed the action. If it was not you, please urgently visit the <a href=\"{$passkey_link}\">passkey management page</a> to review the passkeys. Also, <a href=\"{$pass_link}\">change your password immediately</a> to ensure safety.', 'Email xóa khóa đăng nhập', 'Khóa đăng nhập đã bị xóa khỏi tài khoản của bạn', '{$greeting_user}<br /><br />Khóa đăng nhập có tên &quot;{$passkey}&quot; vừa bị xóa khỏi tài khoản của bạn tại website {$site_name}. Hành động này xuất phát từ:\n<ul>\n    <li>Trình duyệt: <strong>{$user_agent}</strong></li>\n    <li>IP: <strong>{$ip}</strong></li>\n    <li>Thời gian thao tác: <strong>{$action_time}</strong></li>\n</ul>\nChúng tôi gửi thông báo bắt buộc này đến email của bạn để đảm bảo chính bạn là người thực hiện. Trong trường hợp không phải là bạn, vui lòng khẩn trương truy cập <a href=\"{$passkey_link}\">trang quản lí khóa đăng nhập</a> để xem lại các khóa đăng nhập. Đồng thời thực hiện <a href=\"{$pass_link}\">đổi mật khẩu ngay</a> để đảm bảo an toàn.', 'Email deleting passkey', '', '');
+```
+
+Nếu site của bạn có xác thực 2 bước trong quản trị thì truy cập cấu hình > thiết lập an ninh chỗ Các phương thức xác nhận hai bước được phép trong quản trị xem xét thêm vào Khóa truy cập
+
+**Cập nhật CSS chính của giao diện**
+
+Tạo thử 1 thẻ
+```html
+<a class="btn btn-default">Thử</a>
+```
+Nếu text của nó bị màu trắng thì tìm CSS chỉnh sửa:
+```css
+a.btn {
+    color: #fff;
+}
+```
+Thành
+```css
+a.btn:not(.btn-default) {
+    color: #fff;
+}
+
+a.btn-default {
+    color: #666;
+}
+```
+
+Thêm vào:
+```css
+ul.list-default {
+    list-style: disc!important;
+    padding-left: 24px!important;
+}
+```
+
+**Chỉnh sửa giao diện module two-step-verification:**
+
+Nếu giao diện của bạn có tùy biến module two-step-verification thì xem xét xóa hoặc xóa rồi copy default sang chỉnh sửa vì module này gần như viết lại.
+
+**Chỉnh sửa giao diện module users:**
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì sửa như [ở đây](https://github.com/nukeviet/nukeviet/commit/83fbb5e97381bd6a5d3fafed11f0ee2ccae2a3cd#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959).
+
+Nếu giao diện của bạn có themes/ten-theme/css/users.css thì mở lên thêm vào cuối:
+```css
+
+.usr-flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.usr-flex {
+    display: flex;
+}
+
+.usr-justify-between {
+    justify-content: space-between;
+}
+
+.usr-align-center {
+    align-items: center;
+}
+
+.usr-gap-1 {
+    gap: 5px;
+}
+
+.usr-gap-2 {
+    gap: 10px;
+}
+```
+
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì mở nó làm các bước sau:  
+Tìm hàm `login_validForm` bên trong nó xác định đoạn if `} else if (d.status == "2step") {` xóa đoạn bộ sau dòng `$("input,button", a).prop("disabled", !1);` đến hết đoạn if và thay thế bằng đoạn:
+```js
+
+                // Trình duyệt không hỗ trợ passkey
+                if (d.method_key && !nukeviet.WebAuthnSupported) {
+                    d.pref_method = 'app';
+                    d.method_key = 0;
+                }
+
+                $('.loginstep2-' + d.pref_method, a).removeClass('hidden');
+                $('.loginstep2-methods', a).data('is-key', d.method_key ? 1 : 0);
+                if (!d.tfa_recovery) {
+                    $('[data-toggle="2fa-choose-recovery"]', a).closest('.item').addClass('hidden');
+                } else {
+                    $('[data-toggle="2fa-choose-recovery"]', a).closest('.item').removeClass('hidden');
+                }
+                if (!d.method_key || d.pref_method == 'key') {
+                    $('[data-toggle="2fa-choose"][data-method="key"]', a).closest('.item').addClass('hidden');
+                } else {
+                    $('[data-toggle="2fa-choose"][data-method="key"]', a).closest('.item').removeClass('hidden');
+                }
+                if (d.pref_method == 'app') {
+                    $('[data-toggle="2fa-choose"][data-method="app"]', a).closest('.item').addClass('hidden');
+                } else {
+                    $('[data-toggle="2fa-choose"][data-method="app"]', a).closest('.item').removeClass('hidden');
+                }
+
+                $('.loginstep1, .loginstep2, .loginCaptcha', a).toggleClass('hidden');
+```
+Chú ý sau đó cần kiểm tra lại tính năng đăng nhập xong hỏi xác thực 2 bước.  
+
+Tìm `$(function() {` thêm lên trên:
+```js
+// Form xác nhận mật khẩu để làm 1 việc nào quan trọng
+function confirm_pass_precheck(form) {
+    if (trim($('[name="password"]', form).val()) == '') {
+        $('[name="password"]', form).focus();
+        return false;
+    }
+    return true;
+}
+function confirm_pass_validForm(form) {
+    const data = {};
+    data.type = $(form).prop("method");
+    data.url = $(form).prop("action");
+    data.data = $(form).serialize();
+    formErrorHidden(form);
+
+    $(form).find("input,button,select,textarea").prop("disabled", true);
+
+    $.ajax({
+        type: data.type,
+        cache: false,
+        url: data.url,
+        data: data.data,
+        dataType: "json",
+        success: function(res) {
+            formChangeCaptcha(form);
+
+            if ("error" == res.status) {
+                $("input,button,select,textarea", form).prop("disabled", false);
+                $(".tooltip-current", form).removeClass("tooltip-current");
+
+                if (res.input && "" != res.input && $("[name='" + res.input + "']:visible", form).length) {
+                    $(form).find('[name="' + res.input + '"]:visible').each(function() {
+                        $(this).addClass("tooltip-current").attr("data-current-mess", res.mess);
+                        validErrorShow(this);
+                    });
+                    return;
+                }
+
+                $(".nv-info", form).html(res.mess).addClass("error").show();
+                $("html, body").animate({
+                    scrollTop: $(".nv-info", form).offset().top
+                }, 200);
+                return;
+            }
+
+            location.reload();
+        }
+    });
+
+    return false;
+}
+
+```
+
+Bên trong đoạn `$(function() {` thêm ở cuối:
+```js 
+    $('body').on('submit', '[data-toggle=confirm_pass_validForm]', function() {
+        return confirm_pass_validForm(this);
+    });
+
+    $('[data-toggle="validReset2fa"]').on('click', function() {
+        location.reload();
+    });
+
+    // Chọn phương thức xác thực 2 bước khi đăng nhập
+    $('[data-toggle="2fa-choose"]').on('click', function(e) {
+        e.preventDefault();
+        const form = $(this).closest('form');
+        const methods = $('.loginstep2-methods', form);
+        $('[data-toggle="2fa-choose"]', methods).closest('.item').removeClass('hidden');
+        if (!methods.data('is-key')) {
+            $('[data-toggle="2fa-choose"][data-method="key"]', methods).closest('.item').addClass('hidden');
+        }
+        $(this).closest('.item').addClass('hidden');
+
+        const tstepCtn = $('.loginstep2', form);
+        $('[type="text"]', tstepCtn).val('').each(function() {
+            validErrorHidden(this);
+        });
+        $('[name="auth_assertion"]', form).val('');
+        $('[data-toggle="passkey-error"]', form).text('').addClass('hidden');
+        $('.loginstep2-item', tstepCtn).addClass('hidden');
+        $('.loginstep2-' + $(this).data('method'), tstepCtn).removeClass('hidden');
+    });
+
+    // Khôi phục 2FA khi không đăng nhập được
+    $('[data-toggle="2fa-choose-recovery"]').on('click', function(e) {
+        e.preventDefault();
+        const form = $(this).closest('form');
+        $('[name="cant_do_2step"]', form).val('1');
+        form.submit();
+    });
+
+    // Xử lý passkey trên toàn bộ các form đăng nhập
+    $('form[data-toggle="userLogin"]').each(function() {
+        const form = $(this);
+        if (form.data('passkey-initialized') || !nukeviet.WebAuthnSupported) {
+            return;
+        }
+        form.data('passkey-initialized', true);
+
+        const ctn = $('[data-toggle="passkey-ctn"]', form);
+        const link = $('[data-toggle="passkey-link"]', ctn);
+        const btn = $('[data-toggle="passkey-btn"]', ctn);
+        const err = $('[data-toggle="passkey-error"]', ctn);
+        const icon = $('i', btn);
+
+        ctn.removeClass('hidden');
+
+        if (nv_getCookie(nv_cookie_prefix + '_pkey') == 1) {
+            btn.removeClass('hidden');
+        } else {
+            link.removeClass('hidden');
+        }
+
+        link.on('click', function(e) {
+            e.preventDefault();
+            link.addClass('hidden');
+            btn.removeClass('hidden').trigger('click');
+        });
+
+        // Đăng nhập bằng passkey
+        btn.on('click', function(e) {
+            e.preventDefault();
+            if (icon.is('.fa-spinner')) {
+                return;
+            }
+            err.text('').addClass('hidden');
+            icon.removeClass(icon.data('icon')).addClass('fa-spinner fa-pulse');
+            $.ajax({
+                url: ctn.data('auth-url'),
+                type: 'post',
+                data: {
+                    create_challenge: 1
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status != 'ok') {
+                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                        err.text(response.mess || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                        return;
+                    }
+
+                    let requestOptions = JSON.parse(response.requestOptions);
+                    requestOptions.challenge = base64UrlToArrayBuffer(requestOptions.challenge);
+
+                    try {
+                        navigator.credentials.get({
+                            publicKey: requestOptions
+                        }).then(assertion => {
+                            const data = {
+                                auth_assertion: 1,
+                                nv_redirect: $('[name="nv_redirect"]', form).val(),
+                                assertion: JSON.stringify({
+                                    id: assertion.id,
+                                    type: assertion.type,
+                                    rawId: arrayBufferToBase64Url(assertion.rawId),
+                                    response: {
+                                        clientDataJSON: arrayBufferToBase64Url(assertion.response.clientDataJSON),
+                                        authenticatorData: arrayBufferToBase64Url(assertion.response.authenticatorData),
+                                        signature: arrayBufferToBase64Url(assertion.response.signature),
+                                        userHandle: arrayBufferToBase64Url(assertion.response.userHandle),
+                                    }
+                                }),
+                            };
+                            $.ajax({
+                                url: ctn.data('auth-url'),
+                                type: 'POST',
+                                data: data,
+                                dataType: 'json',
+                                success: function (response) {
+                                    if (response.status != 'ok') {
+                                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                                        err.text(response.mess).removeClass('hidden');
+                                        return;
+                                    }
+                                    nv_setCookie(nv_cookie_prefix + '_pkey', 1, 3650, true, 'Strict');
+                                    $(".nv-info", form).html(response.mess + '<span class="load-bar"></span>').removeClass("error").addClass("success").show();
+                                    $(".form-detail", form).hide();
+                                    $("#other_form").hide();
+                                    setTimeout(function() {
+                                        if ("undefined" != typeof response.redirect && "" != response.redirect) {
+                                            window.location.href = response.redirect;
+                                        } else {
+                                            $('#sitemodal').modal('hide');
+                                            location.reload();
+                                        }
+                                    }, 3000);
+                                },
+                                error: function (xhr, status, error) {
+                                    console.log(xhr, status, error);
+                                    icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                                    err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                                }
+                            });
+                        }).catch(error => {
+                            icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                            err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                        });
+                    } catch (error) {
+                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                        err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr, status, error);
+                    icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                    err.text(nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                }
+            });
+        });
+    });
+
+    // Xử lý xác thực 2FA bằng WebAuthn trên tất cả các form đăng nhập
+    $('form[data-toggle="userLogin"]').each(function() {
+        const form = $(this);
+        if (form.data('passkey-verify-initialized') || !nukeviet.WebAuthnSupported) {
+            return;
+        }
+        form.data('passkey-verify-initialized', true);
+
+        const ctn = $('.loginstep2-key', form);
+        const btn = $('[data-toggle="passkey-verify"]', ctn);
+        const err = $('[data-toggle="passkey-error"]', ctn);
+        const icon = $('i', btn);
+
+        btn.on('click', function(e) {
+            e.preventDefault();
+            if (icon.is('.fa-spinner')) {
+                return;
+            }
+            $('[name="auth_assertion"]', form).val('');
+            err.text('').addClass('hidden');
+            icon.removeClass(icon.data('icon')).addClass('fa-spinner fa-pulse');
+
+            const formData = new FormData(form[0]);
+            formData.append('create_challenge', 1);
+
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                dataType: 'json',
+                cache: false,
+                success: function(response) {
+                    if (response.status != 'ok') {
+                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                        err.text(response.mess || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                        return;
+                    }
+
+                    let requestOptions = JSON.parse(response.requestOptions);
+                    requestOptions.challenge = base64UrlToArrayBuffer(requestOptions.challenge);
+                    if (requestOptions.allowCredentials.length > 0) {
+                        requestOptions.allowCredentials = requestOptions.allowCredentials.map(credential => {
+                            credential.id = base64UrlToArrayBuffer(credential.id);
+                            return credential;
+                        });
+                    }
+
+                    try {
+                        navigator.credentials.get({
+                            publicKey: requestOptions
+                        }).then(assertion => {
+                            $('[name="auth_assertion"]', form).val(JSON.stringify({
+                                id: assertion.id,
+                                type: assertion.type,
+                                rawId: arrayBufferToBase64Url(assertion.rawId),
+                                response: {
+                                    clientDataJSON: arrayBufferToBase64Url(assertion.response.clientDataJSON),
+                                    authenticatorData: arrayBufferToBase64Url(assertion.response.authenticatorData),
+                                    signature: arrayBufferToBase64Url(assertion.response.signature),
+                                    userHandle: arrayBufferToBase64Url(assertion.response.userHandle),
+                                }
+                            }));
+                            const formData = new FormData(form[0]);
+                            $.ajax({
+                                url: form.attr('action'),
+                                type: 'POST',
+                                data: formData,
+                                processData: false,
+                                contentType: false,
+                                dataType: 'json',
+                                cache: false,
+                                success: function (response) {
+                                    if (response.status != 'ok') {
+                                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                                        err.text(response.mess).removeClass('hidden');
+                                        return;
+                                    }
+                                    $(".nv-info", form).html(response.mess + '<span class="load-bar"></span>').removeClass("error").addClass("success").show();
+                                    $(".form-detail", form).hide();
+                                    $("#other_form").hide();
+                                    setTimeout(function() {
+                                        if ("undefined" != typeof response.redirect && "" != response.redirect) {
+                                            window.location.href = response.redirect;
+                                        } else {
+                                            $('#sitemodal').modal('hide');
+                                            location.reload();
+                                        }
+                                    }, 3000);
+                                },
+                                error: function (xhr, status, error) {
+                                    console.log(xhr, status, error);
+                                    icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                                    err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                                }
+                            });
+                        }).catch(error => {
+                            icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                            err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                        });
+                    } catch (error) {
+                        icon.removeClass('fa-spinner fa-pulse').addClass(icon.data('icon'));
+                        err.text(nukeviet.i18n.WebAuthnErrors.get[error.name] || nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                    }
+                },
+                error: function (xhr, text, err) {
+                    console.log(xhr, text, err);
+                    err.text(nukeviet.i18n.WebAuthnErrors.unknow).removeClass('hidden');
+                }
+            });
+        });
+    });
+```
+
+Bổ sung tệp themes/default/modules/users/confirm_pass.tpl từ giao diện default sang giao diện của bạn
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/info.tpl thì mở lên thực hiện các cập nhật sau:   
+Tìm
+```html
+<script type="text/javascript" src="{ASSETS_LANG_STATIC_URL}/js/language/jquery.ui.datepicker-{NV_LANG_INTERFACE}.js"></script>
+```
+Thêm xuống dưới
+```html
+<script src="{NV_STATIC_URL}themes/{TEMPLATE_JS}/js/users.passkey.js"></script>
+```
+Tìm
+```html
+                <!-- END: edit_password -->
+```
+Thêm xuống dưới
+```html
+                <!-- BEGIN: edit_passkey -->
+                <li class="{PASSKEY_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/passkey" href="#edit_passkey">{LANG.edit_passkey}</a></li>
+                <!-- END: edit_passkey -->
+```
+Tìm 
+```html 
+        <!-- END: tab_edit_password -->
+```
+Thêm xuống dưới 
+```html 
+        <!-- BEGIN: tab_edit_passkey -->
+        <div id="edit_passkey" class="well-lg tab-pane fade {TAB_PASSKEY_ACTIVE}">
+            <!-- BEGIN: pass_not_confirmed -->
+            {HTML}
+            <!-- END: pass_not_confirmed -->
+            <!-- BEGIN: pass_confirmed -->
+            <form action="{EDITINFO_FORM}/passkey" id="passkey-form" method="post" autocomplete="off" novalidate>
+                <input type="hidden" name="checkss" value="{DATA.checkss}">
+                <!-- BEGIN: no_loginkey -->
+                <div class="panel panel-default">
+                    <div class="panel-body text-center" data-toggle="ctn">
+                        <div class="margin-bottom">
+                            <i class="fa fa-key fa-4x" aria-hidden="true"></i>
+                        </div>
+                        <h2 class="margin-bottom">{LANG.passkey_login_create}</h2>
+                        <p>{LANG.passkey_login_create_body}.</p>
+                        <button class="btn btn-primary hidden" type="button" data-toggle="passkey-add" data-enable-login="1"><i class="fa fa-plus" aria-hidden="true" data-icon="fa-plus"></i> {LANG.passkey_add}</button>
+                        <div class="text-danger hidden" data-toggle="passkey-not-supported">{LANG.passkey_not_supported}</div>
+                        <div class="text-danger margin-top hidden" data-toggle="error"></div>
+                    </div>
+                </div>
+                <!-- END: no_loginkey -->
+                <!-- BEGIN: loginkeys -->
+                <div class="text-danger margin-bottom hidden" data-toggle="passkey-not-supported">{LANG.passkey_not_supported}</div>
+                <p>{LANG.passkey_login_create_body}.</p>
+                <div class="panel panel-default" data-toggle="ctn">
+                    <div class="panel-heading usr-flex-header">
+                        <div class="h3">
+                            <strong>{LANG.passkey_list}</strong>
+                        </div>
+                        <button class="btn btn-primary hidden" type="button" data-toggle="passkey-add" data-enable-login="1"><i class="fa fa-plus" aria-hidden="true" data-icon="fa-plus"></i> {LANG.passkey_add}</button>
+                    </div>
+                    <div class="panel-body text-danger hidden" data-toggle="error"></div>
+                    <ul class="list-group">
+                        <!-- BEGIN: loop -->
+                        <li class="list-group-item">
+                            <div class="usr-flex usr-justify-between usr-gap-2">
+                                <div>
+                                    <strong><i class="fa fa-key" aria-hidden="true"></i> {PUBLICKEY.nickname}</strong> <!-- BEGIN: this_client --><span class="label label-default">{LANG.passkey_seenthis}</span><!-- END: this_client -->
+                                    <div class="margin-top-sm text-muted">
+                                        {LANG.passkey_created_at}: {PUBLICKEY.created_at} |
+                                        {LANG.passkey_last_used_at}: {PUBLICKEY.last_used_at}.
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn btn-sm btn-default" data-toggle="edit" data-id="{PUBLICKEY.id}" data-nickname="{PUBLICKEY.nickname}"><i class="fa fa-pencil" data-icon="fa-pencil" aria-hidden="true"></i> {GLANG.edit}</button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-toggle="del" data-id="{PUBLICKEY.id}"><i class="fa fa-trash" data-icon="fa-trash" aria-hidden="true"></i> {GLANG.delete}</button>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- END: loop -->
+                    </ul>
+                </div>
+                <!-- END: loginkeys -->
+            </form>
+            <!-- START FORFOOTER -->
+            <div class="modal fade" tabindex="-1" role="dialog" data-toggle="md-complete-passkey">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="{GLANG.close}"><span aria-hidden="true">&times;</span></button>
+                            <div class="modal-title h3"><strong>{LANG.passkey_created}</strong></div>
+                        </div>
+                        <div class="modal-body">
+                            {LANG.passkey_created_body}
+                        </div>
+                        <div class="modal-footer">
+                            <div class="text-center">
+                                <button type="button" class="btn btn-success" data-toggle="passkey-reload">{GLANG.complete}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" tabindex="-1" role="dialog" data-toggle="md-edit-passkey">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="{GLANG.close}"><span aria-hidden="true">&times;</span></button>
+                            <div class="modal-title h3"><strong>{LANG.passkey_nickname_edit}</strong></div>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{EDITINFO_FORM}/passkey" id="passkey-form-nickname" method="post" autocomplete="off" novalidate>
+                                <input type="hidden" name="checkss" value="{DATA.checkss}">
+                                <input type="hidden" name="id" value="0">
+                                <div class="form-group">
+                                    <label for="element_nickname" class="control-label">{LANG.passkey_nickname} <span class="text-danger">(*)</span>:</label>
+                                    <input type="text" class="form-control" name="nickname" data-nickname="" id="element_nickname" value="" maxlength="100">
+                                </div>
+                                <div class="text-right">
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-floppy-o" data-icon="fa-floppy-o" aria-hidden="true"></i> {GLANG.save}</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END FORFOOTER -->
+            <!-- END: pass_confirmed -->
+        </div>
+        <!-- END: tab_edit_passkey -->
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/login_form.tpl thì mở lên thực hiện các cập nhật:   
+Tìm  
+```html 
+    <input type="hidden" name="_csrf" value="{CSRF}" />
+```
+Thay thế thành 
+```html 
+    <input type="hidden" name="_csrf" value="{CSRF}">
+    <input type="hidden" name="cant_do_2step" value="0">
+    <!-- BEGIN: header --><input name="nv_header" value="{NV_HEADER}" type="hidden"><!-- END: header -->
+    <!-- BEGIN: redirect --><input name="nv_redirect" value="{REDIRECT}" type="hidden"><!-- END: redirect -->
+```
+
+Tìm và thay thế toàn bộ đoạn code từ `<div class="form-group loginstep1">` đến bên trên `<!-- BEGIN: allowuserreg2_form -->` thành 
+```html
+        <div class="loginstep1">
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-group-addon"><em class="fa fa-user fa-lg"></em></span>
+                    <input type="text" class="required form-control" placeholder="{GLANG.username_email}" value="" name="nv_login" maxlength="100" data-pattern="/^(.){1,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.username_empty}">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-group-addon"><em class="fa fa-key fa-lg fa-fix"></em></span>
+                    <input type="password" autocomplete="off" class="required form-control" placeholder="{GLANG.password}" value="" name="nv_password" maxlength="100" data-pattern="/^(.){3,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.password_empty}">
+                </div>
+            </div>
+            <div class="text-center margin-bottom-lg">
+                <input type="button" value="{GLANG.reset}" class="btn btn-default" data-toggle="validReset" />
+                <button class="bsubmit btn btn-primary" type="submit">{GLANG.loginsubmit}</button>
+            </div>
+            <div class="text-center margin-bottom-lg hidden" data-toggle="passkey-ctn" data-auth-url="{PASSKEY_AUTH}">
+                <button class="btn btn-default btn-block hidden" type="button" data-toggle="passkey-btn"><i class="fa fa-key" data-icon="fa-key" aria-hidden="true"></i> {GLANG.passkey_login}</button>
+                <a class="hidden" href="#" data-toggle="passkey-link">{GLANG.passkey_login}</a>
+                <div class="text-danger margin-top-sm hidden" data-toggle="passkey-error"></div>
+            </div>
+        </div>
+        <div class="loginstep2 hidden">
+            <div class="loginstep2-item loginstep2-app hidden">
+                <div class="form-group">
+                    <label class="margin-bottom">{GLANG.2teplogin_totppin_label}</label>
+                    <div class="input-group margin-bottom">
+                        <span class="input-group-addon"><em class="fa fa-key fa-lg fa-fix"></em></span>
+                        <input type="text" class="required form-control" placeholder="{GLANG.2teplogin_totppin_placeholder}" value="" name="nv_totppin" maxlength="6" data-pattern="/^(.){6,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.2teplogin_totppin_placeholder}">
+                    </div>
+                </div>
+                <div class="text-center margin-bottom-lg">
+                    <button type="button" class="btn btn-default" data-toggle="validReset2fa">{GLANG.reset}</button>
+                    <button class="bsubmit btn btn-primary" type="submit">{GLANG.verify}</button>
+                </div>
+            </div>
+            <div class="loginstep2-item loginstep2-code hidden">
+                <div class="form-group">
+                    <label class="margin-bottom">{GLANG.2teplogin_code_label}</label>
+                    <div class="input-group margin-bottom">
+                        <span class="input-group-addon"><em class="fa fa-key fa-lg fa-fix"></em></span>
+                        <input type="text" class="required form-control" placeholder="{GLANG.2teplogin_code_placeholder}" value="" name="nv_backupcodepin" maxlength="8" data-pattern="/^(.){8,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.2teplogin_code_placeholder}">
+                    </div>
+                </div>
+                <div class="text-center margin-bottom-lg">
+                    <button type="button" class="btn btn-default" data-toggle="validReset2fa">{GLANG.reset}</button>
+                    <button class="bsubmit btn btn-primary" type="submit">{GLANG.verify}</button>
+                </div>
+            </div>
+            <div class="loginstep2-item loginstep2-key hidden">
+                <div class="margin-bottom-lg">
+                    <div class="margin-bottom-sm">{GLANG.2fa_method_key2}</div>
+                    <div class="text-danger hidden margin-bottom-sm" data-toggle="passkey-error"></div>
+                    <button class="btn btn-block btn-success" type="button" data-toggle="passkey-verify"><i class="fa fa-key" data-icon="fa-key" aria-hidden="true"></i> {GLANG.2fa_method_key1}</button>
+                </div>
+                <input type="hidden" name="auth_assertion" value="">
+            </div>
+            <div class="loginstep2-methods methods" data-is-key="0">
+                <div class="margin-bottom-sm">
+                    <strong>{GLANG.2fa_problems}:</strong>
+                </div>
+                <ul class="list-default">
+                    <li class="item"><a href="#" data-toggle="2fa-choose" data-method="key">{GLANG.2fa_method_key}</a></li>
+                    <li class="item"><a href="#" data-toggle="2fa-choose" data-method="app">{GLANG.2fa_method_app}</a></li>
+                    <li class="item"><a href="#" data-toggle="2fa-choose" data-method="code">{GLANG.2fa_method_code}</a></li>
+                    <li class="item"><a href="#" data-toggle="2fa-choose-recovery">{GLANG.2fa_recovery}</a></li>
+                </ul>
+            </div>
+        </div>
 ```
 
 ## 11/01/2025 thêm chức năng yêu cầu đổi email
