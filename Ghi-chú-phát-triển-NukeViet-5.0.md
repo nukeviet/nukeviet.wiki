@@ -1,5 +1,13 @@
 ## Phát triển 5.0.00
 
+## 29/01/2025 đổi link passkey từ mload sang login function 
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì tìm xóa:
+```php
+    $xtpl->assign('PASSKEY_AUTH', mload_url_generate($module_name, 'login'));
+```
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/99a1553bd973eb287b08e795f767c4d0844b5dbc#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39)   
+Nếu giao diện của bạn có themes/ten-theme/modules/users/login_form.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/99a1553bd973eb287b08e795f767c4d0844b5dbc#diff-2982343cc8b9e2c84fc1503a6d6ded0cd81dfb0d892218fd7460c74a419aac4c)
+
 ## 28/01/2025 tích hợp passkey
 ```sql
 CREATE TABLE IF NOT EXISTS nv5_users_passkey (
