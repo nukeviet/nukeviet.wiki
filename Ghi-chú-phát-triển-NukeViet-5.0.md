@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 12/02/2025 cải tiến đăng nhập
+- Nếu giao diện của bạn có themes/ten-theme/modules/users/block.login.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/67c203c0fad1bdcc65bd204b6d3e4ead5d0e1dd5#diff-69c738b23a5c94899364995a4256953699422ddecb046a378cfd7c6013f20bee)
+- Nếu giao diện của bạn có themes/ten-theme/modules/users/block.user_button.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/67c203c0fad1bdcc65bd204b6d3e4ead5d0e1dd5#diff-7480aad99738afc7ff257f438024b4868bd20db54baeea1130a875d9e2bafb47)
+
 ## 29/01/2025 đổi link passkey từ mload sang login function 
 Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì tìm xóa:
 ```php
