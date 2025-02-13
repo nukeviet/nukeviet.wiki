@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 13/02/2025 cập nhật nút đăng nhập user button
+- Nếu giao diện của bạn có themes/ten-theme/modules/users/block.user_button.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/3dbe227c9960edcdc0d40ff817ed1da559b86e07#diff-7480aad99738afc7ff257f438024b4868bd20db54baeea1130a875d9e2bafb47)
+
 ## 13/02/2025 cập nhật tính năng đăng nhập OpenID
 - Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f41b3d0249bddfc0147bed3c98957fef6e06dbeb#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959)
 - Nếu giao diện của bạn có themes/ten-theme/modules/users/openid_callback.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f41b3d0249bddfc0147bed3c98957fef6e06dbeb#diff-ab18fc50c10f1836945c239cb161f38f5a82ba2fbeb692ff56edc8d90215a1c7)
