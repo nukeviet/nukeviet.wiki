@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 13/02/2025 cập nhật tính năng đăng nhập OpenID
+- Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f41b3d0249bddfc0147bed3c98957fef6e06dbeb#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959)
+- Nếu giao diện của bạn có themes/ten-theme/modules/users/openid_callback.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f41b3d0249bddfc0147bed3c98957fef6e06dbeb#diff-ab18fc50c10f1836945c239cb161f38f5a82ba2fbeb692ff56edc8d90215a1c7)
+- Cập nhật themes/ten-theme/layout/footer_only.tpl như [ở đây](https://github.com/nukeviet/nukeviet/commit/f41b3d0249bddfc0147bed3c98957fef6e06dbeb#diff-e7d6c7961e834b27d9823be2f26f3c16f67f2e2fd1d9007040a1405a238d1a9b)
+
 ## 12/02/2025 cải tiến đăng nhập
 - Nếu giao diện của bạn có themes/ten-theme/modules/users/block.login.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/67c203c0fad1bdcc65bd204b6d3e4ead5d0e1dd5#diff-69c738b23a5c94899364995a4256953699422ddecb046a378cfd7c6013f20bee)
 - Nếu giao diện của bạn có themes/ten-theme/modules/users/block.user_button.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/67c203c0fad1bdcc65bd204b6d3e4ead5d0e1dd5#diff-7480aad99738afc7ff257f438024b4868bd20db54baeea1130a875d9e2bafb47)
