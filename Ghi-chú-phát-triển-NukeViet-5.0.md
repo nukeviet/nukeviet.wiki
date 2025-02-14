@@ -1,5 +1,13 @@
 ## Phát triển 5.0.00
 
+## 14/02/2025 thêm cấu hình tiêu đề cho các block
+```sql
+ALTER TABLE `nv5_vi_blocks_groups` ADD `heading` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Thẻ heading mong muốn' AFTER `template`;
+```
+
+Cập nhật giao diện themes/ten-theme/theme.php như [ở đây](https://github.com/nukeviet/nukeviet/commit/008a93b66fdc58a42e1b6bb5746d4052c5129f3c#diff-8c3298ef09d2a43b81f55a1714532a6896feafec7e29b029691dbc4e2dc4827e)
+
+
 ## 13/02/2025 cập nhật nút đăng nhập user button
 - Nếu giao diện của bạn có themes/ten-theme/modules/users/block.user_button.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/3dbe227c9960edcdc0d40ff817ed1da559b86e07#diff-7480aad99738afc7ff257f438024b4868bd20db54baeea1130a875d9e2bafb47)
 
