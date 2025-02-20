@@ -1,5 +1,112 @@
 ## Phát triển 5.0.00
 
+## 20/02/2025 Thêm CloudFlare Turnstile
+```sql
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'turnstile_sitekey', ''), ('sys', 'global', 'turnstile_secretkey', '');
+```
+
+- Vào cấu hình > thiết lập an ninh > CSP thêm vào mục script-src: `*.cloudflare.com`
+- Vào cấu hình > thiết lập an ninh > PP thêm vào mục picture-in-picture: `https://challenges.cloudflare.com`
+
+Danh sách các tệp cần cập nhật ở giao diện:
+- themes/ten-theme/js/voting.js
+- themes/ten-theme/modules/banners/addads.tpl
+- themes/ten-theme/modules/comment/main.tpl
+- themes/ten-theme/modules/contact/form.tpl
+- themes/ten-theme/modules/news/content.tpl
+- themes/ten-theme/modules/news/report.tpl
+- themes/ten-theme/modules/news/sendmail.tpl
+- themes/ten-theme/modules/users/confirm_pass.tpl
+- themes/ten-theme/modules/users/login_form.tpl
+- themes/ten-theme/modules/users/lostactivelink.tpl
+- themes/ten-theme/modules/users/lostpass_form.tpl
+- themes/ten-theme/modules/users/register_form.tpl
+- themes/ten-theme/modules/voting/global.voting.tpl
+- themes/ten-theme/modules/voting/main.tpl
+Các cập nhật sửa như [ở đây](https://github.com/nukeviet/nukeviet/commit/a7c5e5ff389beb71d8bd5145ec592fdfc3359777#diff-ec755646bdb42a3e89d55808ab078654ff7bd198e4a3a79160e965df891ca1e3)
+
+Đọc hướng dẫn chung dưới đây:
+
+### Cập nhật code module: 
+- Tìm đoạn code sau:
+```php
+if ($module_captcha == 'recaptcha') {
+    $post['captcha'] = $nv_Request->get_title('g-recaptcha-response', 'post', '');
+} elseif ($module_captcha == 'captcha') {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
+    $post['captcha'] = $nv_Request->get_title('captcha', 'post', '');
+```
+bổ sung thêm điều kiện
+```php
+elseif ($module_captcha == 'turnstile') {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng Turnstile
+    $post['captcha'] = $nv_Request->get_title('cf-turnstile-response', 'post', '');
+}
+```
+- Tìm dòng code sau (nếu có)
+```php
+$captcha_type = (empty($module_config['comment']['captcha_type']) or in_array($module_config['comment']['captcha_type'], ['captcha', 'recaptcha'], true)) ? $module_config['comment']['captcha_type'] : 'captcha';
+```
+sửa thành (thêm `turnstile` vào array kiểm tra kiểu catpcha
+```php
+$captcha_type = (empty($module_config['comment']['captcha_type']) or in_array($module_config['comment']['captcha_type'], ['captcha', 'recaptcha', 'turnstile'], true)) ? $module_config['comment']['captcha_type'] : 'captcha';
+```
+### Sửa theme (đối với Xtemplate)
+- Tìm trong file `.tpl` dòng sau
+```html
+<form action= ... <!-- BEGIN: captcha --> data-captcha="nv_seccode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+bổ sung thêm `<!-- BEGIN: turnstile --> data-turnstile="1"<!-- END: turnstile -->` vào sau `<!-- END: recaptcha3 -->`
+```html
+<form action= ... <!-- BEGIN: captcha --> data-captcha="nv_seccode"<!-- END: captcha --><!-- BEGIN: recaptcha --> data-recaptcha2="1"<!-- END: recaptcha --><!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 --><!-- BEGIN: turnstile --> data-turnstile="1"<!-- END: turnstile -->>
+```
+- Đối với phần xử lý theme php, tìm đoạn code sau
+```php
+if ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 3) {
+    // Nếu dùng reCaptcha v3
+    $xtpl->parse('main.recaptcha3');
+} elseif ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 2) {
+    // Nếu dùng reCaptcha v2
+    $xtpl->assign('RECAPTCHA_ELEMENT', 'recaptcha' . nv_genpass(8));
+    $xtpl->parse('main.recaptcha.default');
+    $xtpl->parse('main.recaptcha');
+} elseif ($module_captcha == 'captcha') {
+    $xtpl->assign('N_CAPTCHA', $nv_Lang->getGlobal('securitycode'));
+    $xtpl->parse('main.captcha');
+}
+```
+Bổ sung thêm điều kiện
+```php
+elseif ($module_captcha == 'turnstile') {
+    $xtpl->parse('main.turnstile');
+}
+``` 
+### Sửa theme (đối với Smarty)
+- Tìm trong file `.tpl` dòng sau
+```smarty
+<form action= ... {if $CAPTCHA == 'captcha'} data-captcha="captcha"{elseif $CAPTCHA == 'recaptcha'} data-recaptcha2="1"{elseif $CAPTCHA == 'recaptcha3'} data-recaptcha3="1"{/if}>
+```
+Bổ sung thêm điều kiện vào cuối
+```smarty
+{elseif $CAPTCHA == 'turnstile'} data-turnstile="1"
+```
+- Phần xử lý theme php, tìm đoạn sau
+```php
+$captcha = '';
+if ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 3) {
+    $captcha = 'recaptcha3';
+} elseif ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 2) {
+    $captcha = 'recaptcha';
+} elseif ($module_captcha == 'captcha') {
+    $captcha = 'captcha';
+}
+```
+bổ sung thêm điều kiện
+```php
+} elseif ($module_captcha == 'turnstile') {
+    $captcha = 'turnstile';
+```
+
 ## 14/02/2025 thêm cấu hình tiêu đề cho các block
 ```sql
 ALTER TABLE `nv5_vi_blocks_groups` ADD `heading` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Thẻ heading mong muốn' AFTER `template`;
