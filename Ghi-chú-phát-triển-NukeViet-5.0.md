@@ -19,6 +19,9 @@ Nếu giao diện của bạn không muốn tùy chỉnh riêng hàm modalShow m
         </div>
     </div>
 ```
+- Ghi đè các biến css để có màu sắc các thành phần core tương thích với giao diện của bạn như [ở đây](https://github.com/nukeviet/nukeviet/commit/add4536537bc233e12c898fd258909eb54e129f6). Danh sách các biến có thể ghi đè hãy đọc tại:
+    - https://github.com/nukeviet/nukeviet/blob/add4536537bc233e12c898fd258909eb54e129f6/scss/core/_root.scss
+    - https://github.com/nukeviet/nukeviet/blob/add4536537bc233e12c898fd258909eb54e129f6/scss/core/_forms.scss#L75-L88
 
 **Các phần khác**
 - Trong themes/ten-theme/layout/footer_only.tpl tìm và xóa đoạn 
