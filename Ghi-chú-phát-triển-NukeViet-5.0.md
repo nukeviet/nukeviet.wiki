@@ -132,7 +132,7 @@ Thành
 }
 ```
 
-    - Bổ sung nếu chưa có đoạn như này hoặc font-size cho thẻ html 
+  - Bổ sung nếu chưa có đoạn như này hoặc font-size cho thẻ html 
     
 ```css  
 html {
