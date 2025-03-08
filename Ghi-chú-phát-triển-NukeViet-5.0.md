@@ -1,5 +1,156 @@
 ## Phát triển 5.0.00
 
+## 07/03/2025 Đưa modalShow về core
+**modalShow**  
+Nếu giao diện của bạn muốn tùy chỉnh riêng hàm modalShow thì: Chép hai hàm `modalShow` và `modalShowByObj` từ assets/js/site.js sang js của giao diện của bạn, thường trong themes/ten-theme/js/main.js. Lưu ý chép ở site.js trước thời điểm lấy code mới về.
+
+Nếu giao diện của bạn không muốn tùy chỉnh riêng hàm modalShow mà dùng của hệ thống thì:   
+- Trong themes/ten-theme/layout/footer_extended.tpl tìm và xóa đoạn
+```html
+    <!-- SiteModal Required!!! -->
+    <div id="sitemodal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <i class="fa fa-spinner fa-spin"></i>
+                </div>
+                <button type="button" class="close" data-dismiss="modal"><span class="fa fa-times"></span></button>
+            </div>
+        </div>
+    </div>
+```
+
+**Các phần khác**
+- Trong themes/ten-theme/layout/footer_only.tpl tìm và xóa đoạn 
+```html
+        <!-- Captcha-Modal Required!!! -->
+        <div id="modal-img-captcha" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <div class="modal-title">{LANG.securitycode1}</div>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div class="margin-bottom">
+                            <img class="captchaImg mr-1" src="{ASSETS_STATIC_URL}/images/pix.svg" width="{NV_GFX_WIDTH}" height="{NV_GFX_HEIGHT}" alt="" title="" /><span class="pointer" data-toggle="change_captcha" data-obj="#modal-captcha-value" title="{LANG.captcharefresh}"><em class="fa fa-refresh"></em></span>
+                        </div>
+                        <div class="margin-bottom">
+                            <div>
+                                <p>{LANG.securitycode}</p>
+                                <p><input type="text" id="modal-captcha-value" value="" class="form-control display-inline-block required" maxlength="{NV_GFX_NUM}" style="width:200px" data-toggle="enterToEvent" data-obj="#modal-captcha-button" data-obj-event="click"/></p>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <p><button type="button" id="modal-captcha-button" class="btn btn-primary">{LANG.confirm}</button></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+```
+- Mở themes/ten-theme/js/main.js thêm vào cuối:  
+```js
+// Fix bootstrap multiple modal
+$(document).on({
+    'show.bs.modal': function() {
+        var zIndex = 1040 + (10 * $('.modal:visible').length);
+        $(this).css('z-index', zIndex);
+        setTimeout(function() {
+            $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack');
+        }, 0);
+    },
+    'hidden.bs.modal': function() {
+        if ($('.modal:visible').length > 0) {
+            setTimeout(function() {
+                $(document.body).addClass('modal-open');
+            }, 0);
+        }
+    }
+}, '.modal');
+```
+- Mở themes/ten-theme/js/contact.js nếu có tìm 
+```js
+                if (!($(event.target).closest("#contactButton").length || $(event.target).closest(".modal").length)) {
+```
+Sửa thành 
+```js 
+                if (!($(event.target).closest("#contactButton").length || $(event.target).closest(".modal").length || $(event.target).closest(".cr-md").length || $(event.target).closest(".cr-cap").length)) {
+```
+- Tìm trong themes/ten-theme/js/main.js sửa 
+```js
+    $(document).on('click', function(event) {
+        if (tip_active && !($(event.target).closest("[data-toggle=tip]", this).length || $(event.target).closest("#tip", this).length || $(event.target).closest(".modal").length)) {
+            tipHide()
+        } else if (ftip_active && !($(event.target).closest("[data-toggle=ftip]", this).length || $(event.target).closest("#ftip", this).length || $(event.target).closest(".modal").length)) {
+            ftipHide()
+        }
+    });
+```
+Thành  
+```js
+    $(document).on('click', function(event) {
+        if (tip_active && !(
+            $(event.target).closest("[data-toggle=tip]", this).length ||
+            $(event.target).closest("#tip", this).length ||
+            $(event.target).closest(".modal").length ||
+            $(event.target).closest(".cr-md").length ||
+            $(event.target).closest(".cr-cap").length
+        )) {
+            tipHide();
+        } else if (ftip_active && !(
+            $(event.target).closest("[data-toggle=ftip]", this).length ||
+            $(event.target).closest("#ftip", this).length ||
+            $(event.target).closest(".modal").length ||
+            $(event.target).closest(".cr-md").length ||
+            $(event.target).closest(".cr-cap").length
+        )) {
+            ftipHide();
+        }
+    });
+```
+- Tìm trong css themes/ten-theme/css/style.css: 
+    - Xóa các đoạn css bắt đầu bằng `#sitemodal`
+    - Xóa đoạn 
+```css
+.nv-recaptcha-default {
+    margin: 0 auto;
+    width: 304px;
+    height: 78px;
+}
+
+.nv-recaptcha-compact {
+    margin: 0 auto;
+    width: 164px;
+    height: 144px;
+}
+
+.grecaptcha-badge {
+    visibility: hidden;
+}
+```
+    - Bổ sung nếu chưa có đoạn như này hoặc font-size cho thẻ html 
+```css  
+html {
+    font-size: 16px;
+}
+```
+- Nếu giao diện có themes/ten-theme/js/two-step-verification.js thì mở lên tìm xóa đoạn
+```js 
+    // View backupcode
+    $('[data-toggle="viewcode"]').click(function(e) {
+        e.preventDefault();
+        modalShowByObj($(this).attr('href'));
+    });
+```
+- Nếu giao diện của bạn có themes/ten-theme/system/admin_toolbar.tpl thì mở lên tìm 
+```css 
+    z-index: 10000;
+```
+Sửa thành
+```css 
+    z-index: 1055;
+```
+
 ## 20/02/2025 Thêm CloudFlare Turnstile
 ```sql
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'turnstile_sitekey', ''), ('sys', 'global', 'turnstile_secretkey', '');
