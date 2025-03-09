@@ -1,8 +1,68 @@
 ## Phát triển 5.0.00
 
+## 09/03/2025 Tối ưu phần modal site
+Nếu giao diện của bạn có themes/ten-theme/modules/users/getuserid.tpl mở lên tìm:
+```html 
+                    $('#sitemodal').modal('hide');
+                    window.location.href = window.location.href;
+```
+Sửa thành 
+```html
+                    modalHide();
+                    location.reload();
+```
+
+Nếu giao diện của bạn có themes/default/js/users.js mở lên tìm hàm `usageTermsShow` trong đó tìm đoạn 
+```js 
+            if ($('#sitemodal').length) {
+                if (!$('#sitemodalTerm').length) {
+                    $('body').append('<div id="sitemodalTerm" class="modal fade" role="dialog">' + $('#sitemodal').html() + '</div>')
+                }
+                "" != t && 'undefined' != typeof t && $("#sitemodalTerm .modal-content").prepend('<div class="modal-header"><h2 class="modal-title">' + t + '</h2></div>');
+                $("#sitemodalTerm").find(".modal-title").html(t);
+                $("#sitemodalTerm").find(".modal-body").html(e);
+                $('#sitemodalTerm').on('hidden.bs.modal', function() {
+                    $("#sitemodalTerm .modal-content").find(".modal-header").remove()
+                });
+                $("#sitemodalTerm").modal({
+                    backdrop: "static"
+                })
+            } else {
+                alert(strip_tags(e))
+            }
+```
+Sửa lại thành 
+```js 
+            if (!$('#sitemodalTerm').length) {
+                $('body').append(`<div id="sitemodalTerm" class="modal fade" role="dialog">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="${nukeviet.i18n.close}"><span aria-hidden="true">&times;</span></button>
+                                <div class="modal-title h2"></div>
+                            </div>
+                            <div class="modal-body"></div>
+                        </div>
+                    </div>
+                </div>`);
+            }
+            $("#sitemodalTerm").find(".modal-title").html(`<strong>${t}</strong>`);
+            $("#sitemodalTerm").find(".modal-body").html(e);
+            $("#sitemodalTerm").modal({
+                backdrop: "static"
+            });
+```
+
 ## 07/03/2025 Đưa modalShow về core
 **modalShow**  
-Nếu giao diện của bạn muốn tùy chỉnh riêng hàm modalShow thì: Chép hai hàm `modalShow` và `modalShowByObj` từ assets/js/site.js sang js của giao diện của bạn, thường trong themes/ten-theme/js/main.js. Lưu ý chép ở site.js trước thời điểm lấy code mới về.
+Nếu giao diện của bạn muốn tùy chỉnh riêng hàm modalShow thì: 
+- Chép hai hàm `modalShow` và `modalShowByObj` từ assets/js/site.js sang js của giao diện của bạn, thường trong themes/ten-theme/js/main.js. Lưu ý chép ở site.js trước thời điểm lấy code mới về.
+- Mở themes/ten-theme/js/main.js thêm vào
+```js
+function modalHide() {
+    $('#sitemodal').modal('hide');
+}
+```
 
 Nếu giao diện của bạn không muốn tùy chỉnh riêng hàm modalShow mà dùng của hệ thống thì:   
 - Trong themes/ten-theme/layout/footer_extended.tpl tìm và xóa đoạn
