@@ -216,6 +216,72 @@ Sửa thành
     z-index: 1055;
 ```
 
+**Phần tùy chọn**  
+Có thể tùy chỉnh giao diện các thành phần core modal, modal captcha, button thông qua các biến css như sau:
+```css 
+:root {
+    --cr-md-zindex: 1057;
+    --cr-md-zindex-backdrop: 1056;
+    --cr-md-backdrop-bg: #000;
+    --cr-md-backdrop-opacity: 0.5;
+    --cr-md-md-width: 500px;
+    --cr-md-content-border-radius: 0.375rem;
+    --cr-md-content-border-color: rgba(255, 255, 255, 0.15);
+    --cr-md-content-inner-border-radius: calc(0.375rem - 1px);
+    --cr-md-header-font-size: 1.25rem;
+    --cr-md-header-font-weight: 500;
+    --cr-cap-zindex: 9901;
+    --cr-cap-zindex-backdrop: 9900;
+    --cr-cap-backdrop-bg: #000;
+    --cr-cap-backdrop-opacity: 0.5;
+    --cr-cap-md-width: 500px;
+    --cr-cap-content-border-radius: 0.375rem;
+    --cr-cap-content-border-color: rgba(255, 255, 255, 0.15);
+    --cr-cap-content-inner-border-radius: calc(0.375rem - 1px);
+    --cr-cap-header-font-size: 1.25rem;
+    --cr-cap-header-font-weight: 500;
+    --cr-btn-close-color: #000;
+    --cr-btn-close-bg: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e);
+    --cr-btn-close-opacity: 0.5;
+    --cr-btn-close-hover-opacity: 0.75;
+    --cr-btn-close-focus-opacity: 1;
+    --cr-btn-close-disabled-opacity: 0.25;
+    --cr-btn-close-white-filter: invert(1) grayscale(100%) brightness(200%);
+    --cr-input-border-radius: 0.375rem;
+    --cr-input-focus-border-color: #86b7fe;
+    --cr-btn-padding-y: 0.375rem;
+    --cr-btn-padding-x: 0.75rem;
+    --cr-btn-line-height: 1.5;
+    --cr-btn-border-radius: 0.375rem;
+    --cr-danger: #dc3545;
+}
+
+:root, [data-bs-theme=light], [data-theme=light] {
+    --cr-md-content-bg: #fff;
+    --cr-cap-content-bg: #fff;
+    --cr-input-bg: #fff;
+    --cr-input-focus-bg: #fff;
+    --cr-border-color: #dee2e6;
+}
+
+.cr-btn-primary {
+    --cr-btn-color: #fff;
+    --cr-btn-bg: #0d6efd;
+    --cr-btn-border-color: #0d6efd;
+    --cr-btn-hover-color: #fff;
+    --cr-btn-hover-bg: #0b5ed7;
+    --cr-btn-hover-border-color: #0a58ca;
+    --cr-btn-active-color: #fff;
+    --cr-btn-active-bg: #0a58ca;
+    --cr-btn-active-border-color: #0a53be;
+    --cr-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --cr-btn-disabled-color: #fff;
+    --cr-btn-disabled-bg: #0d6efd;
+    --cr-btn-disabled-border-color: #0d6efd;
+    --cr-btn-disabled-opacity: 0.65;
+}
+```
+
 ## 20/02/2025 Thêm CloudFlare Turnstile
 ```sql
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'turnstile_sitekey', ''), ('sys', 'global', 'turnstile_secretkey', '');
