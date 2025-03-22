@@ -1,5 +1,15 @@
 ## Phát triển 5.0.00
 
+## 22/03/2025 Sửa event không hoạt động trên Cloudflare
+Tìm toàn bộ trong giao diện của bạn từ khóa `"unload"` và `'unload'`, với những kết quả tìm thấy kiểm tra nếu nó là của lệnh
+```js 
+$(window).on("unload", function() {
+```
+Thì sửa lại thành 
+```js 
+$(window).on("beforeunload", function() {
+```
+
 ## 09/03/2025 Tối ưu phần modal site
 Nếu giao diện của bạn có themes/ten-theme/modules/users/getuserid.tpl mở lên tìm:
 ```html 
