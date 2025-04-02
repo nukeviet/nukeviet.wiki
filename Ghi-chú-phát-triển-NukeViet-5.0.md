@@ -1,5 +1,138 @@
 ## Phát triển 5.0.00
 
+## 02/04/2025 Sửa tính năng block phụ của news 
+```sql
+CREATE TABLE nv5_vi_modblocks (
+  module_name varchar(50) NOT NULL COMMENT 'Tên module',
+  tag varchar(100) NOT NULL COMMENT 'Tag của khối block',
+  ini_tag varchar(160) NOT NULL COMMENT 'Tag tương đương trong config ini',
+  title varchar(250) NOT NULL DEFAULT '' COMMENT 'Tên gọi nếu có',
+  UNIQUE KEY modblock (module_name, tag),
+  KEY module_name (module_name),
+  KEY tag (tag)
+) ENGINE=InnoDB COMMENT 'Vị trí block tùy chỉnh theo từng module';
+```
+Chú ý đa ngôn ngữ thì thêm trên các ngôn ngữ khác nữa.
+
+Chạy SQL sau để cập nhật dữ liệu. Yêu cầu MySQL >= 8.0 hoặc MariaDB >= 10.0.5:
+```sql
+UPDATE nv5_vi_blocks_groups
+SET position = CONCAT(
+    '[CUSTOM_',
+    REGEXP_REPLACE(
+        SUBSTRING_INDEX(SUBSTRING_INDEX(position, '[', -1), ']', 1),
+        '^([^-]+)-([^_]+)_BOTTOMCAT_', 
+        '\\1_\\2_BCAT'
+    ),
+    ']'
+)
+WHERE position REGEXP '_BOTTOMCAT_';
+
+UPDATE nv5_vi_blocks_groups
+SET position = CONCAT(
+    '[CUSTOM_',
+    REGEXP_REPLACE(
+        SUBSTRING_INDEX(SUBSTRING_INDEX(position, '[', -1), ']', 1),
+        '^([^-]+)-([^_]+)_TOPCAT_', 
+        '\\1_\\2_TCAT'
+    ),
+    ']'
+)
+WHERE position REGEXP '_TOPCAT_';
+```
+Chú ý đa ngôn ngữ thì chạy trên các ngôn ngữ khác nữa.    
+Sau khi chạy xong vào dọn dẹp hệ thống để xóa cache.
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì mở lên tìm trong hàm viewsubcat_main
+```php 
+            $_block_topcat_by_id = '[' . strtoupper($module_name) . '_TOPCAT_' . $array_row_i['catid'] . ']';
+            if (in_array('1', $array_row_i['ad_block_cat'], true)) {
+                if (!nv_check_block_topcat_news($array_row_i['catid'])) {
+                    nv_add_block_topcat_news($array_row_i['catid']);
+                }
+                $xtpl->assign('BLOCK_TOPCAT', $_block_topcat_by_id);
+                $xtpl->parse('main.listcat.block_topcat');
+            } else {
+                if (nv_check_block_topcat_news($array_row_i['catid'])) {
+                    nv_remove_block_topcat_news($array_row_i['catid']);
+                }
+            }
+
+            $_block_bottomcat_by_id = '[' . strtoupper($module_name) . '_BOTTOMCAT_' . $array_row_i['catid'] . ']';
+            if (in_array('2', $array_row_i['ad_block_cat'], true)) {
+                if (!nv_check_block_block_botcat_news($array_row_i['catid'])) {
+                    nv_add_block_botcat_news($array_row_i['catid']);
+                }
+                $xtpl->assign('BLOCK_BOTTOMCAT', $_block_bottomcat_by_id);
+                $xtpl->parse('main.listcat.block_bottomcat');
+            } else {
+                if (nv_check_block_block_botcat_news($array_row_i['catid'])) {
+                    nv_remove_block_botcat_news($array_row_i['catid']);
+                }
+            }
+```
+Sửa thành
+```php
+            if (in_array('1', $array_row_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_TOPCAT', nv_tag2pos_block(nv_get_blcat_tag($array_row_i['catid'], 1)));
+                $xtpl->parse('main.listcat.block_topcat');
+            }
+            if (in_array('2', $array_row_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_BOTTOMCAT', nv_tag2pos_block(nv_get_blcat_tag($array_row_i['catid'], 2)));
+                $xtpl->parse('main.listcat.block_bottomcat');
+            }
+```
+Tìm trong hàm viewcat_two_column
+```php
+            // Block Top
+            $array_catpage_i['ad_block_cat'] = isset($array_catpage_i['ad_block_cat']) ? explode(',', $array_catpage_i['ad_block_cat']) : [];
+            if (($a + 1) % 2) {
+                $_block_topcat_by_id = '[' . strtoupper($module_name) . '_TOPCAT_' . $array_catpage_i['catid'] . ']';
+                if (in_array('1', $array_catpage_i['ad_block_cat'], true)) {
+                    if (!nv_check_block_topcat_news($array_catpage_i['catid'])) {
+                        nv_add_block_topcat_news($array_catpage_i['catid']);
+                    }
+                    $xtpl->assign('BLOCK_TOPCAT', $_block_topcat_by_id);
+                    $xtpl->parse('main.loopcat.block_topcat');
+                } else {
+                    if (nv_check_block_topcat_news($array_catpage_i['catid'])) {
+                        nv_remove_block_topcat_news($array_catpage_i['catid']);
+                    }
+                }
+            }
+
+            // Block Bottom
+            if ($a % 2) {
+                $_block_bottomcat_by_id = '[' . strtoupper($module_name) . '_BOTTOMCAT_' . $array_catpage_i['catid'] . ']';
+                if (in_array('2', $array_catpage_i['ad_block_cat'], true)) {
+                    if (!nv_check_block_block_botcat_news($array_catpage_i['catid'])) {
+                        nv_add_block_botcat_news($array_catpage_i['catid']);
+                    }
+                    $xtpl->assign('BLOCK_BOTTOMCAT', $_block_bottomcat_by_id);
+                    $xtpl->parse('main.loopcat.block_bottomcat');
+                } else {
+                    if (nv_check_block_block_botcat_news($array_catpage_i['catid'])) {
+                        nv_remove_block_botcat_news($array_catpage_i['catid']);
+                    }
+                }
+            }
+```
+Sửa thành
+```php
+            // Block Top
+            $array_catpage_i['ad_block_cat'] = isset($array_catpage_i['ad_block_cat']) ? explode(',', $array_catpage_i['ad_block_cat']) : [];
+            if (($a + 1) % 2 and in_array('1', $array_catpage_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_TOPCAT', nv_tag2pos_block(nv_get_blcat_tag($array_catpage_i['catid'], 1)));
+                $xtpl->parse('main.loopcat.block_topcat');
+            }
+
+            // Block Bottom
+            if ($a % 2 and in_array('2', $array_catpage_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_BOTTOMCAT', nv_tag2pos_block(nv_get_blcat_tag($array_catpage_i['catid'], 2)));
+                $xtpl->parse('main.loopcat.block_bottomcat');
+            }
+```
+
 ## 22/03/2025 Sửa event không hoạt động trên Cloudflare
 Tìm toàn bộ trong giao diện của bạn từ khóa `"unload"` và `'unload'`, với những kết quả tìm thấy kiểm tra nếu nó là của lệnh
 ```js 
