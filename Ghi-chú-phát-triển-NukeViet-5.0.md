@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 06/04/2025 Cập nhật tương thích php 8.4
+Nếu site của bạn có themes/ten-theme/theme_error_info.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e4800d42b24aefac8e524d63cd3fcb5f1d46c1b6#diff-cc291f9096494839b051bb29de5b72fe96d2344c21b518094e030cb1c6937e31L66-R84)
+
 ## 02/04/2025 Sửa tính năng block phụ của news 
 ```sql
 CREATE TABLE nv5_vi_modblocks (
