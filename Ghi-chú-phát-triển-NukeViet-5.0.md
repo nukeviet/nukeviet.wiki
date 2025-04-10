@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 10/04/2025 Đổi bí danh trở lại thành tên đăng nhập
+```sql
+UPDATE `nv5_emailtemplates` SET default_subject=REPLACE(default_subject, "Bí danh", "Tên đăng nhập"), default_content=REPLACE(default_content, "Bí danh", "Tên đăng nhập"), vi_title=REPLACE(vi_title, "Bí danh", "Tên đăng nhập"), vi_subject=REPLACE(vi_subject, "Bí danh", "Tên đăng nhập"), vi_content=REPLACE(vi_content, "Bí danh", "Tên đăng nhập");
+```
+
 ## 06/04/2025 Cập nhật tương thích php 8.4
 Nếu site của bạn có themes/ten-theme/theme_error_info.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e4800d42b24aefac8e524d63cd3fcb5f1d46c1b6#diff-cc291f9096494839b051bb29de5b72fe96d2344c21b518094e030cb1c6937e31L66-R84)
 
