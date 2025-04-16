@@ -1,3 +1,25 @@
+## Phiên bản 4.5.07
+
+### Sửa tính năng block phụ của news
+```sql
+CREATE TABLE nv4_vi_modblocks (
+  module_name varchar(50) NOT NULL COMMENT 'Tên module',
+  tag varchar(100) NOT NULL COMMENT 'Tag của khối block',
+  ini_tag varchar(160) NOT NULL COMMENT 'Tag tương đương trong config ini',
+  title varchar(250) NOT NULL DEFAULT '' COMMENT 'Tên gọi nếu có',
+  UNIQUE KEY modblock (module_name, tag),
+  KEY module_name (module_name),
+  KEY tag (tag)
+) ENGINE=MyISAM COMMENT 'Vị trí block tùy chỉnh theo từng module';
+```
+Chú ý đa ngôn ngữ thì thêm trên các ngôn ngữ khác nữa.
+
+Tạo file update.php đặt ở thư mục gốc, sau đó đăng nhập quản trị tối cao rồi chạy https://domain.com/update.php để cập nhật. Khi màn hình có chữ `Done!` là thành công.
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/d8805acc8394a20bd2f2d30b02d9a5f8f53271c6#diff-be140877bce37114054d43b09567c10ec0e2a35c7c960f621d09c4eb0a9016e0L436-R678)
+ 
+> Lưu ý: Không bắt buộc thực hiện nếu bạn thấy khó, nếu không cập nhật thì các block phụ cũ bên trên và dưới các chuyên mục hiện tại của module news và module ảo của nó không bị ảnh hưởng. Chỉ các chuyên mục mới nếu cấu hình thêm block phụ sẽ không hoạt động.
+
 ## Phiên bản 4.5.06
 
 ### Chuyển ckeditor 4 sang 5 và tiến tới gỡ bỏ ckeditor 4 sau 1 năm
