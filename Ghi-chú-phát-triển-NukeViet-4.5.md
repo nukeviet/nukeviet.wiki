@@ -14,7 +14,7 @@ CREATE TABLE nv4_vi_modblocks (
 ```
 Chú ý đa ngôn ngữ thì thêm trên các ngôn ngữ khác nữa.
 
-Tạo file update.php đặt ở thư mục gốc, sau đó đăng nhập quản trị tối cao rồi chạy https://domain.com/update.php để cập nhật. Khi màn hình có chữ `Done!` là thành công.
+Tạo file [update.php](https://raw.githubusercontent.com/wiki/nukeviet/update/4.5.07/update.php) đặt ở thư mục gốc, sau đó đăng nhập quản trị tối cao rồi chạy https://domain.com/update.php để cập nhật. Khi màn hình có chữ `Done!` là thành công.
 
 Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/d8805acc8394a20bd2f2d30b02d9a5f8f53271c6#diff-be140877bce37114054d43b09567c10ec0e2a35c7c960f621d09c4eb0a9016e0L436-R678)
  
