@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 21/04/2025 Sửa lỗi thêm nhiều passkey
+```sql
+ALTER TABLE `nv5_users_passkey` DROP INDEX `userhandle`, ADD UNIQUE KEY ukeyid (userhandle(40), keyid(151)), ADD KEY userhandle (userhandle);
+```
+
 ## 10/04/2025 Đổi bí danh trở lại thành tên đăng nhập
 ```sql
 UPDATE `nv5_emailtemplates` SET default_subject=REPLACE(default_subject, "Bí danh", "Tên đăng nhập"), default_content=REPLACE(default_content, "Bí danh", "Tên đăng nhập"), vi_title=REPLACE(vi_title, "Bí danh", "Tên đăng nhập"), vi_subject=REPLACE(vi_subject, "Bí danh", "Tên đăng nhập"), vi_content=REPLACE(vi_content, "Bí danh", "Tên đăng nhập");
