@@ -1,5 +1,13 @@
 ## Phát triển 5.0.00
 
+## 28/04/2025 Cải tiến giao diện viewcat_top ở loại viewcat_two_column
+- Nếu site của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
+- Nếu site của bạn có themes/ten-theme/modules/news/viewcat_main_bottom.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-705830e15cff3bc857e064fc7f08e1573dd93d7b78602ab76e45951d560afb32)
+- Nếu site của bạn có themes/ten-theme/modules/news/viewcat_main_left.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-82b4ddc014a709319fa037b6834b56524d18a3d913768c494066d4f5f5a4aaf3)
+- Nếu site của bạn có themes/ten-theme/modules/news/viewcat_main_right.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-20c9b21020c8247c36ac1ff9c443d844b177875efceef5dab614618bab744a1a)
+- Nếu site của bạn có themes/ten-theme/modules/news/viewcat_top.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-4000852858b989ace35e37ec6373171c52decdb17c7c56e8481f9759a17dc98e)
+- Nếu site của bạn có themes/ten-theme/modules/news/viewcat_two_column.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-63fbb6dbc7999d94cd93238ffeefb14f15d550d5622fec32e82d7701e68ea1a6)
+
 ## 21/04/2025 Sửa lỗi thêm nhiều passkey
 ```sql
 ALTER TABLE `nv5_users_passkey` DROP INDEX `userhandle`, ADD UNIQUE KEY ukeyid (userhandle(40), keyid(151)), ADD KEY userhandle (userhandle);
