@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 06/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module news
+```sql
+INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'schema_type', 'newsarticle');
+```
+Chú ý đa ngôn ngữ
+
 ## 28/04/2025 Cải tiến giao diện viewcat_top ở loại viewcat_two_column
 - Nếu site của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
 - Nếu site của bạn có themes/ten-theme/modules/news/viewcat_main_bottom.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-705830e15cff3bc857e064fc7f08e1573dd93d7b78602ab76e45951d560afb32)
