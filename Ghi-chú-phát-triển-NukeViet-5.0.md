@@ -3,8 +3,39 @@
 ## 06/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module news
 ```sql
 INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'schema_type', 'newsarticle');
+ALTER TABLE `nv5_vi_news_detail` ADD `schema_type` VARCHAR(20) NOT NULL DEFAULT 'newsarticle' COMMENT 'Loại dữ liệu có cấu trúc' AFTER `related_pos`;
+ALTER TABLE `nv5_vi_news_row_histories` ADD schema_type varchar(20) NOT NULL DEFAULT 'newsarticle' COMMENT 'Loại dữ liệu có cấu trúc' AFTER `group_view`;
 ```
-Chú ý đa ngôn ngữ
+Chú ý đa ngôn ngữ.
+
+Các giao diện cần cập nhật như sau:
+
+**theme.php**
+
+Tìm
+```php
+    foreach ($html_js as $js) {
+```
+Thêm xuống dưới
+```php
+        $xtpl->assign('JS_TYPE', !empty($js['type']) ? (' type="' . $js['type'] . '"') : '');
+```
+
+**layout/header_only.tpl**
+
+Tìm
+```html
+        <script<!-- BEGIN: ext --> src="{JS_SRC}"<!-- END: ext -->><!-- BEGIN: int -->{JS_CONTENT}<!-- END: int --></script>
+```
+Thay thành
+```html
+        <script{JS_TYPE}<!-- BEGIN: ext --> src="{JS_SRC}"<!-- END: ext -->><!-- BEGIN: int -->{JS_CONTENT}<!-- END: int --></script>
+```
+
+**Giao diện news**
+
+- Nếu site của bạn có themes/ten-theme/modules/news/detail.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/666ebb529397b7ebb73ae6fc6d8adcbf44445914#diff-c1b0c574db07bd6968d9400f57b4e7bfe9b4486b6f62f8836ec285462a4cf9f1)
+- Nếu site của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/666ebb529397b7ebb73ae6fc6d8adcbf44445914#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
 
 ## 28/04/2025 Cải tiến giao diện viewcat_top ở loại viewcat_two_column
 - Nếu site của bạn có themes/ten-theme/modules/news/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1829850071022c9576269881455234715c34e7e3#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
