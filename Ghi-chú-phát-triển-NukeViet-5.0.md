@@ -1,12 +1,24 @@
 ## Phát triển 5.0.00
 
+## 12/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module page
+```sql
+INSERT INTO `nv5_vi_page_config` (`config_name`, `config_value`) VALUES ('schema_type', 'article'), ('schema_about', 'organization');
+ALTER TABLE nv5_vi_page
+ADD schema_type varchar(20) NOT NULL DEFAULT 'article' COMMENT 'Dữ liệu có cấu trúc của bài viết' AFTER hot_post,
+ADD schema_about varchar(50) NOT NULL DEFAULT 'Organization' COMMENT 'Trang viết về gì nếu dữ liệu có cấu trúc là WebPage' AFTER schema_type;
+```
+Chú ý đa ngôn ngữ và ảo hoá.
+
+- Nếu site của bạn có themes/ten-theme/modules/page/detail.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/666ebb529397b7ebb73ae6fc6d8adcbf44445914#diff-c1b0c574db07bd6968d9400f57b4e7bfe9b4486b6f62f8836ec285462a4cf9f1)
+- Nếu site của bạn có themes/ten-theme/modules/page/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/36f91727ce89f8526efd039c9f7b611c54136612#diff-a386a28c856f9cd4a20fb47e7f3124ec27f426d6eb08bf831843d24cc580e295)
+
 ## 06/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module news
 ```sql
 INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'news', 'schema_type', 'newsarticle');
 ALTER TABLE `nv5_vi_news_detail` ADD `schema_type` VARCHAR(20) NOT NULL DEFAULT 'newsarticle' COMMENT 'Loại dữ liệu có cấu trúc' AFTER `related_pos`;
 ALTER TABLE `nv5_vi_news_row_histories` ADD schema_type varchar(20) NOT NULL DEFAULT 'newsarticle' COMMENT 'Loại dữ liệu có cấu trúc' AFTER `group_view`;
 ```
-Chú ý đa ngôn ngữ.
+Chú ý đa ngôn ngữ và ảo hoá.
 
 Các giao diện cần cập nhật như sau:
 
