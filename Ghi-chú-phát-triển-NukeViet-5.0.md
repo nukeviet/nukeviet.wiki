@@ -9,8 +9,8 @@ ADD schema_about varchar(50) NOT NULL DEFAULT 'Organization' COMMENT 'Trang vi�
 ```
 Chú ý đa ngôn ngữ và ảo hoá.
 
-- Nếu site của bạn có themes/ten-theme/modules/page/detail.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/666ebb529397b7ebb73ae6fc6d8adcbf44445914#diff-c1b0c574db07bd6968d9400f57b4e7bfe9b4486b6f62f8836ec285462a4cf9f1)
-- Nếu site của bạn có themes/ten-theme/modules/page/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/36f91727ce89f8526efd039c9f7b611c54136612#diff-a386a28c856f9cd4a20fb47e7f3124ec27f426d6eb08bf831843d24cc580e295)
+- Nếu site của bạn có themes/ten-theme/modules/page/main.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/36f91727ce89f8526efd039c9f7b611c54136612#diff-a386a28c856f9cd4a20fb47e7f3124ec27f426d6eb08bf831843d24cc580e295)
+- Nếu site của bạn có themes/ten-theme/modules/page/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/36f91727ce89f8526efd039c9f7b611c54136612#diff-8065e7ec4c47ed85c753d39312427179a80f1ee9ed1756d06872c79ca1f0ff1d)
 
 ## 06/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module news
 ```sql
