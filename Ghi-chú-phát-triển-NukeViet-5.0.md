@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 16/05/2025 Cải tiến đăng nhập Oauth
+- Cập nhật themes/ten-theme/js/main.js như [ở đây](https://github.com/nukeviet/nukeviet/commit/ce1104b4c26a1449e80b50eefd52de635e4d3ee0#diff-cca2421629714c15f7e3cff0eaed14d7187475f97d7bbad6ccd3f8a8377ad4da)
+- Nếu site của bạn có themes/ten-theme/modules/users/openid_callback.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/ce1104b4c26a1449e80b50eefd52de635e4d3ee0#diff-ab18fc50c10f1836945c239cb161f38f5a82ba2fbeb692ff56edc8d90215a1c7)
+
 ## 12/05/2025 Thêm cấu hình loại dữ liệu có cấu trúc module page
 ```sql
 INSERT INTO `nv5_vi_page_config` (`config_name`, `config_value`) VALUES ('schema_type', 'article'), ('schema_about', 'organization');
