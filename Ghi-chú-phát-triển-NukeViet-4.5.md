@@ -1,5 +1,11 @@
 ## Phiên bản 4.5.07
 
+### Thêm công cụ từ chối duyệt bài, từ chối đăng bài
+```sql
+ALTER TABLE `nv4_vi_news_detail` ADD reject_reason text NULL DEFAULT NULL COMMENT 'Nguyên nhân từ chối' AFTER `files`;
+```
+Chú ý ảo hoá và đa ngôn ngữ.
+
 ### Sửa tính năng block phụ của news
 ```sql
 CREATE TABLE nv4_vi_modblocks (
