@@ -1,5 +1,15 @@
 ## Phát triển 5.0.00
 
+## 09/07/2025 Tối ưu log API
+```sql
+ALTER TABLE `nv5_api_role_logs` ADD INDEX idx_log_time_userid (log_time, userid);
+```
+
+Nếu bảng của bạn có trên 100k rows, xem xét chạy
+```sql
+ALTER TABLE `nv5_api_role_logs` ADD INDEX idx_log_time_userid (log_time, userid), ALGORITHM=INPLACE, LOCK=NONE;
+```
+
 ## 03/07/2025 Thêm công cụ từ chối duyệt bài, từ chối đăng bài
 ```sql
 ALTER TABLE `nv5_vi_news_detail` ADD reject_reason text NULL DEFAULT NULL COMMENT 'Nguyên nhân từ chối' AFTER `files`;
