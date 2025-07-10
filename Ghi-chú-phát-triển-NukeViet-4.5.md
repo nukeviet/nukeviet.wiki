@@ -1,5 +1,19 @@
 ## Phiên bản 4.5.07
 
+### Sửa lỗi lấy lại mật khẩu khi dùng ReCAPTCHA 3
+Nếu giao diện của bạn có themes/ten-theme/modules/users/lostpass_form.tpl thì mở lên tìm và xoá dòng 
+```html
+                        <input type="hidden" value="" name="gcaptcha_session"/>
+```
+Tìm dòng
+```html
+             <input type="hidden" name="checkss" value="{DATA.checkss}" />
+```
+Thêm xuống dưới
+```html
+            <input type="hidden" value="" name="gcaptcha_session"/>
+```
+
 ### Thêm công cụ từ chối duyệt bài, từ chối đăng bài
 ```sql
 ALTER TABLE `nv4_vi_news_detail` ADD reject_reason text NULL DEFAULT NULL COMMENT 'Nguyên nhân từ chối' AFTER `files`;
