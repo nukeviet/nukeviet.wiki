@@ -1,5 +1,10 @@
 ## Phiên bản 4.5.07
 
+### Cải tiến quyền sử dụng module Zalo
+```sql
+UPDATE `nv4_authors_module` SET `act_2`=1 WHERE `module`='zalo';
+```
+
 ### Sửa lỗi lấy lại mật khẩu khi dùng ReCAPTCHA 3
 Nếu giao diện của bạn có themes/ten-theme/modules/users/lostpass_form.tpl thì mở lên tìm và xoá dòng 
 ```html
