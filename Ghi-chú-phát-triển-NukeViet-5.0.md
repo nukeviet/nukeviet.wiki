@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 26/07/2025 Cải tiến đăng nhập Oauth và đăng nhập trong WebView
+- Nếu site của bạn có themes/ten-theme/js/main.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-cca2421629714c15f7e3cff0eaed14d7187475f97d7bbad6ccd3f8a8377ad4da)
+- Nếu site của bạn có themes/ten-theme/js/users.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39)
+- Nếu site của bạn có themes/ten-theme/modules/users/login_form.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-2982343cc8b9e2c84fc1503a6d6ded0cd81dfb0d892218fd7460c74a419aac4c)
+- Nếu site của bạn có themes/ten-theme/modules/users/openid_callback.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-ab18fc50c10f1836945c239cb161f38f5a82ba2fbeb692ff56edc8d90215a1c7)
+
 ## 09/07/2025 Tối ưu log API
 ```sql
 ALTER TABLE `nv5_api_role_logs` ADD INDEX idx_log_time_userid (log_time, userid);
