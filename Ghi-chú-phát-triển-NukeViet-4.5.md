@@ -1,5 +1,16 @@
 ## Phiên bản 4.5.07
 
+### Sửa giao diện tương thích với Ckeditor5
+> Mục này có thể làm hoặc không, không ảnh hưởng đến các giao diện đang hoạt động.
+
+Thêm vào themes/ten-theme/css/style.css
+```css
+:root {
+    --ck-z-default: 100;
+    --ck-z-panel: calc(var(--ck-z-default) + 999);
+}
+```
+
 ### Cải tiến quyền sử dụng module Zalo
 ```sql
 UPDATE `nv4_authors_module` SET `act_2`=1 WHERE `module`='zalo';
