@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 07/10/2025 Tích hợp CKEditor5 phiên bản 47.0.0 LTS
+
+Đăng nhập quản trị vào Cấu hình => Thiết lập an ninh => Thiết lập CSP, tại mục `connect-src` thêm vào `*.ckeditor.com`
+
+Cập nhật module và giao diện như hướng dẫn [tại đây](https://github.com/nukeviet/nukeviet/wiki/Ghi-ch%C3%BA-ph%C3%A1t-tri%E1%BB%83n-NukeViet-4.5#t%C3%ADch-h%E1%BB%A3p-ckeditor-5-phi%C3%AAn-b%E1%BA%A3n-4700-v%C3%A0-g%E1%BB%A1-b%E1%BB%8F-ckeditor-4)
+
 ## 26/07/2025 Cải tiến đăng nhập Oauth và đăng nhập trong WebView
 - Nếu site của bạn có themes/ten-theme/js/main.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-cca2421629714c15f7e3cff0eaed14d7187475f97d7bbad6ccd3f8a8377ad4da)
 - Nếu site của bạn có themes/ten-theme/js/users.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/82d2057bfe031fc51c311eab1cca7ef400cf6a67#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39)
