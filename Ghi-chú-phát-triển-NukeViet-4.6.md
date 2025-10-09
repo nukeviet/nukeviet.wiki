@@ -313,6 +313,8 @@ Thêm xuống dưới
 
 ### 09/07/2024 Chuyển ckeditor 4 sang 5
 
+> Nếu bạn đọc lần đầu ở đây thì bỏ qua đoạn này, hiện đã có hướng dẫn mới chi tiết hơn ngày 07/10/2025 [tại đây](https://github.com/nukeviet/nukeviet/wiki/Ghi-ch%C3%BA-ph%C3%A1t-tri%E1%BB%83n-NukeViet-5.0#07102025-t%C3%ADch-h%E1%BB%A3p-ckeditor5-phi%C3%AAn-b%E1%BA%A3n-4700-lts) 
+
 **Module comment**   
 Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/c3dcb83c37b205c0caa0b73bc06f9726c36a15f8#diff-ac207ae9e8bf09af3479bebba6ae0ed7174c717d3ce3132abff46b889a4a7e5d)
 
