@@ -5,6 +5,11 @@
 Kể từ NukeViet 4.5.07 ckeditor4 bị gỡ bỏ khỏi bản cài đặt hoặc khi nâng cấp từ phiên bản thấp hơn lên.  
 Nếu bạn có nhu cầu sử dụng CKEditor 4 hãy làm theo hướng dẫn này https://nukeviet.vn/vi/news/nhom-phat-trien/huong-dan-tiep-tuc-su-dung-trinh-soan-thao-ckeditor-4-tren-nukeviet-sau-4-5-07-849.html
 
+Chạy SQL:
+```sql
+UPDATE `nv4_authors` SET `editor`='ckeditor5-classic' WHERE `editor`='ckeditor';
+```
+
 **Cập nhật giao diện:**
 
 Mở themes/ten-theme/css/style.css tìm 

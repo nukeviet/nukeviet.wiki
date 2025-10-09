@@ -2,6 +2,11 @@
 
 ## 07/10/2025 Tích hợp CKEditor5 phiên bản 47.0.0 LTS
 
+Chạy SQL:
+```sql
+UPDATE `nv5_authors` SET `editor`='ckeditor5-classic' WHERE `editor`='ckeditor';
+```
+
 Đăng nhập quản trị vào Cấu hình => Thiết lập an ninh => Thiết lập CSP, tại mục `connect-src` thêm vào `*.ckeditor.com`
 
 Cập nhật module và giao diện như hướng dẫn [tại đây](https://github.com/nukeviet/nukeviet/wiki/Ghi-ch%C3%BA-ph%C3%A1t-tri%E1%BB%83n-NukeViet-4.5#t%C3%ADch-h%E1%BB%A3p-ckeditor-5-phi%C3%AAn-b%E1%BA%A3n-4700-v%C3%A0-g%E1%BB%A1-b%E1%BB%8F-ckeditor-4)
