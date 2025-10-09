@@ -1,5 +1,331 @@
 ## Phiên bản 4.5.07
 
+### Tích hợp CKEditor 5 phiên bản 47.0.0 và gỡ bỏ CKEditor 4
+
+Kể từ NukeViet 4.5.07 ckeditor4 bị gỡ bỏ khỏi bản cài đặt hoặc khi nâng cấp từ phiên bản thấp hơn lên.  
+Nếu bạn có nhu cầu sử dụng CKEditor 4 hãy làm theo hướng dẫn này https://nukeviet.vn/vi/news/nhom-phat-trien/huong-dan-tiep-tuc-su-dung-trinh-soan-thao-ckeditor-4-tren-nukeviet-sau-4-5-07-849.html
+
+**Cập nhật giao diện:**
+
+Mở themes/ten-theme/css/style.css tìm 
+```css
+.text-huge {
+    font-size: var(--nv-font-size-xxl);
+}
+
+```
+Thêm vào sau đó 
+```css
+/* NV Iframe */
+.nvck-iframe {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.nvck-iframe>.nvck-iframe-inner>.nvck-iframe-element {
+    border: none;
+    margin: 0 auto;
+    display: block;
+}
+
+.nvck-iframe.nvck-iframe-responsive {
+    height: 0;
+}
+
+.nvck-iframe.nvck-iframe-responsive>.nvck-iframe-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.nvck-iframe.nvck-iframe-responsive>.nvck-iframe-inner>.nvck-iframe-element {
+    width: 100%;
+    height: 100%;
+}
+
+/* NV Docs */
+.nvck-docs {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.nvck-docs>.nvck-docs-inner>.nvck-docs-element {
+    border: none;
+    margin: 0 auto;
+    display: block;
+}
+
+.nvck-docs.nvck-docs-responsive {
+    height: 0;
+}
+
+.nvck-docs.nvck-docs-responsive>.nvck-docs-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.nvck-docs.nvck-docs-responsive>.nvck-docs-inner>.nvck-docs-element {
+    width: 100%;
+    height: 100%;
+}
+
+```
+
+Nếu giao diện của bạn không có tệp style.css hoặc không tìm thấy đoạn `.text-huge` thì cứ thêm đoạn css bên trên vào cuối của CSS giao diện.
+
+Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì mở lên tìm
+```js
+        if (data.editor) {
+            window.nveditor["commentcontent"].editing.view.document.on('keydown', (event, data) => {
+                if (data.ctrlKey && data.keyCode == 13) {
+                    commentform.submit();
+                }
+            });
+        } else {
+```
+Thay lại thành
+```js
+        if (!data.editor) {
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì mở lên tìm code trong đoạn bắt đầu bằng `                <!-- BEGIN: editor -->` và kết thúc bằng `<!-- END: editor -->` tính cả 2 dòng đó, thay thế toàn bộ thành
+```html
+                <!-- BEGIN: editor -->
+                <link rel="stylesheet" href="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.css?t={TIMESTAMP}">
+                <script type="text/javascript" src="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.js?t={TIMESTAMP}"></script>
+                <script type="text/javascript" src="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/language/{NV_LANG_INTERFACE}.js?t={TIMESTAMP}"></script>
+                <script type="text/javascript">
+                (async () => {
+                    await ClassicEditor
+                    .create(document.getElementById("commentcontent"), {
+                        language: '{NV_LANG_INTERFACE}',
+                        removePlugins: ["NVBox"],
+                        image: {insert: {integrations: ["url"]}},
+                        nvmedia: {insert: {integrations: ["url"]}},
+                        toolbar: {
+                            items: [
+                                'undo',
+                                'redo',
+                                'selectAll',
+                                '|',
+                                'link',
+                                'bookmark',
+                                'imageInsert',
+                                'nvmediaInsert',
+                                'insertTable',
+                                'nviframeInsert',
+                                'nvdocsInsert',
+                                'code',
+                                'codeBlock',
+                                'horizontalLine',
+                                'specialCharacters',
+                                'pageBreak',
+                                '|',
+                                'findAndReplace',
+                                'showBlocks',
+                                '|',
+                                'bulletedList',
+                                'numberedList',
+                                'outdent',
+                                'indent',
+                                'blockQuote',
+                                'heading',
+                                'fontSize',
+                                'fontFamily',
+                                'fontColor',
+                                'fontBackgroundColor',
+                                'highlight',
+                                'alignment',
+                                '|',
+                                'bold',
+                                'italic',
+                                'underline',
+                                'emoji',
+                                'strikethrough',
+                                'subscript',
+                                'superscript',
+                                '|',
+                                'sourceEditing',
+                                'nvtools',
+                                'removeFormat',
+                                'fullscreen'
+                            ],
+                            shouldNotGroupWhenFull: false
+                        },
+                        nukeviet: {
+                            editorId: 'commentcontent'
+                        }
+                    }).then(editor => {
+                        editor.editing.view.document.on('keydown', (event, data) => {
+                            if (data.ctrlKey && data.keyCode == 13) {
+                                $('#formcomment form').submit();
+                            }
+                        });
+                    }).catch(error => {
+                        console.error(error);
+                    });
+                })();
+                </script>
+                <!-- END: editor -->
+```
+
+**Thiết lập an ninh**
+
+Đăng nhập quản trị tối cao, vào Cấu hình => Thiết lập tiêu đề HTTP mục `connect-src` nhập thêm `*.ckeditor.com` và lưu lại
+
+**Cập nhật module:**
+
+**Nếu module của bạn đã từng cập nhật tương thích với Ckeditor5** ở hướng dẫn tại `**Làm bước này cho các module trước ngày 01/08/2025**` trong tài liệu này thì làm thêm các thao tác sau:
+
+Khi gọi js của editor ví dụ như
+
+```html
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.js?t={TIMESTAMP}"></script>
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_EDITORSDIR}/ckeditor5-classic/language/{NV_LANG_INTERFACE}.js?t={TIMESTAMP}"></script>
+```
+
+Thì bổ sung thêm css lên bên trên đoạn đó
+```html
+<link rel="stylesheet" href="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.css?t={TIMESTAMP}">
+```
+
+Trong phần khởi tạo `await ClassicEditor.create(...` ở `toolbar` thêm các toolbar: bookmark, nviframeInsert, nvdocsInsert, emoji, nvtools, fullscreen. Đồng thời bỏ toolbar restrictedEditingException
+
+Bổ sung thêm vào đoạn khởi tạo 
+```
+nukeviet: {
+    editorId: 'commentcontent'
+}
+```
+Trong đó commentcontent là id của trình soạn thảo (được hiểu là name của textarea). 
+
+Xóa bỏ `.then(editor => {...})` nếu trong đó bạn không có code riêng nào.
+
+**Nếu module của bạn chưa từng cập nhật tương thích với Ckeditor5 thì:**
+
+Trường hợp dùng CKEditor trực tiếp qua js:
+```html
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_EDITORSDIR}/ckeditor/ckeditor.js?t={TIMESTAMP}"></script>
+CKEDITOR.replace('content', {width: '100%',height: '200px',removePlugins: 'uploadfile,uploadimage,autosave'});
+```
+Cần thay thành dạng như
+```html
+<link rel="stylesheet" href="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.css?t={TIMESTAMP}">
+<script type="text/javascript" src="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.js?t={TIMESTAMP}"></script>
+<script type="text/javascript" src="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/language/{NV_LANG_INTERFACE}.js?t={TIMESTAMP}"></script>
+<script type="text/javascript">
+(async () => {
+    await ClassicEditor
+    .create(document.getElementById("commentcontent"), {
+        language: '{NV_LANG_INTERFACE}',
+        removePlugins: ["NVBox"],
+        image: {insert: {integrations: ["url"]}},
+        nvmedia: {insert: {integrations: ["url"]}},
+        toolbar: {
+            items: [
+                'undo',
+                'redo',
+                'selectAll',
+                '|',
+                'link',
+                'bookmark',
+                'imageInsert',
+                'nvmediaInsert',
+                'insertTable',
+                'nviframeInsert',
+                'nvdocsInsert',
+                'code',
+                'codeBlock',
+                'horizontalLine',
+                'specialCharacters',
+                'pageBreak',
+                '|',
+                'findAndReplace',
+                'showBlocks',
+                '|',
+                'bulletedList',
+                'numberedList',
+                'outdent',
+                'indent',
+                'blockQuote',
+                'heading',
+                'fontSize',
+                'fontFamily',
+                'fontColor',
+                'fontBackgroundColor',
+                'highlight',
+                'alignment',
+                '|',
+                'bold',
+                'italic',
+                'underline',
+                'emoji',
+                'strikethrough',
+                'subscript',
+                'superscript',
+                '|',
+                'sourceEditing',
+                'nvtools',
+                'removeFormat',
+                'fullscreen'
+            ],
+            shouldNotGroupWhenFull: false
+        },
+        nukeviet: {
+            editorId: 'commentcontent'
+        }
+    }).catch(error => {
+        console.error(error);
+    });
+})();
+</script>
+```
+
+Trường hợp dùng CKEditor thông qua PHP:
+```php
+if (defined('NV_EDITOR')) {
+    require_once NV_ROOTDIR . '/' . NV_EDITORSDIR . '/' . NV_EDITOR . '/nv.php';
+} elseif (!nv_function_exists('nv_aleditor') and file_exists(NV_ROOTDIR . '/' . NV_EDITORSDIR . '/ckeditor/ckeditor.js')) {
+    define('NV_EDITOR', true);
+    define('NV_IS_CKEDITOR', true);
+    $my_head .= '<script type="text/javascript" src="' . NV_BASE_SITEURL . NV_EDITORSDIR . '/ckeditor/ckeditor.js"></script>';
+
+    /**
+     * nv_aleditor()
+     *
+     * @param mixed $textareaname
+     * @param string $width
+     * @param string $height
+     * @param string $val
+     * @param string $customtoolbar
+     * @return
+     */
+    function nv_aleditor($textareaname, $width = '100%', $height = '450px', $val = '', $customtoolbar = '')
+    {
+        global $module_data;
+        $return = '<textarea style="width: ' . $width . '; height:' . $height . ';" id="' . $module_data . '_' . $textareaname . '" name="' . $textareaname . '">' . $val . '</textarea>';
+        $return .= "<script type=\"text/javascript\">
+        CKEDITOR.replace( '" . $module_data . '_' . $textareaname . "', {" . (!empty($customtoolbar) ? 'toolbar : "' . $customtoolbar . '",' : '') . " width: '" . $width . "',height: '" . $height . "',removePlugins: 'uploadfile,uploadimage'});
+        </script>";
+        return $return;
+    }
+}
+```
+Thay lại thành
+```php
+if (!defined('NV_EDITOR')) {
+    define('NV_EDITOR', 'ckeditor5-classic');
+}
+require_once NV_ROOTDIR . '/' . NV_EDITORSDIR . '/' . NV_EDITOR . '/nv.php';
+```
+
 ### Sửa giao diện tương thích với Ckeditor5
 > Mục này có thể làm hoặc không, không ảnh hưởng đến các giao diện đang hoạt động.
 
