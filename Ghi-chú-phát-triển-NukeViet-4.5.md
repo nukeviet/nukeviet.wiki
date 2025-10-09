@@ -95,7 +95,7 @@ Thay lại thành
         if (!data.editor) {
 ```
 
-Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì mở lên tìm code trong đoạn bắt đầu bằng `                <!-- BEGIN: editor -->` và kết thúc bằng `<!-- END: editor -->` tính cả 2 dòng đó, thay thế toàn bộ thành
+Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì mở lên tìm code trong đoạn bắt đầu bằng `<!-- BEGIN: editor -->` và kết thúc bằng `<!-- END: editor -->` tính cả 2 dòng đó, thay thế toàn bộ thành
 ```html
                 <!-- BEGIN: editor -->
                 <link rel="stylesheet" href="{NV_STATIC_URL}{NV_EDITORSDIR}/ckeditor5-classic/ckeditor.css?t={TIMESTAMP}">
@@ -207,6 +207,8 @@ nukeviet: {
 Trong đó commentcontent là id của trình soạn thảo (được hiểu là name của textarea). 
 
 Xóa bỏ `.then(editor => {...})` nếu trong đó bạn không có code riêng nào.
+
+Bạn có thể tham khảo code đầy đủ sau cập nhật ở ngay đoạn code phía bên trên.
 
 **Nếu module của bạn chưa từng cập nhật tương thích với Ckeditor5 thì:**
 
