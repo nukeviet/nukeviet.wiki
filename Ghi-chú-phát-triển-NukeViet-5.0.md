@@ -1,5 +1,40 @@
 ## Phát triển 5.0.00
 
+## 13/10/2025 Đưa cấu hình cứng về config_global
+
+Code: Tìm trong code tất cả vị trí có sử dụng hàm `$nv_Cache->getItem()`, nếu hàm `getItem()` có sử dụng tham số TTL thì kiểm tra xem hàm `$nv_Cache->setItem()` tương ứng có cài đặt tham số TTL không, nếu không thì bổ sung bằng đúng giá trị của hàm `getItem()`. Có thể dùng regex pattern sau để tìm kiếm `\$nv_Cache->getItem\(.+?,.+?,`
+
+```sql
+INSERT INTO nv5_config (config_name, config_value, lang, module) VALUES
+    ('cached', 'files', 'sys', 'global'),
+    ('memcached_host', '127.0.0.1', 'sys', 'global'),
+    ('memcached_port', 11211, 'sys', 'global'),
+    ('redis_host', '127.0.0.1', 'sys', 'global'),
+    ('redis_port', 6379, 'sys', 'global'),
+    ('redis_password', '', 'sys', 'global'),
+    ('redis_db_index', 0, 'sys', 'global'),
+    ('redis_timeout', 2.5, 'sys', 'global');
+```
+
+Lưu ý: Giá trị `cached` là giá trị của biến `$global_config['cached']` trong tệp config.php. Các giá trị còn lại là giá trị tương ứng của các hằng
+```php
+// Memcached
+define('NV_MEMCACHED_HOST', '127.0.0.1');
+define('NV_MEMCACHED_PORT', '11211');
+
+// Redis
+define('NV_REDIS_HOST', '127.0.0.1');
+define('NV_REDIS_PORT', 6379);
+define('NV_REDIS_PASSWORD', '');
+define('NV_REDIS_DBINDEX', 0);
+define('NV_REDIS_TIMEOUT', 2.5);
+```
+Trong tệp includes/constants.php nếu bạn có tùy biến.
+
+Vào dọn dẹp hệ thống một lần để hệ thống cập nhật các giá trị cấu hình xuống file config
+
+Tùy chọn: Mở config.php tìm và xóa dòng `$global_config['cached'] = 'files';`
+
 ## 07/10/2025 Tích hợp CKEditor5 phiên bản 47.0.0 LTS
 
 Chạy SQL:
