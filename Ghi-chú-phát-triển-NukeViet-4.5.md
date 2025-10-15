@@ -344,6 +344,14 @@ Thêm vào themes/ten-theme/css/style.css
 }
 ```
 
+Cũng trong tệp themes/ten-theme/css/style.css tìm 
+```css
+figure {
+...
+}
+```
+Nếu bên trong dấu ... có `text-align: center;` thì sửa `figure {` thành `figure:not(.table):not(.media):not(.nv-media) {`
+
 ### Cải tiến quyền sử dụng module Zalo
 ```sql
 UPDATE `nv4_authors_module` SET `act_2`=1 WHERE `module`='zalo';
