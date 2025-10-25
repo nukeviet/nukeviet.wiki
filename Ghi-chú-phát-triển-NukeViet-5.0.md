@@ -1,5 +1,68 @@
 ## Phát triển 5.0.00
 
+## 22/10/2025 Cải tiến hệ thống cache
+```
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'cache_prefix', '');
+```
+
+**Chỉnh sửa code đặt cache ->setItem**  
+Cú pháp cũ:
+```php
+function setItem(string $moduleName, string $fileName, string $content, int $ttl = 0)
+```
+Cú pháp mới:
+```php
+function setItem(string $moduleName, string $fileName, string $content, string $lang = '', int $ttl = 0)
+```
+Cách sửa: Tìm trong code với regex `che->setItem[\s]*\(`:
+- Nếu tham số `$fileName` có chứa hằng của lang ví dụ 
+```php
+$cache_file = NV_LANG_DATA . '_' . $global_config['module_theme'] . '_' . $module_name . '_' . NV_CACHE_PREFIX . '.cache';
+```
+Thì xóa `NV_LANG_DATA` khỏi tên còn lại
+```php
+$cache_file = $global_config['module_theme'] . '_' . $module_name . '_' . NV_CACHE_PREFIX . '.cache';
+```
+- Nếu tham số `$fileName` có chứa biến theo lang ví dụ 
+```php
+$cache_file = $lang . '_smods_' . NV_CACHE_PREFIX . '.cache';
+```
+Thì xóa biến lang khỏi tên cache
+```php
+$cache_file = 'smods_' . NV_CACHE_PREFIX . '.cache';
+```
+Đồng thời chuyển phần lang đó sang tham số thứ 4 của lệnh `setItem` ví dụ
+```php
+$nv_Cache->setItem('modules', $cache_file, $cache, $lang);
+```
+- Nếu có tham số `$ttl` thì thêm `ttl: ` phía trước nó ví dụ
+```php
+$nv_Cache->setItem($module_name, $cacheFile, serialize($_arr_siteinfo), $cacheTTL);
+```
+Thành
+```php
+$nv_Cache->setItem($module_name, $cacheFile, serialize($_arr_siteinfo), ttl: $cacheTTL);
+```
+Trong trường hợp ở 2 bước trên sau khi sửa có đủ 5 tham số trong lệnh `setItem` thì không cần thêm `ttl: `
+
+**Chỉnh sửa code lấy cache ->getItem**  
+Cú pháp cũ:
+```php
+function getItem(string $moduleName, string $fileName, int $ttl = 0)
+```
+Cú pháp mới:
+```php
+function getItem(string $moduleName, string $fileName, string $lang = '', int $ttl = 0)
+```
+Cách sửa: Tìm trong code những chỗ `getItem` mà có tham số ttl bằng regex `che->getItem[\s]*\(.+?,.+?,` thêm trước tham số ttl đoạn `ttl: ` ví dụ:
+```php
+$cache = $nv_Cache->getItem($module_name, $cacheFile, $cacheTTL)
+```
+Sửa thành
+```php
+$cache = $nv_Cache->getItem($module_name, $cacheFile, ttl: $cacheTTL)
+```
+
 ## 13/10/2025 Đưa cấu hình cứng về config_global
 
 Code: Tìm trong code tất cả vị trí có sử dụng hàm `$nv_Cache->getItem()`, nếu hàm `getItem()` có sử dụng tham số TTL thì kiểm tra xem hàm `$nv_Cache->setItem()` tương ứng có cài đặt tham số TTL không, nếu không thì bổ sung bằng đúng giá trị của hàm `getItem()`. Có thể dùng regex pattern sau để tìm kiếm `\$nv_Cache->getItem\(.+?,.+?,`
