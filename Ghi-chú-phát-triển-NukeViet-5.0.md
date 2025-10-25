@@ -19,7 +19,7 @@ Cách sửa: Tìm trong code với regex `che->setItem[\s]*\(`:
 ```php
 $cache_file = NV_LANG_DATA . '_' . $global_config['module_theme'] . '_' . $module_name . '_' . NV_CACHE_PREFIX . '.cache';
 ```
-Thì xóa `NV_LANG_DATA` khỏi tên còn lại
+Thì xóa `NV_LANG_DATA` khỏi tên, còn lại:
 ```php
 $cache_file = $global_config['module_theme'] . '_' . $module_name . '_' . NV_CACHE_PREFIX . '.cache';
 ```
