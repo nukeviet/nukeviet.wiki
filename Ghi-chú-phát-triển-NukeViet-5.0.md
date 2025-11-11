@@ -1,5 +1,33 @@
 ## Phát triển 5.0.00
 
+## 22/10/2025 Triển khai lệnh gọi lại xóa dữ liệu
+
+- Vào khu vực quản lý modules => Danh sách các function thuộc module “Tài khoản người dùng” (https://tên_site.com/admin/index.php?language=vi&nv=modules&op=show&mod=users) để hệ thống nhận diện function "datadeletion".
+- Vào khu vực Thiết lập layout để thiết lập cho function Tài khoản người dùng=>datadeletion (left-main)
+
+```sql
+INSERT INTO `nv5_users_config` (`config`, `content`, `edit_time`) VALUES ('hold_deleted_username', '365', '0');
+CREATE TABLE IF NOT EXISTS nv5_users_deleted (
+    userid mediumint(8) unsigned NOT NULL,
+    md5username varchar(32) NOT NULL DEFAULT '',
+    md5email varchar(32) NOT NULL DEFAULT '',
+    request_source varchar(50) NOT NULL DEFAULT '' COMMENT 'Nguồn yêu cầu ví dụ facebook',
+    opid char(50) NOT NULL DEFAULT '',
+    confirmation_code varchar(36) NOT NULL DEFAULT '',
+    request_time int(11) unsigned NOT NULL COMMENT 'Thời điểm nhận yêu cầu',
+    issued_at int(11) unsigned NOT NULL COMMENT 'Thời điểm yêu cầu bên nguồn',
+    PRIMARY KEY (userid),
+    UNIQUE KEY openid (request_source, opid),
+    UNIQUE KEY confirmation_code (confirmation_code),
+    KEY request_time (request_time),
+    KEY md5username (md5username)
+) ENGINE=MyISAM COMMENT 'Lưu trữ thông tin thành viên đã yêu cầu xóa dữ liệu cá nhân';
+```
+Chạy trên tất cả các module ảo
+
+- Nếu giao diện của bạn có tệp themes/ten-theme/modules/users/theme.php thì bổ sung hàm như [ở đây](https://github.com/nukeviet/nukeviet/commit/cc1a106fbe985228a141e97da2462ee362124a62#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959R2062-R2085) 
+- Nếu giao diện của bạn có thư mục themes/ten-theme/modules/users/ thì chép tệp themes/default/modules/users/data_deletion.tpl sang
+
 ## 22/10/2025 Cải tiến hệ thống cache
 ```
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'cache_prefix', '');
