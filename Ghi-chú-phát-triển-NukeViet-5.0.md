@@ -1,5 +1,62 @@
 ## Phát triển 5.0.00
 
+## 14/11/2025 Cải tiến các thông báo đăng ký, lấy lại mật khẩu
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì mở lên tìm hàm `reg_validForm`. Bên trong nó tìm đoạn
+```js
+                    window.location.href = "" != b.input ? b.input : window.location.href
+                }, 6E3))
+```
+Sửa lại thành
+```js
+                    window.location.href = "" != b.input ? b.input : window.location.href
+                }, 30000))
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/theme.php thì mở lên tìm hàm `user_lostpass`. Bên trong hàm đó xác định dòng
+```php
+    $xtpl->assign('FORM_ACTION', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=lostpass');
+```
+
+Thêm xuống dưới
+```php
+
+    $password_rule = empty($global_config['nv_upass_type']) ? $nv_Lang->getGlobal('password_rule_nolimit', $global_config['nv_upassmin'], $global_config['nv_upassmax']) : $nv_Lang->getGlobal('password_rule_limit', $nv_Lang->getGlobal('upass_type_' . $global_config['nv_upass_type']), $global_config['nv_upassmin'], $global_config['nv_upassmax']);
+    $password_pattern = '/^';
+    if ($global_config['nv_upass_type'] == 1) {
+        $password_pattern .= "(?=.*[a-zA-Z])(?=.*\d)";
+    } elseif ($global_config['nv_upass_type'] == 2) {
+        $password_pattern .= "(?=.*[a-zA-Z])(?=.*\d)(?=.*[\W\_])";
+    } elseif ($global_config['nv_upass_type'] == 3) {
+        $password_pattern .= "(?=.*[a-z])(?=.*[A-Z])(?=.*\d)";
+    } elseif ($global_config['nv_upass_type'] == 4) {
+        $password_pattern .= "(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W\_])";
+    }
+    $password_pattern .= '(.){' . $global_config['nv_upassmin'] . ',' . $global_config['nv_upassmax'] . '}$/';
+
+    $xtpl->assign('PASSWORD_PATTERN', $password_pattern);
+    $xtpl->assign('PASSWORD_RULE', $password_rule);
+    $xtpl->assign('PASS_MAXLENGTH', $global_config['nv_upassmax']);
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/lostpass_form.tpl thì mở lên:
+
+Tìm:
+```html
+                    <input type="password" autocomplete="off" class="form-control" placeholder="{LANG.pass_new}" value="" name="new_password" maxlength="100" data-pattern="/^(.){3,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.password_empty}">
+```
+Thay lại thành
+```html
+                    <input type="password" autocomplete="off" class="form-control" placeholder="{LANG.pass_new}" value="" name="new_password" maxlength="{PASS_MAXLENGTH}" data-pattern="{PASSWORD_PATTERN}" data-toggle="validErrorHidden" data-event="keypress" data-mess="{PASSWORD_RULE}">
+```
+Tìm
+```html
+                    <input type="password" autocomplete="off" class="form-control" placeholder="{LANG.pass_new_re}" value="" name="re_password" maxlength="100" data-pattern="/^(.){3,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.passwordsincorrect}">
+```
+Thay lại thành
+```html
+                    <input type="password" autocomplete="off" class="form-control" placeholder="{LANG.pass_new_re}" value="" name="re_password" maxlength="{PASS_MAXLENGTH}" data-pattern="/^(.){1,}$/" data-toggle="validErrorHidden" data-event="keypress" data-mess="{GLANG.re_password_empty}">
+```
+
 ## 14/11/2025 Cải tiến thông báo tài khoản đang đợi kích hoạt lúc đăng nhập
 ```sql
 ALTER TABLE `nv5_users_reg` ADD lostactivelink int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm gửi email kích hoạt lại tài khoản lần trước' AFTER `idsite`;
