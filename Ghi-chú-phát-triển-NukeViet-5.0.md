@@ -1,5 +1,17 @@
 ## Phát triển 5.0.00
 
+## 14/11/2025 Cải tiến thông báo tài khoản đang đợi kích hoạt lúc đăng nhập
+```sql
+ALTER TABLE `nv5_users_reg` ADD lostactivelink int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm gửi email kích hoạt lại tài khoản lần trước' AFTER `idsite`;
+```
+
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì mở lên tìm hàm `login_validForm`, bên trong đó xác định điểm cuối của lệnh `if (d.status == "error") {`, bổ sung thêm điều kiện
+```js
+             else if (d.status == 'activation') {
+                $(".nv-info", a).html("<a href=\"" + d.input + "\">" + d.mess + "</a>").removeClass("error").removeClass("success").addClass("info").show();
+            }
+```
+
 ## 22/10/2025 Triển khai lệnh gọi lại xóa dữ liệu
 
 - Vào khu vực quản lý modules => Danh sách các function thuộc module “Tài khoản người dùng” (https://tên_site.com/admin/index.php?language=vi&nv=modules&op=show&mod=users) để hệ thống nhận diện function "datadeletion".
