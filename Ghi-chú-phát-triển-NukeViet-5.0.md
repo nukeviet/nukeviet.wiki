@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 16/11/2025 Cải tiến các thông báo khi đăng ký và lấy lại link kích hoạt
+Nếu giao diện của bạn có themes/ten-theme/js/users.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1669e3dd20dbaaf3608fbcfbeb24cd9a2aab7d97#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39)
+
 ## 14/11/2025 Cải tiến các thông báo đăng ký, lấy lại mật khẩu
 Nếu giao diện của bạn có themes/ten-theme/js/users.js thì mở lên tìm hàm `reg_validForm`. Bên trong nó tìm đoạn
 ```js
