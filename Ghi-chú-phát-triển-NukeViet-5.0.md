@@ -1,5 +1,45 @@
 ## Phát triển 5.0.00
 
+## 16/11/2025 Tính năng bảo mật và quyền riêng tư
+Chạy SQL này, sau khi chạy toàn bộ user đăng nhập sẽ bị thoát ra
+```sql
+TRUNCATE TABLE `nv5_users_login`;
+```
+Sau đó chạy sql
+```sql
+ALTER TABLE `nv5_users_login` ADD `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
+ALTER TABLE `nv5_users_info` ADD deletion_checkcode varchar(25) NOT NULL DEFAULT '' COMMENT 'Mã xác nhận yêu cầu xóa dữ liệu cá nhân' AFTER inform;
+ALTER TABLE `nv5_users` ADD delete_at int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm xóa tài khoản đã lên lịch' AFTER `language`;
+DROP TABLE IF EXISTS `nv5_users_deleted`;
+CREATE TABLE IF NOT EXISTS nv5_users_deleted (
+    id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    userid mediumint(8) unsigned NOT NULL,
+    request_source varchar(50) NOT NULL DEFAULT '' COMMENT 'Nguồn yêu cầu ví dụ facebook, rỗng là thành viên tự yêu cầu',
+    request_time int(11) unsigned NOT NULL COMMENT 'Thời điểm nhận yêu cầu',
+    uniqid varchar(25) NOT NULL DEFAULT '' COMMENT 'Mã phục vụ xử lý',
+    md5username varchar(32) NOT NULL DEFAULT '' COMMENT 'MD5 của username tại thời điểm xóa nếu xóa cả tài khoản',
+    md5email varchar(32) NOT NULL DEFAULT '' COMMENT 'MD5 của email tại thời điểm xóa nếu xóa cả tài khoản',
+    opid char(50) NOT NULL DEFAULT '' COMMENT 'ID bên nguồn yêu cầu',
+    confirmation_code varchar(36) NOT NULL DEFAULT '' COMMENT 'Mã xác nhận yêu cầu xóa dữ liệu cá nhân, UUIDv4 application tự sinh',
+    issued_at int(11) unsigned NOT NULL COMMENT 'Thời điểm yêu cầu bên nguồn',
+    status int(11) NOT NULL DEFAULT '0' COMMENT 'Trạng thái xử lý: 0: Chưa xử lý, 1: Đang xử lý, -time: lỗi, +time: thời gian hoàn thành',
+    PRIMARY KEY (id),
+    KEY idx_userid_request_source (userid, request_source),
+    KEY request_time (request_time),
+    KEY uniqid (uniqid),
+    KEY md5username (md5username)
+) ENGINE=MyISAM COMMENT 'Lưu trữ thông tin thành viên đã yêu cầu xóa dữ liệu cá nhân';
+```
+
+Thêm crontab nếu chỉ có tiếng Việt
+```sql
+INSERT INTO `nv5_cronjobs` (`start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`) VALUES (1764132059, 360, 0, 'user_datadeletion_handling.php', 'cron_user_datadeletion_handling', '', 0, 1, 1, 0, 0, 'Xóa dữ liệu người dùng đã lên lịch');
+```
+Nếu có tiếng Việt + Anh
+```sql
+INSERT INTO `nv5_cronjobs` (`start_time`, `inter_val`, `inter_val_type`, `run_file`, `run_func`, `params`, `del`, `is_sys`, `act`, `last_time`, `last_result`, `vi_cron_name`, `en_cron_name`) VALUES (1764132059, 360, 0, 'user_datadeletion_handling.php', 'cron_user_datadeletion_handling', '', 0, 1, 1, 0, 0, 'Xóa dữ liệu người dùng đã lên lịch', 'Handling scheduled user data deletion');
+```
+
 ## 16/11/2025 Cải tiến các thông báo khi đăng ký và lấy lại link kích hoạt
 Nếu giao diện của bạn có themes/ten-theme/js/users.js thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/1669e3dd20dbaaf3608fbcfbeb24cd9a2aab7d97#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39)
 
