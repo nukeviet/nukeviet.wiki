@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 04/12/2025 Cải tiến giao diện main banners
+- Nếu giao diện của bạn có themes/ten-theme/modules/banners/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6d4537244a5dccee172478bc8d8f60be949031bd#diff-38cd557ce16d7db611ebcfdce0b067a2cb05fe3f225f469fcb3e8a736cf15fd8)
+- Nếu giao diện của bạn có themes/ten-theme/modules/banners/home.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6d4537244a5dccee172478bc8d8f60be949031bd#diff-be70c1074f8f99c0fb867d859ecb228e6584423a43bada3e7d9521f86142de67)
+
 ## 16/11/2025 Tính năng bảo mật và quyền riêng tư
 Chạy SQL này, sau khi chạy toàn bộ user đăng nhập sẽ bị thoát ra
 ```sql
