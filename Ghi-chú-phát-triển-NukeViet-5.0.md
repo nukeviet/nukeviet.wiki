@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 13/12/2025 Chuyển xử lý post comment từ text sang json
+Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì mở lên tìm hàm `nv_commment_reload` và thay thế toàn bộ hàm đó thành như ở đây   
+https://github.com/nukeviet/nukeviet/blob/54f93606ef7d29bb0b29e609ba31be28ccde69ed/src/themes/default/js/comment.js#L69-L93 
+
 ## 04/12/2025 Cải tiến giao diện main banners
 - Nếu giao diện của bạn có themes/ten-theme/modules/banners/theme.php thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6d4537244a5dccee172478bc8d8f60be949031bd#diff-38cd557ce16d7db611ebcfdce0b067a2cb05fe3f225f469fcb3e8a736cf15fd8)
 - Nếu giao diện của bạn có themes/ten-theme/modules/banners/home.tpl thì cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/6d4537244a5dccee172478bc8d8f60be949031bd#diff-be70c1074f8f99c0fb867d859ecb228e6584423a43bada3e7d9521f86142de67)
