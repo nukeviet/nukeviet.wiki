@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 15/12/2025 Thay đổi cơ chế thích/không thích bình luận sang json
+Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì mở lên tìm hàm `commLike` và thay thế toàn bộ hàm đó thành như ở đây   
+https://github.com/nukeviet/nukeviet/blob/f2edfb79235d3932f3ccc67fe0d48f5ae78fb023/src/themes/default/js/comment.js#L44-L51 
+
 ## 13/12/2025 Chuyển xử lý post comment từ text sang json
 Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì mở lên tìm hàm `nv_commment_reload` và thay thế toàn bộ hàm đó thành như ở đây   
 https://github.com/nukeviet/nukeviet/blob/54f93606ef7d29bb0b29e609ba31be28ccde69ed/src/themes/default/js/comment.js#L69-L93 
