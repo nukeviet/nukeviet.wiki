@@ -1,5 +1,57 @@
 ## Phát triển 5.0.00
 
+## 14/01/2026 Cập nhật giao diện trang tác giả
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì mở lên:  
+Tìm hàm `author_theme` bên trong nó xác định dòng `$xtpl->assign('IMGWIDTH1', $module_config[$module_name]['homewidth']);`. Thêm sau dòng đó:
+```php
+    $xtpl->assign('AUTHOR_LIST_TITLE', $nv_Lang->getModule('list_articles_by_author', $author_info['pseudonym']));
+    $xtpl->parse('main.author_list_title');
+```
+Tìm
+```php
+            $xtpl->parse('main.topic');
+```
+Thêm lên trên
+```php
+            $xtpl->parse('main.topic.h3');
+```
+
+Tìm hàm `topic_theme` bên trong đó xác định
+```php
+            $xtpl->parse('main.topic')
+```
+Thêm lên trên dòng đó
+```php
+            $xtpl->parse('main.topic.h2');
+```
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/topic.tpl thì mở lên:   
+Tìm:
+```html
+<!-- BEGIN: topic -->
+```
+Thêm lên trên
+```html
+<!-- BEGIN: author_list_title -->
+<h2 class="author-article-title">
+    {AUTHOR_LIST_TITLE}
+</h2>
+<!-- END: author_list_title -->
+```
+Tìm 
+```html
+        <h2 class="h3"><a href="{TOPIC.link}" title="{TOPIC.title}" {TOPIC.target_blank}>{TOPIC.title}</a></h2>
+```
+Sửa thành
+```html
+        <!-- BEGIN: h2 -->
+        <h2 class="h3"><a href="{TOPIC.link}" title="{TOPIC.title}" {TOPIC.target_blank}>{TOPIC.title}</a></h2>
+        <!-- END: h2 -->
+        <!-- BEGIN: h3 -->
+        <h3><a href="{TOPIC.link}" title="{TOPIC.title}" {TOPIC.target_blank}>{TOPIC.title}</a></h3>
+        <!-- END: h3 -->
+```
+
 ## 15/12/2025 Thay đổi cơ chế thích/không thích, xóa bình luận sang json
 Nếu giao diện của bạn có themes/ten-theme/js/comment.js thì mở lên: 
 - Tìm hàm `commLike` và thay thế toàn bộ hàm đó thành như [ở đây](https://github.com/nukeviet/nukeviet/blob/f2edfb79235d3932f3ccc67fe0d48f5ae78fb023/src/themes/default/js/comment.js#L44-L51)   
