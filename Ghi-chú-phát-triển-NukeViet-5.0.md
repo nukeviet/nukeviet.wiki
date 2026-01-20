@@ -228,7 +228,7 @@ CREATE TABLE IF NOT EXISTS nv5_users_deleted (
 Chạy trên tất cả các module ảo
 
 - Nếu giao diện của bạn có tệp themes/ten-theme/modules/users/theme.php thì bổ sung hàm như [ở đây](https://github.com/nukeviet/nukeviet/commit/cc1a106fbe985228a141e97da2462ee362124a62#diff-0029cf87b6d4c6d1368b6c50b27835783a9ea5d3261ba918fcf0d55ca9753959R2062-R2085) 
-- Nếu giao diện của bạn có thư mục themes/ten-theme/modules/users/ thì chép tệp themes/default/modules/users/data_deletion.tpl sang
+- Nếu giao diện của bạn có thư mục themes/ten-theme/modules/users/ thì chép tệp themes/default/modules/users/data_deletion*.tpl sang, có 4 tệp
 
 ## 22/10/2025 Cải tiến hệ thống cache
 ```
