@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 02/02/2026 Thêm bật tắt block với máy chủ tìm kiếm
+```sql
+ALTER TABLE nv5_vi_blocks_groups ADD COLUMN bot_visible TINYINT(1) DEFAULT '1' COMMENT 'Hiển thị với bot' AFTER active;
+```
+Chú ý đa ngôn ngữ.
+
 ## 14/01/2026 Cập nhật giao diện trang tác giả
 Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì mở lên:  
 Tìm hàm `author_theme` bên trong nó xác định dòng `$xtpl->assign('IMGWIDTH1', $module_config[$module_name]['homewidth']);`. Thêm sau dòng đó:
