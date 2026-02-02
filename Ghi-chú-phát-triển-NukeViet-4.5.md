@@ -350,7 +350,8 @@ figure {
 ...
 }
 ```
-Nếu bên trong dấu ... có `text-align: center;` thì sửa `figure {` thành `figure:not(.table):not(.media):not(.nv-media) {`
+Nếu bên trong dấu ... có `text-align: center;` thì sửa `figure {` thành `figure:not(.table):not(.media):not(.nv-media) {`  
+Đồng thời bên trong `margin: 5px 0 10px 0;` hai tham số left right cần để auto ví dụ `margin: 5px auto 10px auto;`
 
 ### Cải tiến quyền sử dụng module Zalo
 ```sql
