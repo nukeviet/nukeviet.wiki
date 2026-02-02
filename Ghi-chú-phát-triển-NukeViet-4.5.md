@@ -353,6 +353,31 @@ figure {
 Nếu bên trong dấu ... có `text-align: center;` thì sửa `figure {` thành `figure:not(.table):not(.media):not(.nv-media) {`  
 Đồng thời bên trong `margin: 5px 0 10px 0;` hai tham số left right cần để auto ví dụ `margin: 5px auto 10px auto;`
 
+Tìm
+```css
+.image-style-block-align-right {
+    margin-right: 0;
+    margin-left: auto;
+}
+
+.image-style-block-align-left {
+    margin-left: 0;
+    margin-right: auto;
+}
+```
+Sửa lại thành
+```css
+.image-style-block-align-right {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+.image-style-block-align-left {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+```
+
 ### Cải tiến quyền sử dụng module Zalo
 ```sql
 UPDATE `nv4_authors_module` SET `act_2`=1 WHERE `module`='zalo';
