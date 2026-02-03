@@ -1,3 +1,59 @@
+## Phiên bản 4.5.08
+
+### Sửa không hiển thị icon ở trình phát Audio module news
+
+Vào cấu hình => Thiết lập tiêu đề HTTP => Cấu hình CSP thêm chỗ connect-src giá trị `cdn.plyr.io`
+
+### Sửa lỗi xung đột với Ckeditor 4 cũ
+
+> Hướng dẫn này không bắt buộc
+
+Mở themes/ten-theme/css/style.css tìm:
+```css
+figure:not(.table):not(.media):not(.nv-media) {
+```
+Bên trong đoạn đó sửa margin giá trị left right thành auto. Ví dụ sửa:
+```css
+figure:not(.table):not(.media):not(.nv-media) {
+    position: relative;
+    margin: 5px 0 10px 0;
+    text-align: center;
+}
+```
+Thành
+```css
+figure:not(.table):not(.media):not(.nv-media) {
+    position: relative;
+    margin: 5px auto 10px auto;
+    text-align: center;
+}
+```
+
+Tìm:
+```css
+.image-style-block-align-right {
+    margin-right: 0;
+    margin-left: auto;
+}
+
+.image-style-block-align-left {
+    margin-left: 0;
+    margin-right: auto;
+}
+```
+Sửa thành:
+```css
+.image-style-block-align-right {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+.image-style-block-align-left {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+```
+
 ## Phiên bản 4.5.07
 
 ### Tích hợp CKEditor 5 phiên bản 47.0.0 và gỡ bỏ CKEditor 4
