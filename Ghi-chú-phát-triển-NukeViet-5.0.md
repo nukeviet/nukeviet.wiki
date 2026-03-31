@@ -1,5 +1,68 @@
 ## Phát triển 5.0.00
 
+## 31/03/2026 Cập nhật cách xử lý js Oauth
+Mở themes/ten-theme/js/main.js tìm và xóa
+```js
+function openID_result() {
+    var resElement = $("#openidResult");
+    resElement.fadeIn();
+    setTimeout(function() {
+        if (resElement.data('redirect') != '') {
+            window.location.href = resElement.data('redirect');
+        } else if (resElement.data('result') == 'success') {
+            location.reload();
+        } else {
+            resElement.hide(0).html('').data('result', '').data('redirect', '');
+        }
+    }, 5000);
+}
+```
+Tìm và xóa
+```js
+    //OpenID
+    $("#openidBt").on("click", function() {
+        openID_result();
+        return !1
+    });
+```
+
+Mở themes/ten-theme/layout/footer_only.tpl:   
+Tìm
+```html
+        <div id="openidResult" class="nv-alert" style="display:none"></div>
+```
+Sửa thành
+```html
+        <div id="openidResult" data-sso-domain="{SSO_REGISTER_DOMAIN}" class="nv-alert" style="display:none"></div>
+```
+
+Tìm và xóa:
+```html
+        <!-- BEGIN: crossdomain_listener -->
+        <script type="text/javascript">
+        function nvgSSOReciver(event) {
+            if (event.origin !== '{SSO_REGISTER_ORIGIN}') {
+                return false;
+            }
+            if (event.data == 'nv.reload') {
+                location.reload();
+            }
+        }
+        window.addEventListener('message', nvgSSOReciver, false);
+        </script>
+        <!-- END: crossdomain_listener -->
+```
+
+Mở themes/ten-theme/theme.php tìm và xóa:
+```php
+    if (defined('SSO_REGISTER_DOMAIN')) {
+        /** @disregard P1011 */
+        // phpcs:ignore
+        $xtpl->assign('SSO_REGISTER_ORIGIN', SSO_REGISTER_DOMAIN);
+        $xtpl->parse('main.crossdomain_listener');
+    }
+```
+
 ## 02/02/2026 Thêm bật tắt block với máy chủ tìm kiếm
 ```sql
 ALTER TABLE nv5_vi_blocks_groups ADD COLUMN bot_visible TINYINT(1) DEFAULT '1' COMMENT 'Hiển thị với bot' AFTER active;
