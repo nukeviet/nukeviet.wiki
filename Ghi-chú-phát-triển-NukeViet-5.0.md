@@ -1,5 +1,60 @@
 ## Phát triển 5.0.00
 
+## 10/04/2026 Sửa giao diện module page
+Mở themes/ten-theme/modules/page/theme.php tìm hàm nv_page_main, trong đó:   
+Sửa: 
+```php
+        $xtpl->assign('ADMIN_CHECKSS', md5($row['id'] . NV_CHECK_SESSION));
+        $xtpl->assign('ADMIN_EDIT', NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=content&amp;id=' . $row['id']);
+```
+Thành
+```php
+        $xtpl->assign('ADMIN_CHECKSS', $row['admin_checkss']);
+        $xtpl->assign('ADMIN_EDIT', $row['admin_edit']);
+```
+Tìm hàm nv_page_main_list trong đó:  
+Xóa:
+```php
+            if (!empty($row['image'])) {
+                if (file_exists(NV_ROOTDIR . '/' . NV_ASSETS_DIR . '/' . $module_upload . '/' . $row['image'])) {
+                    $row['image'] = NV_BASE_SITEURL . NV_ASSETS_DIR . '/' . $module_upload . '/' . $row['image'];
+                } elseif (file_exists(NV_ROOTDIR . '/' . NV_UPLOADS_DIR . '/' . $module_upload . '/' . $row['image'])) {
+                    $row['image'] = NV_BASE_SITEURL . NV_UPLOADS_DIR . '/' . $module_upload . '/' . $row['image'];
+                } else {
+                    $row['image'] = '';
+                }
+                $row['imagealt'] = !empty($row['imagealt']) ? $row['imagealt'] : $row['title'];
+            }
+
+```
+Sửa 
+```php
+                $xtpl->assign('ADMIN_CHECKSS', md5($row['id'] . NV_CHECK_SESSION));
+                $xtpl->assign('ADMIN_EDIT', NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=content&amp;id=' . $row['id']);
+```
+Thành:
+```php
+                $xtpl->assign('ADMIN_CHECKSS', $row['admin_checkss']);
+                $xtpl->assign('ADMIN_EDIT', $row['admin_edit']);
+```
+
+Mở themes/ten-theme/js/page.js tìm
+```js
+                var r_split = res.split('_');
+                if (r_split[0] == 'OK') {
+                    window.location.href = strHref;
+                } else {
+                    alert(nv_is_del_confirm[2]);
+                }
+```
+Sửa thành
+```js
+                if (!res.success) {
+                    return nukeviet.alert(res.text);
+                }
+                location.reload();
+```
+
 ## 10/04/2026 Sửa các block menu
 Nếu giao diện có themes/ten-theme/module/menu/:
 
@@ -13,6 +68,12 @@ Nếu có sửa thành
 ```php
     require pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME) . '/menu_config.php';
 ```
+
+## 09/04/2026 Cập nhật để chạy future và default + các giao diện tùy biến được song song
+
+- Chép tools/default-to-other-theme/update-theme.php vào thư mục gốc website của bạn (chứa api.php)
+- Đăng nhập quản trị tối cao và chạy https://domain.com/update-theme.php và xử lý đến khi có thông báo thành công.
+- Từ giờ bạn sửa toàn bộ ở giao diện tùy biến, không quan tâm giao diện default nữa.
 
 ## 31/03/2026 Cập nhật cách xử lý js Oauth
 Mở themes/ten-theme/js/main.js tìm và xóa
