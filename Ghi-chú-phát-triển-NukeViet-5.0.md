@@ -5,7 +5,7 @@ Nếu giao diện có themes/ten-theme/module/menu/:
 
 Chép themes/default/module/menu/menu_config.php sang giao diện của bạn.
 
-Mở các tệp php lên tìm:
+Mở các tệp php trong thư mục đó lên, tìm:
 ```php
     require NV_ROOTDIR . '/modules/menu/menu_config.php';
 ```
