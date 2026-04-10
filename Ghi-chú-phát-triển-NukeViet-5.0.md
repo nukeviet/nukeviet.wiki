@@ -1,5 +1,19 @@
 ## Phát triển 5.0.00
 
+## 10/04/2026 Sửa các block menu
+Nếu giao diện có themes/ten-theme/module/menu/:
+
+Chép themes/default/module/menu/menu_config.php sang giao diện của bạn.
+
+Mở các tệp php lên tìm:
+```php
+    require NV_ROOTDIR . '/modules/menu/menu_config.php';
+```
+Nếu có sửa thành
+```php
+    require pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME) . '/menu_config.php';
+```
+
 ## 31/03/2026 Cập nhật cách xử lý js Oauth
 Mở themes/ten-theme/js/main.js tìm và xóa
 ```js
