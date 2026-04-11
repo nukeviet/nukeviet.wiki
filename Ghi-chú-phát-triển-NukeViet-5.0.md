@@ -1,5 +1,52 @@
 ## Phát triển 5.0.00
 
+## 11/04/2026 Sửa giao diện module voting 
+- Trước khi đưa code lên hãy vào phpmyadmin chạy SQL sau:
+```sql
+DELIMITER //
+
+DROP PROCEDURE IF EXISTS _migrate_voting_blocks //
+
+CREATE PROCEDURE _migrate_voting_blocks()
+BEGIN
+    DECLARE v_lang VARCHAR(10);
+    DECLARE done   INT DEFAULT FALSE;
+    DECLARE cur CURSOR FOR
+        SELECT lang FROM nv5_setup_language WHERE setup = 1;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+    -- Đặt biến bên trong procedure để tránh mất context khi chạy trong phpMyAdmin
+    SET @configValue = 'a:2:{s:3:"vid";i:0;s:9:"show_type";s:6:"random";}';
+
+    OPEN cur;
+    lang_loop: LOOP
+        FETCH cur INTO v_lang;
+        IF done THEN LEAVE lang_loop; END IF;
+
+        SET @sql = CONCAT(
+            'UPDATE nv5_', v_lang, '_blocks_groups ',
+            'SET file_name = ''global.voting.php'', config = @configValue ',
+            'WHERE file_name = ''global.voting_random.php'' ',
+            'AND module IN (',
+                'SELECT title FROM nv5_', v_lang, '_modules WHERE module_file = ''voting''',
+            ')'
+        );
+        PREPARE stmt FROM @sql;
+        EXECUTE stmt;
+        DEALLOCATE PREPARE stmt;
+
+    END LOOP;
+    CLOSE cur;
+END //
+
+DELIMITER ;
+
+CALL _migrate_voting_blocks();
+DROP PROCEDURE IF EXISTS _migrate_voting_blocks;
+```
+- Chép xóa themes/ten-theme/modules/voting và chép bên default sang
+- Chép xóa themes/ten-theme/js/voting.js và chép bên default sang
+
 ## 11/04/2026 Sửa giao diện module comment
 - Chép themes/default/modules/comment/tpl.php sang giao diện của bạn
 - Mở themes/ten-theme/js/comment.js:
