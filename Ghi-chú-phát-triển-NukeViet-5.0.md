@@ -1,5 +1,62 @@
 ## Phát triển 5.0.00
 
+## 11/04/2026 Sửa giao diện module comment
+- Chép themes/default/modules/comment/tpl.php sang giao diện của bạn
+- Mở themes/ten-theme/js/comment.js:
+
+Tìm `$(function() {` thêm lên trên nó:
+```js
+var cmtEditorCallback = (editor) => {
+    let eventInited = false;
+    editor.model.document.on('change', () => {
+        if (!eventInited) {
+            eventInited = true;
+            return;
+        }
+        const commentform = $('#formcomment form');
+        $('.confirm', commentform).slideDown();
+    });
+};
+
+```
+
+Xóa:
+```js
+    if (window.nveditor && window.nveditor['commentcontent']) {
+        window.nveditor['commentcontent'].model.document.on('change', () => {
+            $('.confirm', commentform).slideDown();
+        });
+    }
+
+```
+- Mở themes/ten-theme/modules/comment/main.tpl tìm
+```html
+                            editorId: 'commentcontent'
+```
+Sửa thành
+```html
+                            editorId: 'commentcontent',
+                            initCallback: 'cmtEditorCallback'
+```
+
+## 10/04/2026 Sửa giao diện module news
+- Tìm ở đâu có dùng hàm `get_homeimgfile` của module news thì chuyển sang dùng hàm `extend_articles`
+- Chép hai hàm `nv_link_edit_page` và `nv_link_delete_page` từ themes/default/modules/news/theme.php sang giao diện của bạn
+- Mở themes/ten-theme/js/news.js tìm `=del_content&` sửa thành `=content-del&`
+- Mở themes/ten-theme/modules/news/topic.tpl
+
+```html
+        <a href="{TOPIC.link}" title="{TOPIC.title}" {TOPIC.target_blank}><img alt="{TOPIC.alt}" src="{TOPIC.src}" width="{TOPIC.width}" class="img-thumbnail pull-left imghome" /></a>
+```
+Sửa thành
+```html
+        <a href="{TOPIC.link}" title="{TOPIC.title}" {TOPIC.target_blank}><img alt="{TOPIC.alt}" src="{TOPIC.imghome}" width="{TOPIC.width}" class="img-thumbnail pull-left imghome" /></a>
+```
+Tức đổi chữ `src` thành `imghome` của biến TOPIC
+
+- Mở themes/ten-theme/modules/news/theme.php:
+  - Tìm `$topic_array_i['src']` sửa thành `$topic_array_i['imghome']` có 2 chỗ như vậy ở hàm topic_theme và author_theme
+
 ## 10/04/2026 Sửa giao diện module page
 Mở themes/ten-theme/modules/page/theme.php tìm hàm nv_page_main, trong đó:   
 Sửa: 
