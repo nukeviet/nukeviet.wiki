@@ -44,8 +44,8 @@ DELIMITER ;
 CALL _migrate_voting_blocks();
 DROP PROCEDURE IF EXISTS _migrate_voting_blocks;
 ```
-- Chép xóa themes/ten-theme/modules/voting và chép bên default sang
-- Chép xóa themes/ten-theme/js/voting.js và chép bên default sang
+- Xóa thư mục themes/ten-theme/modules/voting và chép bên default sang
+- Xóa file themes/ten-theme/js/voting.js và chép bên default sang
 
 ## 11/04/2026 Sửa giao diện module comment
 - Chép themes/default/modules/comment/tpl.php sang giao diện của bạn
