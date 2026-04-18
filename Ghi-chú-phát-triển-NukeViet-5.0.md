@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 18/04/2026 Đổi tên namespace Uapi
+
+Tìm trong các module của bạn:
+- Đổi tên thư mục uapi thành Uapi. Ví dụ `modules/inform/uapi` => `modules/inform/Uapi`
+- Tìm các tệp trong thư mục đó đổi uapi thành Uapi. Ví dụ sửa `namespace NukeViet\Module\inform\uapi;` thành `namespace NukeViet\Module\inform\Uapi;`
+
 ## 11/04/2026 Sửa giao diện module voting 
 - Trước khi đưa code lên hãy vào phpmyadmin chạy SQL sau:
 ```sql
