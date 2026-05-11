@@ -1,5 +1,31 @@
 ## Phát triển 5.0.00
 
+## 11/05/2026 Xóa module freecontent
+Tìm kiếm xem bạn đang dùng block của module freecontent ở đâu:
+- Tìm từ khóa freecontent trong thư mục themes/ten_theme/blocks
+- Kết quả các SQL sau:
+```sql
+-- Theo ngôn ngữ
+SELECT * FROM nv5_vi_blocks_groups WHERE module='freecontent' AND theme='ten_theme';
+```
+
+Nếu có dùng, hãy nghiên cứu cách chuyển qua block của module khác như menu hoặc banners.
+
+SQL xóa:
+```sql
+DELETE FROM `nv5_config` WHERE module='freecontent';
+DELETE FROM `nv5_setup_extensions` WHERE type='module' AND title='freecontent';
+
+-- Block theo ngôn ngữ
+DELETE FROM `nv5_vi_blocks_weight` WHERE bid IN(
+	SELECT bid FROM nv5_vi_blocks_groups WHERE module='freecontent'
+);
+DELETE FROM nv5_vi_blocks_groups WHERE module='freecontent';
+
+-- Module theo ngôn ngữ
+DELETE FROM `nv5_vi_modules` WHERE `module_file`='freecontent';
+```
+
 ## 18/04/2026 Đổi tên namespace Uapi
 
 Tìm trong các module của bạn:
