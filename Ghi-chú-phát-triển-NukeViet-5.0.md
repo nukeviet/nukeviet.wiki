@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 12/05/2026 Cập nhật giao diện module statistics
+Do có nhiều thay đổi nên chép themes/default/modules/statistics/theme.php sang giao diện của bạn
+
 ## 11/05/2026 Xóa module freecontent
 Tìm kiếm xem bạn đang dùng block của module freecontent ở đâu:
 - Tìm từ khóa freecontent trong thư mục themes/ten_theme/blocks
