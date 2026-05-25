@@ -20,6 +20,20 @@ DELETE FROM nv4_vi_modfuncs WHERE func_name='instant-rss' AND in_module='news';
 
 Đăng nhập quyền quản trị tối cao, [[ đưa file này | /delete-fbinstance/update.php ]] lên hosting và chạy https://domain.com/update.php để xem màn hình có chữ `Xong!` ở cuối cùng là thành công.
 
+### Chỉnh sửa chức năng bình luận
+
+Các module sử dụng chức năng bình luận bắt buộc phải cập nhật như sau:   
+Tìm trong code chỗ tạo checkss như sau:
+```php
+        $checkss = md5($module_name . '-' . $area . '-' . NV_COMM_ID . '-' . $allowed . '-' . NV_CACHE_PREFIX);
+```
+Sửa thành
+```php
+        $checkss = md5($module_name . '-' . $area . '-' . NV_COMM_ID . '-' . $allowed . '-' . NV_CHECK_SESSION);
+```
+
+Tức đổi `NV_CACHE_PREFIX` thành `NV_CHECK_SESSION`. Xác định module có dùng comment của hệ thống bằng cách kiểm tra modules/ten-module/action_mysql.php có insert `activecomm` vào bảng `NV_CONFIG_GLOBALTABLE`
+
 ## Phiên bản 4.5.08
 
 ### Sửa các nút chia sẻ mạng xã hội
