@@ -7,6 +7,8 @@ $db->dblikeescape($value, $is_prepared = false)
 * Mặc định $is_prepared = false dùng khi ghép chuỗi trực tiếp. 
 * Nếu dùng Prepared Statement (bindValue), hãy truyền true: $db->dblikeescape($value, true) để tránh lỗi double-escaping.
 
+Sửa code hiện tại: Tìm từ khóa `->dblikeescape` trong code của bạn, nếu kết quả của nó dùng trong bindValue/bindParam thì thêm tham số true, không thì không cần làm gì. 
+
 ## 25/05/2026 Xóa chức năng bài viết tức thời Facebook
 
 SQL (Chú ý đa ngôn ngữ và ảo hóa):
