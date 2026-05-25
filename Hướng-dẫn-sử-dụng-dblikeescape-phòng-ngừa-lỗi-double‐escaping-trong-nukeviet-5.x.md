@@ -1,4 +1,4 @@
-# HƯỚNG DẪN KỸ THUẬT: SỬ DỤNG `dblikeescape()` & PHÒNG NGỪA LỖI DOUBLE-ESCAPING TRONG NUKEVIET 5.X
+# Hướng dẫn sử dụng dblikeescape phòng ngừa lỗi double‐escaping trong nukeviet 5.x
 
 ### 1. Vấn đề (Bug cũ)
 Trước đây, hàm `$db->dblikeescape($value)` mặc định gọi hàm `$db->quote()` để escape các ký tự nháy đơn `'` và nháy kép `"`. 
