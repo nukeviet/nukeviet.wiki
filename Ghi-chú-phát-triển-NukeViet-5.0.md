@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 25/05/2026 Sử dụng dblikeescape phòng ngừa lỗi double‐escaping trong nukeviet 5.x
+[Xem chi tiết dblikeescape ](https://github.com/nukeviet/nukeviet/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-s%E1%BB%AD-d%E1%BB%A5ng-dblikeescape-ph%C3%B2ng-ng%E1%BB%ABa-l%E1%BB%97i-double%E2%80%90escaping-trong-nukeviet-5.x)
+
 ## 25/05/2026 Xóa chức năng bài viết tức thời Facebook
 
 SQL (Chú ý đa ngôn ngữ và ảo hóa):
