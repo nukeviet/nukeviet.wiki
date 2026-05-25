@@ -1,5 +1,25 @@
 ## Phát triển 5.0.00
 
+## 25/05/2026 Xóa chức năng bài viết tức thời Facebook
+
+SQL (Chú ý đa ngôn ngữ và ảo hóa):
+```sql
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_active';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_template';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_httpauth';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_username';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_password';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_livetime';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_gettime';
+DELETE FROM nv5_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_auto';
+
+ALTER TABLE nv5_vi_news_row_histories DROP instant_active, DROP instant_template, DROP instant_creatauto;
+
+DELETE FROM nv5_vi_modfuncs WHERE func_name='instant-rss' AND in_module='news';
+```
+
+Đăng nhập quyền quản trị tối cao, [[ đưa file này | /delete-fbinstance/update.php ]] lên hosting và chạy https://domain.com/update.php để xem màn hình có chữ `Xong!` ở cuối cùng là thành công.
+
 ## 22/05/2026 Cập nhật lên PDF.js v5
 - Tìm trong các tệp php của module, giao diện của bạn hàm có tên `nv_theme_viewpdf`. Nếu nó chỉ có một tham số truyền vào là url của file pdf thì chỉ cần xóa hàm đó đi. Nếu nó khác tham số hãy tìm cách xóa hàm và chuyển lệnh gọi hàm bằng hàm `nv_theme_viewpdf` được định nghĩa (tại đây)[https://github.com/nukeviet/nukeviet/blob/6b9a1ff875165c9a807c0500da50871f5820fb95/src/includes/functions.php#L4551]
 - Sau khi làm bước trên, hãy tìm mở rộng bằng từ khóa `pdf.js` để xác định trong module/giao diện những chỗ gọi giao diện xem pdf, xóa và chuyển lệnh gọi nó thành cách dùng của hàm `nv_theme_viewpdf` như bên trên.
