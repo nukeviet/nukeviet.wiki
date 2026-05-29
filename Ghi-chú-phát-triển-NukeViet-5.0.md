@@ -31,7 +31,7 @@ DELETE FROM nv5_vi_modfuncs WHERE func_name='instant-rss' AND in_module='news';
 Đăng nhập quyền quản trị tối cao, [[ đưa file này | /delete-fbinstance/update.php ]] lên hosting và chạy https://domain.com/update.php để xem màn hình có chữ `Xong!` ở cuối cùng là thành công.
 
 ## 22/05/2026 Cập nhật lên PDF.js v5
-- Tìm trong các tệp php của module, giao diện của bạn hàm có tên `nv_theme_viewpdf`. Nếu nó chỉ có một tham số truyền vào là url của file pdf thì chỉ cần xóa hàm đó đi. Nếu nó khác tham số hãy tìm cách xóa hàm và chuyển lệnh gọi hàm bằng hàm `nv_theme_viewpdf` được định nghĩa (tại đây)[https://github.com/nukeviet/nukeviet/blob/6b9a1ff875165c9a807c0500da50871f5820fb95/src/includes/functions.php#L4551]
+- Tìm trong các tệp php của module, giao diện của bạn hàm có tên `nv_theme_viewpdf`. Nếu nó chỉ có một tham số truyền vào là url của file pdf thì chỉ cần xóa hàm đó đi. Nếu nó khác tham số hãy tìm cách xóa hàm và chuyển lệnh gọi hàm bằng hàm `nv_theme_viewpdf` được định nghĩa [tại đây](https://github.com/nukeviet/nukeviet/blob/6b9a1ff875165c9a807c0500da50871f5820fb95/src/includes/functions.php#L4551)
 - Sau khi làm bước trên, hãy tìm mở rộng bằng từ khóa `pdf.js` để xác định trong module/giao diện những chỗ gọi giao diện xem pdf, xóa và chuyển lệnh gọi nó thành cách dùng của hàm `nv_theme_viewpdf` như bên trên.
 
 ## 12/05/2026 Cập nhật giao diện module statistics
