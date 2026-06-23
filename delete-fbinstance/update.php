@@ -29,6 +29,46 @@ foreach ($global_config['setup_langs'] as $lang) {
     while ($module = $result->fetch()) {
         echo "Xóa trên module " . $module['title'] . ":\n";
 
+        // Xóa loạt config
+        $keys = [
+            'instant_articles_active',
+            'instant_articles_template',
+            'instant_articles_httpauth',
+            'instant_articles_username',
+            'instant_articles_password',
+            'instant_articles_livetime',
+            'instant_articles_gettime',
+            'instant_articles_auto',
+        ];
+        foreach ($keys as $key) {
+            echo "Drop config " . $key . " =&gt; ";
+            try {
+                $db->query("DELETE FROM " . NV_CONFIG_GLOBALTABLE . " WHERE lang='" . $lang . "' AND module='" . $module['title'] . "'
+                AND config_name='" . $key . "'");
+                echo "OK\n";
+            } catch (\Exception $e) {
+                echo "Failed: " . $e->getMessage() . "\n";
+            }
+        }
+
+        // Xóa bảng history
+        echo "Drop INDEX instant_active cat " . $catid . " =&gt; ";
+        try {
+            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $module['module_data'] . "_row_histories DROP instant_active, DROP instant_template, DROP instant_creatauto");
+            echo "OK\n";
+        } catch (\Exception $e) {
+            echo "Failed: " . $e->getMessage() . "\n";
+        }
+
+        // Xóa bảng modfuncs
+        echo "Delete from modfuncs =&gt; ";
+        try {
+            $db->query("DELETE FROM " . $db_config['prefix'] . "_" . $lang . "_modfuncs WHERE func_name='instant-rss' AND in_module='" . $module['title'] . "';");
+            echo "OK\n";
+        } catch (\Exception $e) {
+            echo "Failed: " . $e->getMessage() . "\n";
+        }
+
         $sql = "SELECT catid FROM " . $db_config['prefix'] . "_" . $lang . "_" . $module['module_data'] . "_cat";
         $catids = $db->query($sql)->fetchAll(PDO::FETCH_COLUMN);
 

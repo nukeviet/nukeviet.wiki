@@ -2,22 +2,6 @@
 
 ### Xóa bỏ chức năng bài viết tức thời của Facebook
 
-SQL (Chú ý đa ngôn ngữ và ảo hóa):
-```sql
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_active';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_template';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_httpauth';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_username';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_password';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_livetime';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_gettime';
-DELETE FROM nv4_config WHERE lang='vi' AND module='news' AND config_name='instant_articles_auto';
-
-ALTER TABLE nv4_vi_news_row_histories DROP instant_active, DROP instant_template, DROP instant_creatauto;
-
-DELETE FROM nv4_vi_modfuncs WHERE func_name='instant-rss' AND in_module='news';
-```
-
 Đăng nhập quyền quản trị tối cao, [[ đưa file này | /delete-fbinstance/update.php ]] lên hosting và chạy https://domain.com/update.php để xem màn hình có chữ `Xong!` ở cuối cùng là thành công.
 
 ### Chỉnh sửa chức năng bình luận
