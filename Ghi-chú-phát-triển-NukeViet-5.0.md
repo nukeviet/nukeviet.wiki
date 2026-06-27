@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 27/06/2026 Cài đặt thư viện firebase/php-jwt
+Kiểm tra lại nếu bạn có composer.json ngay webroot mà có `require firebase/php-jwt` thì remove nó cho gọn. Vì hiện tại core đã tích hợp sẵn
+
 ## 25/05/2026 Thay đổi  $db->dblikeescape
 ```php
 $db->dblikeescape($value, $is_prepared = false) 
