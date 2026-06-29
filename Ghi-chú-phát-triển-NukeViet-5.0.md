@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 29/06/2026 Thay đổi cột ngày sinh của user
+```sql
+ALTER TABLE `nv5_users` CHANGE `birthday` `birthday` BIGINT NOT NULL DEFAULT '0';
+```
+
 ## 27/06/2026 Cài đặt thư viện firebase/php-jwt
 Kiểm tra lại nếu bạn có composer.json ngay webroot mà có `require firebase/php-jwt` thì remove nó cho gọn. Vì hiện tại core đã tích hợp sẵn
 
