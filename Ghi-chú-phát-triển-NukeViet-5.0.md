@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 09/07/2026 Thay đổi cách mã hóa mật khẩu tường lửa khu vực quản trị
+Trước khi cập nhật vui lòng kiểm tra Quản trị > Cấu hình (/admin/vi/authors/config/) nếu bạn có bật "Kiểm tra tường lửa cho khu vực admin" vui lòng tắt, mục "Tài khoản tường lửa" vui lòng xóa tất cả.
+
+Sau khi cập nhật thì bật và tạo lại các tài khoản với mật khẩu cũ.
+
 ## 08/07/2026 Thêm cấu hình Proxy tin cậy
 ```
 INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'global', 'trusted_proxy_enable', '1');
