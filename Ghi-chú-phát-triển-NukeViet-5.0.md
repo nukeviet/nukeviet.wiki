@@ -1,5 +1,17 @@
 ## Phát triển 5.0.00
 
+## 10/07/2026 Tải tiến chức năng mã dự phòng 2FA
+```
+ALTER TABLE `nv5_users_backupcodes` MODIFY code varchar(64) NOT NULL;
+```
+
+Chạy SQL trên sau đó chạy tool tools/migrate_2step_backupcodes.php qua CLI
+
+## 09/07/2026 Gỡ bỏ chức năng proxy blocker
+```
+DELETE FROM nv5_config WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'proxy_blocker';
+```
+
 ## 09/07/2026 Thay đổi cách mã hóa mật khẩu tường lửa khu vực quản trị
 Trước khi cập nhật vui lòng kiểm tra Quản trị > Cấu hình (/admin/vi/authors/config/) nếu bạn có bật "Kiểm tra tường lửa cho khu vực admin" vui lòng tắt, mục "Tài khoản tường lửa" vui lòng xóa tất cả.
 
