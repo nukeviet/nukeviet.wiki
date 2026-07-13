@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 13/07/2026 Cập nhật cơ chế bảo mật news:site/content
+
+- Cập nhật themes/theme_cua_ban/modules/news/theme.php (nếu có) như [ở đây](https://github.com/nukeviet/nukeviet/commit/156dd61b805b02af8e3ac3a771cb95680de8d564#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
+- Cập nhật themes/theme_cua_ban/js/news.js như [ở đây](https://github.com/nukeviet/nukeviet/commit/156dd61b805b02af8e3ac3a771cb95680de8d564#diff-92dbd47ceea176e40facf42762fc9676f1fb9eef3720c1fc73e5202968fcca65)
+- Cập nhật themes/theme_cua_ban/modules/news/content.tpl như [ở đây](https://github.com/nukeviet/nukeviet/commit/156dd61b805b02af8e3ac3a771cb95680de8d564#diff-dc219cc436aff9bb32b1a7460801b311512d70b03ae465783ea4e0bdcd51c313)
+
 ## 13/07/2026 Thay đổi cơ chế mã hóa encrypt/decrypt
 
 Trước khi cập nhật, cần tìm từ khóa `$crypt->encrypt(` ghi lại hết các chỗ đang encrypt/decrypt của bạn.  
@@ -19,7 +25,7 @@ Tìm `SSO_REGISTER_SECRET` trong code, nếu nó dùng cho openssl_encrypt/opens
 ## 10/07/2026 Loại bỏ phương thức băm salt yếu và không dùng trong hash
 Tìm trong code regex này `\$crypt->hash\([^\)]+,` nếu có kết quả cần bỏ tham số true hoặc chuyển sang cách dùng khác.
 
-## 10/07/2026 Tải tiến chức năng mã dự phòng 2FA
+## 10/07/2026 Cải tiến chức năng mã dự phòng 2FA
 ```
 ALTER TABLE `nv5_users_backupcodes` MODIFY code varchar(64) NOT NULL;
 ```
