@@ -1,11 +1,35 @@
 ## Phát triển 5.0.00
 
+## 13/07/2026 Thay đổi cơ chế mã hóa encrypt/decrypt
+
+Trước khi cập nhật, cần tìm từ khóa `$crypt->encrypt(` ghi lại hết các chỗ đang encrypt/decrypt của bạn.  
+Nếu kết quả encrypt của bạn được ghi xuống file/db bạn cần viết tool chuyển đổi các giá trị đã lưu giống như tool `tools/migrate_encryption_gcm.php`.
+
+Lưu ý: Tool này chỉ hoạt động sau khi upload code mới lên server. Vì vậy cần nhanh chóng chạy cập nhật sau khi upload code, chọn một thời điểm ít người truy cập để thực hiện.
+
+Cách test an toàn:
+- Trước khi cập nhật cấu hình đầy đủ các cái - áp dụng cho localhost: Cấu hình gửi mail (smtp), cấu hình FTP, Redis, recaptcha, turnstile, Mã bí mật truy cập load-files (thiết lập an ninh)
+- Cập nhật code, chạy tool `tools/migrate_encryption_gcm.php`
+- Test lại bằng unix test trên local `php vendor/bin/codecept run tests/Unit/EncryptionTest.php`
+- Thử một trong các tính năng thật: Gửi email test, recaptcha trong các form, các tính năng riêng khác của bạn.
+
+## 10/07/2026 Thay đổi cơ chế mã hóa SSO
+Tìm `SSO_REGISTER_SECRET` trong code, nếu nó dùng cho openssl_encrypt/openssl_decrypt thì chuyển sang Sso::openssl_encrypt/Sso::openssl_decrypt đồng bộ. Việc này cần cập nhật đồng bộ với tất cả các site
+
+## 10/07/2026 Loại bỏ phương thức băm salt yếu và không dùng trong hash
+Tìm trong code regex này `\$crypt->hash\([^\)]+,` nếu có kết quả cần bỏ tham số true hoặc chuyển sang cách dùng khác.
+
 ## 10/07/2026 Tải tiến chức năng mã dự phòng 2FA
 ```
 ALTER TABLE `nv5_users_backupcodes` MODIFY code varchar(64) NOT NULL;
 ```
 
 Chạy SQL trên sau đó chạy tool tools/migrate_2step_backupcodes.php qua CLI
+
+Cách test an toàn:
+- User bật xác thực 2 bước, có mã dự phòng.
+- Cập nhật như hướng dẫn.
+- Test lại xem dùng mã dự phòng cũ còn được không.
 
 ## 09/07/2026 Gỡ bỏ chức năng proxy blocker
 ```
