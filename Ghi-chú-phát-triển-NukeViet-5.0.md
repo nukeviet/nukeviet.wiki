@@ -20,7 +20,7 @@ Cách test an toàn:
 - Thử một trong các tính năng thật: Gửi email test, recaptcha trong các form, các tính năng riêng khác của bạn.
 
 ## 10/07/2026 Thay đổi cơ chế mã hóa SSO
-Tìm `SSO_REGISTER_SECRET` trong code, nếu nó dùng cho openssl_encrypt/openssl_decrypt thì chuyển sang Sso::openssl_encrypt/Sso::openssl_decrypt đồng bộ. Việc này cần cập nhật đồng bộ với tất cả các site
+Tìm `SSO_REGISTER_SECRET` trong code, nếu nó dùng cho openssl_encrypt/openssl_decrypt thì chuyển sang Sso::encrypt/Sso::decrypt đồng bộ. Việc này cần cập nhật đồng bộ với tất cả các site
 
 ## 10/07/2026 Loại bỏ phương thức băm salt yếu và không dùng trong hash
 Tìm trong code regex này `\$crypt->hash\([^\)]+,` nếu có kết quả cần bỏ tham số true hoặc chuyển sang cách dùng khác.
