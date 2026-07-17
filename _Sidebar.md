@@ -8,6 +8,7 @@
 
 **Các ghi chú phát triển**
 * [[ NukeViet 5.0 | Ghi-chú-phát-triển-NukeViet-5.0 ]]
+* [[ NukeViet 4.6 | Ghi-chú-phát-triển-NukeViet-4.6 ]]
 * [[ NukeViet 4.5 | Ghi-chú-phát-triển-NukeViet-4.5 ]]
 * [[ NukeViet 4.4 | Ghi-chú-phát-triển-NukeViet-4.4 ]]
 * [[ NukeViet 4.3 | Ghi-chú-phát-triển-NukeViet-4.3 ]]

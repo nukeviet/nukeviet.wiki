@@ -2136,5 +2136,5 @@ Sửa thành
 $global_config['core_cdn_url'] = 'https://cdn.jsdelivr.net/gh/nukeviet/nukeviet@nukeviet5.0/src/';
 ```
 
-> Các cập nhật cũ hơn xem tại [[ Ghi chú phát triển NukeViet 4.6 | Ghi-chú-phát-triển-NukeViet-4.6 ]] 
+> Các cập nhật cũ hơn xem tại [[ Ghi chú phát triển NukeViet 4.6 | Ghi-chú-phát-triển-NukeViet-4.6-cũ ]] 
 
