@@ -1,5 +1,15 @@
 ## Phát triển 5.0.00
 
+## 27/07/2026 Chuẩn hóa json key trả về ngoài site module users
+Cập nhật themes/ten_theme/js/users.js như https://github.com/nukeviet/nukeviet/commit/60ff41b8c1a8b8f31f0891effda0594ee6ba4d28#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39   
+Các hàm cần cập nhật:
+- login_validForm 3 chỗ
+- reg_validForm 1 chỗ
+- lostpass_validForm 1 chỗ
+- changemail_validForm 1 chỗ
+
+Bản chất tìm chỗ chuyển hướng mà đọc từ `.input` thì chuyển thành `.redirect`
+
 ## 13/07/2026 Cập nhật cơ chế bảo mật news:site/content
 
 - Cập nhật themes/theme_cua_ban/modules/news/theme.php (nếu có) như [ở đây](https://github.com/nukeviet/nukeviet/commit/156dd61b805b02af8e3ac3a771cb95680de8d564#diff-9e8df355e97062a88eee5c3c795d4f720629201b5f421a42e0495efb99a1c10c)
