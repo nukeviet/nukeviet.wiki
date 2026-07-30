@@ -1,5 +1,29 @@
 ## Phát triển 5.0.00
 
+## 30/07/2026 Bổ sung ghi log cả địa chỉ IP
+```sql
+ALTER TABLE `nv5_logs`
+  ADD `log_ip` varchar(45) NOT NULL DEFAULT '' COMMENT 'IP người dùng sau khi xử lý proxy' AFTER `userid`,
+  ADD `log_remote_addr` varchar(45) NOT NULL DEFAULT '' COMMENT 'IP kết nối trực tiếp, chỉ ghi khi khác log_ip' AFTER `log_ip`;
+```
+
+## 30/07/2026 Loại bỏ sử dụng các header không chuẩn, đã lỗi thời và các biến public không an toàn trong Ip class.
+Tìm trong code:
+- `NV_FORWARD_IP` nếu có thay bằng `NV_CLIENT_IP`
+- `$ips::$forward_ip` nếu có thay bằng `NV_CLIENT_IP`
+- `$ips::$client_ip` nếu có thay bằng `NV_CLIENT_IP`
+- `$ips::nv_get_clientip()` nếu có thay bằng `NV_CLIENT_IP`
+- `$ips::nv_get_forwardip()` nếu có thay bằng `NV_CLIENT_IP`
+
+Regex để tìm tất cả `\b(?:NV_FORWARD_IP|\$ips::(?:forward_ip|client_ip|nv_get_clientip\(\)|nv_get_forwardip\(\)))`
+
+## 29/07/2026 Cải tiến bảo mật phần trường dữ liệu tùy biến users
+Vào phần tùy biến trường dữ liệu, sửa các trường dữ liệu tùy biến, những trường nào có nhập ở ô Yêu cầu kiểm tra với giá trị > Sử dụng hàm thì ghi lại toàn bộ các tên hàm, sau đó tạo biến
+```php
+$global_config['user_field_callbacks'] = ['ham1', 'ham2', '...'];
+```
+Lưu vào config.php nếu không khi sửa trường dữ liệu sau này phần sử dụng hàm này sẽ bị vô hiệu hóa.
+
 ## 27/07/2026 Chuẩn hóa json key trả về ngoài site module users
 Cập nhật themes/ten_theme/js/users.js như https://github.com/nukeviet/nukeviet/commit/60ff41b8c1a8b8f31f0891effda0594ee6ba4d28#diff-e49466b97a275bf5ce47b6e5ae17426551e4204a38bbd56efa6bfa612ce6ba39   
 Các hàm cần cập nhật:
