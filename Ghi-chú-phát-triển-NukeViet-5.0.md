@@ -1,5 +1,24 @@
 ## Phát triển 5.0.00
 
+## 03/08/2026 Sửa lỗi tải lên tệp đính kèm của trường dữ liệu tùy biến
+Mở themes/ten_theme/modules/users/theme.php:  
+Trong hàm `user_register` tìm:
+```php
+                    $xtpl->assign('CSRF', md5(NV_CHECK_SESSION . '_' . $module_name . $row['field']));
+```
+Sửa thành
+```php
+                    $xtpl->assign('CSRF', csrf_create($module_name . '_field_' . $row['field']));
+```
+Trong hàm `user_info` tìm:
+```php
+                    $xtpl->assign('CSRF', md5(NV_CHECK_SESSION . '_' . $module_name . $row['field']));
+```
+Sửa thành
+```php
+                    $xtpl->assign('CSRF', csrf_create($module_name . '_field_' . $row['field']));
+```
+
 ## 30/07/2026 Bổ sung ghi log cả địa chỉ IP
 ```sql
 ALTER TABLE `nv5_logs`
