@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 05/08/2026 Xóa bỏ hàm không an toàn
+Tìm trong code `Site::unhtmlentities(` nếu có thay bằng `Sanitizer::canonicalize(`
+
+## 05/08/2026 Cập nhật trang quản lý avatar mới
+Thêm `blob:` vào `img-src`
+
 ## 03/08/2026 Sửa lỗi tải lên tệp đính kèm của trường dữ liệu tùy biến
 Mở themes/ten_theme/modules/users/theme.php:  
 Trong hàm `user_register` tìm:
