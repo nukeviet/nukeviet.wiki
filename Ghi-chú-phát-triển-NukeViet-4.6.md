@@ -1,5 +1,8 @@
 ## Phiên bản 4.6.01
 
+### Cập nhật CSP hỗ trợ Store NukeViet
+Thêm `nukeviet.vn` vào `img-src`, đổi `static.nukeviet.vn` thành `*.nukeviet.vn`
+
 ### Thêm cấu hình proxy tin cậy và bỏ chặn proxy
 ```sql
 DELETE FROM nv4_config WHERE `lang` = 'sys' AND `module` = 'global' AND `config_name` = 'proxy_blocker';

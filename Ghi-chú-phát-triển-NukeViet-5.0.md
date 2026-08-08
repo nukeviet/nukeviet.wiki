@@ -1,10 +1,13 @@
 ## Phát triển 5.0.00
 
+## 08/08/2026 Cập nhật trang quản lý avatar mới
+Thêm `blob:` vào `img-src`
+
+## 08/08/2026 Cập nhật CSP hỗ trợ Store NukeViet
+Thêm `nukeviet.vn` vào `img-src`, đổi `static.nukeviet.vn` thành `*.nukeviet.vn`
+
 ## 05/08/2026 Xóa bỏ hàm không an toàn
 Tìm trong code `Site::unhtmlentities(` nếu có thay bằng `Sanitizer::canonicalize(`
-
-## 05/08/2026 Cập nhật trang quản lý avatar mới
-Thêm `blob:` vào `img-src`
 
 ## 03/08/2026 Sửa lỗi tải lên tệp đính kèm của trường dữ liệu tùy biến
 Mở themes/ten_theme/modules/users/theme.php:  
