@@ -1,5 +1,12 @@
 ## Phát triển 5.0.00
 
+## 10/08/2026 Sửa frame_ancestors và X-Frame-Options đang xung đột.
+```sql
+INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'frame_ancestors', '0');
+INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'frame_ancestors_hosts', '');
+```
+Vào cấu hình > Cấu hình an ninh > CSP lưu lại 1 cái.
+
 ## 10/08/2026 Cập nhật trang quản lý avatar mới
 Thêm `blob:` vào `img-src`. Cập nhật giao diện như [ở đây](https://github.com/nukeviet/nukeviet/commit/d6770d384561e99b7f3be2df82b8bfd7ce30e35a), các file cần cập nhật:
 - css/users.css: đoạn `Upload, crop avatar` xóa và thay thế hoàn toàn bằng đoạn của default
