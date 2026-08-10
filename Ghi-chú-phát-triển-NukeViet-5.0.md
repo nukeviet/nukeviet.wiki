@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 10/08/2026 Sửa lỗi avatar trong môi trường SSO
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f2853475b9efcc5bc6cbebb9c96e29c1fc84bb4d) 2 tệp:
+- js/avatar.js
+- modules/users/avatar.tpl
+
 ## 10/08/2026 Sửa frame_ancestors và X-Frame-Options đang xung đột.
 ```sql
 INSERT INTO `nv5_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('sys', 'site', 'frame_ancestors', '0');
