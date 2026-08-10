@@ -1,7 +1,15 @@
 ## Phát triển 5.0.00
 
-## 08/08/2026 Cập nhật trang quản lý avatar mới
-Thêm `blob:` vào `img-src`
+## 10/08/2026 Cập nhật trang quản lý avatar mới
+Thêm `blob:` vào `img-src`. Cập nhật giao diện như [ở đây](https://github.com/nukeviet/nukeviet/commit/d6770d384561e99b7f3be2df82b8bfd7ce30e35a), các file cần cập nhật:
+- css/users.css: đoạn `Upload, crop avatar` xóa và thay thế hoàn toàn bằng đoạn của default
+- js/avatar.js: Chép đè tệp của default sang.
+- js/users.js
+- modules/users/avatar.tpl: Chép đè tệp của default sang.
+- modules/users/block.user_button.tpl
+- modules/users/info.tpl
+- modules/users/theme.php
+- modules/users/userinfo.tpl
 
 ## 08/08/2026 Cập nhật CSP hỗ trợ Store NukeViet
 Thêm `nukeviet.vn` vào `img-src`, đổi `static.nukeviet.vn` thành `*.nukeviet.vn`
