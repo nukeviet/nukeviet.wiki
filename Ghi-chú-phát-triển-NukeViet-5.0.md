@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 10/08/2026 Sửa lỗi load js đổi ảnh đại diện
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/bb1eec5b56c27bc79b6244e91578f8e5a7023a1a)
+
 ## 10/08/2026 Sửa lỗi avatar trong môi trường SSO
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/f2853475b9efcc5bc6cbebb9c96e29c1fc84bb4d) 2 tệp:
 - js/avatar.js
