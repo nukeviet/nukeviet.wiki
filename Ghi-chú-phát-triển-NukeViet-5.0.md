@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 11/08/2026 Sửa lỗi đổi ảnh đại diện SSO
+Cập nhật avatar.js và avatar.tpl như [ở đây](https://github.com/nukeviet/nukeviet/commit/817c38977522bc6afa57770d359ed63f31719871)
+
 ## 11/08/2026 Thay đổi cơ chế đổi ảnh đại diện
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/ba386a3d85991fcd596a79283b21c049f6e4c440) có các tệp:
 - themes/ten_theme/modules/users/global.user_button.php
