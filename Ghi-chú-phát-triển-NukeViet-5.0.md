@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 11/08/2026 Thay đổi cơ chế đổi ảnh đại diện
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/ba386a3d85991fcd596a79283b21c049f6e4c440) có các tệp:
+- themes/ten_theme/modules/users/global.user_button.php
+- themes/ten_theme/modules/users/info.tpl
+- themes/ten_theme/modules/users/theme.php
+
 ## 10/08/2026 Sửa lỗi load js đổi ảnh đại diện
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/bb1eec5b56c27bc79b6244e91578f8e5a7023a1a)
 
