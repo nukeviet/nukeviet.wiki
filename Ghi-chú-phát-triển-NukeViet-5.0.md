@@ -1,7 +1,7 @@
 ## Phát triển 5.0.00
 
 ## 11/08/2026 Sửa lỗi đổi ảnh đại diện SSO - tiếp
-Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/817c38977522bc6afa57770d359ed63f31719871) các tệp:
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/2a16f16b3ed0d1b81d0419a81929500d16bfff2c) các tệp:
 - themes/ten_theme/js/avatar.js
 - themes/ten_theme/modules/users/avatar.tpl
 - themes/ten_theme/modules/users/theme.php
