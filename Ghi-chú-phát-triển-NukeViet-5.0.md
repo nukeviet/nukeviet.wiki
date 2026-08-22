@@ -1,5 +1,12 @@
 ## Phát triển 5.0.00
 
+## 22/08/2026 Cải tiến chức năng nhóm tài khoản ngoài site
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/0d947a20dc925d4042ef20b04e15d7a36d8b9386). Cụ thể làm như sau:
+- themes/ten_theme/js/users.js bổ sung đoạn `if (nv_func_name == 'groups') { .....`
+- Xóa themes/ten_theme/modules/users/getuserid.tpl
+- Chép các tệp themes/default/modules/users/groups*.tpl sang giao diện của bạn, có 6 tệp.
+- themes/ten_theme/modules/users/theme.php bổ sung các hàm `user_groups*`, cũng có 6 hàm
+
 ## 11/08/2026 Sửa lỗi đổi ảnh đại diện SSO - tiếp
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/2a16f16b3ed0d1b81d0419a81929500d16bfff2c) các tệp:
 - themes/ten_theme/js/avatar.js
