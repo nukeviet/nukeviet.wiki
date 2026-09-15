@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 15/09/2026 Cải tiến chức năng quên mật khẩu
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/b9b409b5afd2f8aecdecb76a49e22b33e28bb24c). Cụ thể làm như sau:
+- themes/ten_theme/js/users.js sửa hàm lostpass_validForm và bổ sung thêm 1 đoạn trên `$('body').on('submit', '[data-toggle=lostPass]', function() {`'
+- themes/ten_theme/modules/users/lostpass_form.tpl bỏ input gcaptcha_session
+
 ## 22/08/2026 Cải tiến chức năng nhóm tài khoản ngoài site
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/0d947a20dc925d4042ef20b04e15d7a36d8b9386). Cụ thể làm như sau:
 - themes/ten_theme/js/users.js bổ sung đoạn `if (nv_func_name == 'groups') { .....`
