@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 15/09/2026 Xóa code thừa
+- Xóa themes/ten_theme/modules/users/info_exit_redirect.tpl
+- Mở themes/ten_theme/modules/users/theme.php tìm và xóa hàm `user_info_exit_redirect`
+
 ## 15/09/2026 Cải tiến chức năng quên mật khẩu
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/b9b409b5afd2f8aecdecb76a49e22b33e28bb24c). Cụ thể làm như sau:
 - themes/ten_theme/js/users.js sửa hàm lostpass_validForm và bổ sung thêm 1 đoạn trên `$('body').on('submit', '[data-toggle=lostPass]', function() {`'
