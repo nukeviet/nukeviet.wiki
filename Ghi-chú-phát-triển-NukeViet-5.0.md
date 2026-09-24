@@ -1,5 +1,21 @@
 ## Phát triển 5.0.00
 
+## 24/09/2026 Xóa block global.login.php vì không còn hợp thời đại
+Chạy SQL
+```sql
+-- Site tiếng Việt
+SELECT * FROM `nv5_vi_blocks_groups` WHERE file_name='global.login.php';
+-- Site tiếng Anh
+SELECT * FROM `nv5_en_blocks_groups` WHERE file_name='global.login.php';
+-- Nếu có ngôn ngữ khác chạy tiếp SQL tương tự bên trên
+```
+
+Khi có dòng nào thì cần chuyển block đó sang block khác ví dụ global.user_button.php trước khi upload code.   
+Xóa trên giao diện của bạn
+- themes/ten_theme/modules/users/block.login.tpl
+- themes/ten_theme/modules/users/global.login.json
+- themes/ten_theme/modules/users/global.login.php
+
 ## 24/09/2026 Bổ sung CSRF cho Oauth confirm
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/8d40b98dcbc609b3ad34d5fa7a3e788a26988cc6).
 - themes/ten_theme/modules/users/confirm.tpl => Bổ sung input checkss
