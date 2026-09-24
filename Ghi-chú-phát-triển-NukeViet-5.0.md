@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 24/09/2026 Bổ sung CSRF cho Oauth confirm
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/8d40b98dcbc609b3ad34d5fa7a3e788a26988cc6).
+- themes/ten_theme/modules/users/confirm.tpl => Bổ sung input checkss
+- themes/ten_theme/modules/users/theme.php => Sửa hàm openid_account_confirm
+
 ## 15/09/2026 Xóa code thừa
 - Xóa themes/ten_theme/modules/users/info_exit_redirect.tpl
 - Mở themes/ten_theme/modules/users/theme.php tìm và xóa hàm `user_info_exit_redirect`
