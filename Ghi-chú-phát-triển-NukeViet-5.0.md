@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 25/09/2026 Cải tiến chức năng đăng bài news ngoài site
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/a18a813d7c1c143664b20d63d04805e79d51154d).
+- themes/ten_theme/js/news.js 
+- themes/ten_theme/modules/news/content.tpl 
+
 ## 24/09/2026 Xóa block global.login.php vì không còn hợp thời đại
 Chạy SQL
 ```sql
