@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 29/09/2026 Cải tiến chức năng in và lưu bài viết module news
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0b3274ec435a692071436d0f2d89ed89518e3f0).
+- themes/ten_theme/css/news.print.css chép từ giao diện default sang 
+- themes/ten_theme/modules/news/savefile.tpl chép từ giao diện default sang
+- themes/ten_theme/modules/news/theme.php bổ sung hàm `news_savefile` bên dưới hàm `news_print`
+
 ## 25/09/2026 Cải tiến chức năng đăng bài news ngoài site
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/a18a813d7c1c143664b20d63d04805e79d51154d).
 - themes/ten_theme/js/news.js 
