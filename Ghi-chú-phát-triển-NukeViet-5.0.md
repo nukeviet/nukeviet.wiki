@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 29/09/2026 Cập nhật giao diện tìm kiếm module news
+Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0c37c4b58c82011727eaa5fba361f3b2f9c066a).
+- themes/ten_theme/modules/news/theme.php hàm `search_result_theme` liên quan việc bỏ tham số `$per_pages, $page`, bổ sung tham số `$generate_page` và sửa đoạn `if ($numRecord > $per_pages) {`
+
 ## 29/09/2026 Cải tiến chức năng in và lưu bài viết module news
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0b3274ec435a692071436d0f2d89ed89518e3f0).
 - themes/ten_theme/css/news.print.css chép từ giao diện default sang 
