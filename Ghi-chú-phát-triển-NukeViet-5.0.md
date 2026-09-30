@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 29/09/2026 Cập nhật giao diện gửi mail bài viết module news
+Mở themes/ten_theme/modules/news/theme.php tìm hàm `sendmail_themme` đổi tên thành `sendmail_theme`
+
 ## 29/09/2026 Cập nhật giao diện tìm kiếm module news
 Cập nhật như [ở đây](https://github.com/nukeviet/nukeviet/commit/e0c37c4b58c82011727eaa5fba361f3b2f9c066a).
 - themes/ten_theme/modules/news/theme.php hàm `search_result_theme` liên quan việc bỏ tham số `$per_pages, $page`, bổ sung tham số `$generate_page` và sửa đoạn `if ($numRecord > $per_pages) {`
