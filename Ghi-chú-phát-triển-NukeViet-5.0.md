@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 01/10/2026 Cập nhật giao diện các nút chia sẻ mạng xã hội
+Xem https://github.com/nukeviet/nukeviet/commit/93eed47a1e9a5768eaac2518942f7ad3bfbc478b  
+assets/js/site.js => Chép đoạn 1101 đến 1123 qua themes/ten_theme/js/main.js nếu nó chưa có.
+Xem cập nhật như ở đây https://github.com/nukeviet/nukeviet/wiki/Ghi-ch%C3%BA-ph%C3%A1t-tri%E1%BB%83n-NukeViet-4.5#s%E1%BB%ADa-c%C3%A1c-n%C3%BAt-chia-s%E1%BA%BB-m%E1%BA%A1ng-x%C3%A3-h%E1%BB%99i
+
 ## 29/09/2026 Cập nhật giao diện gửi mail bài viết module news
 Mở themes/ten_theme/modules/news/theme.php tìm hàm `sendmail_themme` đổi tên thành `sendmail_theme`
 
