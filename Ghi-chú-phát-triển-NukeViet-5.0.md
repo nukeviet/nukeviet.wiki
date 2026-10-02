@@ -1,5 +1,16 @@
 ## Phát triển 5.0.00
 
+## 02/10/2026 Thay đổi module comment
+**Cập nhật giao diện:**
+Xem https://github.com/nukeviet/nukeviet/commit/883a27b9c6251a980da83448adb72e9a40ea8280   
+- themes/ten_theme/js/comment.js hàm `commentDelete`, `nv_commment_reload`, `nv_comment_sort_change` liên quan bỏ đi biến allowed và checkss
+- themes/ten_theme/modules/comment/main.tpl
+- themes/ten_theme/modules/comment/tpl.php
+
+**Thay đổi các module bên ngoài cần tuân theo**
+- Thêm modules/ten_module/Shared/Comment.php mục đích là implements ICommentable, nhận `$moduleName, $area, $id` và xử lý để trả về null (nếu không có quyền) hoặc string (chuỗi các nhóm được xem). Tham khảo của module page https://github.com/nukeviet/nukeviet/commit/883a27b9c6251a980da83448adb72e9a40ea8280#diff-e68dd6390d9ed0a84f6b3b80410fec65f2857434b7cc18a1326f004f328188b8
+- Đoạn gọi comment sửa lại như ở đây https://github.com/nukeviet/nukeviet/blob/883a27b9c6251a980da83448adb72e9a40ea8280/src/modules/page/funcs/main.php#L159-L167
+
 ## 01/10/2026 Cập nhật giao diện các nút chia sẻ mạng xã hội
 Xem https://github.com/nukeviet/nukeviet/commit/93eed47a1e9a5768eaac2518942f7ad3bfbc478b  
 assets/js/site.js => Chép đoạn 1101 đến 1123 qua themes/ten_theme/js/main.js nếu nó chưa có.
