@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 05/10/2026 Tách mục lục bài viết ra tệp tpl
+Xem https://github.com/nukeviet/nukeviet/commit/60654a3d96c02f95e4664584aabde365be460ba1
+- Chép tệp themes/default/modules/news/detail_heading_btns.tpl sang giao diện của bạn
+- themes/default/modules/news/theme.php copy hàm `theme_detail_heading_btns` từ default sang
+
 ## 02/10/2026 Thay đổi module comment
 **Cập nhật giao diện:**
 Xem https://github.com/nukeviet/nukeviet/commit/883a27b9c6251a980da83448adb72e9a40ea8280   
