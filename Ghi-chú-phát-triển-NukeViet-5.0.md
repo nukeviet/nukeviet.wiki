@@ -1,5 +1,16 @@
 ## Phát triển 5.0.00
 
+## 05/10/2026 Giao diện mới cho các block menu
+- Chép themes/default/modules/menu/menu_blocks.php sang giao diện của bạn 
+- Tìm trong thư mục themes/ten_theme/modules/menu/ từ khóa `menu_blocks.php` được dòng dạng như
+```php
+    require_once NV_ROOTDIR . '/modules/menu/menu_blocks.php';
+```
+Đổi thành
+```php
+    require_once pathinfo(str_replace(DIRECTORY_SEPARATOR, '/', __FILE__), PATHINFO_DIRNAME) . '/menu_blocks.php';
+``` 
+
 ## 05/10/2026 Xóa block news module.block_content.php
 Chạy SQL
 ```sql
