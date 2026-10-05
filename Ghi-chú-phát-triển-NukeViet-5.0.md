@@ -1,5 +1,20 @@
 ## Phát triển 5.0.00
 
+## 05/10/2026 Xóa block news module.block_content.php
+Chạy SQL
+```sql
+-- Site tiếng Việt
+SELECT * FROM `nv5_vi_blocks_groups` WHERE file_name='module.block_content.php';
+-- Site tiếng Anh
+SELECT * FROM `nv5_en_blocks_groups` WHERE file_name='module.block_content.php';
+-- Nếu có ngôn ngữ khác chạy tiếp SQL tương tự bên trên
+```
+Khi có dòng nào thì cần chuyển block đó sang cơ chế khác ví dụ block menu site.     
+Xóa trên giao diện của bạn
+- themes/ten_theme/modules/news/block_content.tpl
+- themes/ten_theme/modules/news/module.block_content.json
+- themes/ten_theme/modules/news/module.block_content.php
+
 ## 05/10/2026 Tách mục lục bài viết ra tệp tpl
 Xem https://github.com/nukeviet/nukeviet/commit/60654a3d96c02f95e4664584aabde365be460ba1
 - Chép tệp themes/default/modules/news/detail_heading_btns.tpl sang giao diện của bạn
