@@ -1,5 +1,27 @@
 ## Phát triển 5.0.00
 
+## 06/10/2026 Xóa bỏ module Zalo
+Xóa plugin zalo_webhook trong quản trị trước khi thực hiện thay đổi về code.
+
+```sql
+DROP TABLE IF EXISTS nv5_zalo_article, nv5_zalo_conversation, nv5_zalo_followers,
+    nv5_zalo_settings, nv5_zalo_tags, nv5_zalo_tags_follower, nv5_zalo_template,
+    nv5_zalo_upload, nv5_zalo_video;
+DELETE FROM nv5_config WHERE module = 'zalo';
+DELETE FROM nv5_config WHERE config_name IN ('zaloOASecretKey', 'zaloWebhookIPs', 'check_zaloip_expired');
+DELETE FROM nv5_setup_extensions WHERE type = 'module' AND title = 'zalo';
+DELETE FROM nv5_upload_file WHERE did IN (SELECT did FROM nv5_upload_dir WHERE dirname = 'uploads/zalo' OR dirname LIKE 'uploads/zalo/%');
+DELETE FROM nv5_upload_dir WHERE dirname = 'uploads/zalo' OR dirname LIKE 'uploads/zalo/%';
+
+-- Theo ngôn ngữ
+DELETE FROM nv5_vi_blocks_weight WHERE bid IN (SELECT bid FROM nv5_vi_blocks_groups WHERE module = 'zalo');
+DELETE FROM nv5_vi_blocks_groups WHERE module = 'zalo';
+DELETE FROM nv5_vi_modthemes WHERE func_id IN (SELECT func_id FROM nv5_vi_modfuncs WHERE in_module = 'zalo');
+DELETE FROM nv5_vi_modfuncs WHERE in_module = 'zalo';
+DELETE FROM nv5_vi_modblocks WHERE module_name = 'zalo';
+DELETE FROM nv5_vi_modules WHERE title = 'zalo';
+```
+
 ## 05/10/2026 Giao diện mới cho các block menu
 - Chép themes/default/modules/menu/menu_blocks.php sang giao diện của bạn 
 - Tìm trong thư mục themes/ten_theme/modules/menu/ từ khóa `menu_blocks.php` được dòng dạng như
