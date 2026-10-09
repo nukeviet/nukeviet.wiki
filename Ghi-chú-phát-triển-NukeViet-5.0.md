@@ -1,5 +1,19 @@
 ## Phát triển 5.0.00
 
+## 09/10/2026 Cải tiến chức năng chống dò mật khẩu
+```sql
+CREATE TABLE IF NOT EXISTS nv5_users_login_attempts (
+    keyname varchar(64) NOT NULL COMMENT 'Khóa đếm: u + userid hoặc n + md5 tên đăng nhập không tồn tại',
+    count smallint(5) unsigned NOT NULL DEFAULT '0' COMMENT 'Số lần đăng nhập sai',
+    starttime int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm bắt đầu cửa sổ đếm',
+    lasttime int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm sai gần nhất',
+    PRIMARY KEY (keyname),
+    KEY lasttime (lasttime)
+) ENGINE=InnoDB COMMENT 'Đếm số lần đăng nhập sai theo tài khoản, độc lập với IP';
+```
+Xem https://github.com/nukeviet/nukeviet/commit/8da699aacbf9b1dab721d3baf32db2c6701e25db
+- themes/ten_theme/js/users.js trong hàm `login_validForm` thêm và sửa một số đoạn
+
 ## 06/10/2026 Xóa bỏ module Zalo
 Xóa plugin zalo_webhook trong quản trị trước khi thực hiện thay đổi về code.
 
