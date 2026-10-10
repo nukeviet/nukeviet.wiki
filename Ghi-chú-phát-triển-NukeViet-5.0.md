@@ -1,5 +1,8 @@
 ## Phát triển 5.0.00
 
+## 10/10/2026 Xóa giao diện admin_default và default cũ
+Đọc kỹ và làm theo hướng dẫn tại đây: https://github.com/nukeviet/nukeviet/blob/nukeviet5.0/docs/CHANGE-2026.md#10102026-x%C3%B3a-giao-di%E1%BB%87n-admin_default-v%C3%A0-default-c%C5%A9
+
 ## 10/10/2026 Xóa giao diện mobile_default khỏi bản cài đặt mặc định
 Trước khi trộn core, hãy chạy SQL sau để kiểm tra bạn có đang dùng giao diện mobile_default hay không
 ```sql
