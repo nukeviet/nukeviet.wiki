@@ -1,5 +1,26 @@
 ## Phát triển 5.0.00
 
+## 10/10/2026 Xóa giao diện mobile_default khỏi bản cài đặt mặc định
+Trước khi trộn core, hãy chạy SQL sau để kiểm tra bạn có đang dùng giao diện mobile_default hay không
+```sql
+SELECT lang, config_name, config_value
+FROM nv5_config
+WHERE module = 'global'
+  AND config_name IN ('mobile_theme', 'preview_theme', 'user_allowed_theme')
+  AND config_value LIKE '%mobile_default%';
+
+-- Nếu có tiếng Anh thì chạy thêm cho tiếng Anh
+SELECT title, custom_title, mobile
+FROM nv5_vi_modules
+WHERE mobile = 'mobile_default';
+```
+Nếu có hãy xem xét đổi giao diện khác nếu được, nếu vẫn muốn giữ lại hãy sao chép themes/mobile_default cất, sau khi trộn core hãy khôi phục lại.  
+Nếu quyết định xóa giao diện này, upload code xong rồi chạy SQL:
+```sql
+DELETE FROM nv5_extension_files WHERE type = 'theme' AND title = 'mobile_default';
+DELETE FROM nv5_setup_extensions WHERE type = 'theme' AND title = 'mobile_default';
+```
+
 ## 09/10/2026 Cải tiến chức năng chống dò mật khẩu
 ```sql
 CREATE TABLE IF NOT EXISTS nv5_users_login_attempts (
