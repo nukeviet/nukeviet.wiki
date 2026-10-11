@@ -60,6 +60,8 @@ DELETE FROM nv5_vi_modblocks WHERE module_name = 'zalo';
 DELETE FROM nv5_vi_modules WHERE title = 'zalo';
 ```
 
+Tìm trong khu vực quản lý plugin nếu có plugin nào dùng `zalo_webhook` thì đổi thành khu vực `sector2`
+
 ## 05/10/2026 Giao diện mới cho các block menu
 - Chép themes/default/modules/menu/menu_blocks.php sang giao diện của bạn 
 - Tìm trong thư mục themes/ten_theme/modules/menu/ từ khóa `menu_blocks.php` được dòng dạng như
