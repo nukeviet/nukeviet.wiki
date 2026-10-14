@@ -1,5 +1,9 @@
 ## Phát triển 5.0.00
 
+## 14/10/2026 Cập nhật thống nhất định dạng ngày tháng
+Xem https://github.com/nukeviet/nukeviet/commit/1fbc4aa2cbe1633a0179bb39d4bc04f7deb1d5b5
+- Cập nhật tệp themes/ten_theme/js/inform-manager.js
+
 ## 10/10/2026 Xóa giao diện admin_default và default cũ
 Đọc kỹ và làm theo hướng dẫn tại đây: https://github.com/nukeviet/nukeviet/blob/nukeviet5.0/docs/CHANGE-2026.md#10102026-x%C3%B3a-giao-di%E1%BB%87n-admin_default-v%C3%A0-default-c%C5%A9
 
