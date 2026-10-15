@@ -1,6 +1,44 @@
 ## Phát triển 5.0.00
 
-## 14/10/2026 Thêm chức năng gom nhóm menu trái trong quản trị
+## 15/10/2026 Thêm chức năng link đến chuyên mục ở các dòng rss
+
+Tính năng này phụ thuộc gần như hoàn toàn vào các module thứ 3 và giao diện riêng (nếu không dùng giao diện mặc định)
+
+**Đối với giao diện**
+
+Mở `themes/ten_theme/modules/feeds/theme.php`:
+
+1. Trong hàm `nv_get_rss_link`, tìm đoạn
+    ```php
+    '<div class="item"><span>' . $mod_info['custom_title'] . '</span>
+    ```
+    Sửa thành
+    ```php
+    '<div class="item"><a href="' . NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $mod_name . '">' . $mod_info['custom_title'] . '</a>
+    ```
+2. Cũng trong hàm đó, tìm đoạn
+    ```php
+    '<div class="item"><span>' . $value['title'] . '</span>
+    ```
+    Sửa thành
+    ```php
+    '<div class="item">' . (empty($value['url']) ? '<span>' . $value['title'] . '</span>' : '<a href="' . $value['url'] . '">' . $value['title'] . '</a>') . '
+    ```
+
+**Đối với các module khác**
+
+Module có tệp `modules/ten-module/rssdata.php` thì thêm key `url` (link đến trang chuyên mục) cho mỗi phần tử của `$rssarray`. Ví dụ module news:
+```php
+foreach ($list as $value) {
+    $value['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $mod_name . '&amp;' . NV_OP_VARIABLE . '=' . $mod_info['alias']['rss'] . '/' . $value['alias'];
+    $value['url'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $mod_name . '&amp;' . NV_OP_VARIABLE . '=' . $value['alias'];
+    $rssarray[] = $value;
+}
+```
+
+Phần tử không có `url` thì tiêu đề hiển thị như cũ, không có link.
+
+## 15/10/2026 Thêm chức năng gom nhóm menu trái trong quản trị
 ```sql
 -- Tiếng Việt
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('vi', 'global', 'admin_menu_groups', '');
