@@ -1,5 +1,13 @@
 ## Phát triển 5.0.00
 
+## 14/10/2026 Thêm chức năng gom nhóm menu trái trong quản trị
+```sql
+-- Tiếng Việt
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('vi', 'global', 'admin_menu_groups', '');
+-- Tiếng Anh
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('en', 'global', 'admin_menu_groups', '');
+```
+
 ## 14/10/2026 Cập nhật thống nhất định dạng ngày tháng
 Xem https://github.com/nukeviet/nukeviet/commit/1fbc4aa2cbe1633a0179bb39d4bc04f7deb1d5b5
 - Cập nhật tệp themes/ten_theme/js/inform-manager.js
