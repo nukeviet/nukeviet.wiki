@@ -10,6 +10,8 @@ INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('en', '
 ```
 Nếu cấu hình => Cấu hình site của bạn đang để logo của site không phải một trong 3 định dạng PNG, JPG, GIF thì vào cấu hình => Cấu hình gửi email chọn "Logo trong email" cho tiếng Việt + Tiếng Anh riêng.
 
+Mở themes/ten_theme/theme.php tìm hàm `nv_mailHTML` nếu trong đó Xtemplate dẫn đến default thì sửa default thành tên giao diện của bạn
+
 ## 15/10/2026 Thêm chức năng link đến chuyên mục ở các dòng rss
 
 Tính năng này phụ thuộc gần như hoàn toàn vào các module thứ 3 và giao diện riêng (nếu không dùng giao diện mặc định)
