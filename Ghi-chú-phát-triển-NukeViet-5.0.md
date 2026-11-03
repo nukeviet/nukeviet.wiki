@@ -1,5 +1,15 @@
 ## Phát triển 5.0.00
 
+## 03/11/2026 Chỉnh sửa logo trong email
+```sql
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('vi', 'global', 'mail_logo', '');
+```
+Có tiếng Anh thì chạy thêm
+```sql
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('en', 'global', 'mail_logo', '');
+```
+Nếu cấu hình => Cấu hình site của bạn đang để logo của site không phải một trong 3 định dạng PNG, JPG, GIF thì vào cấu hình => Cấu hình gửi email chọn "Logo trong email" cho tiếng Việt + Tiếng Anh riêng.
+
 ## 15/10/2026 Thêm chức năng link đến chuyên mục ở các dòng rss
 
 Tính năng này phụ thuộc gần như hoàn toàn vào các module thứ 3 và giao diện riêng (nếu không dùng giao diện mặc định)
