@@ -1,5 +1,11 @@
 ## Phát triển 5.0.00
 
+## 30/11/2026 Thêm cấu hình bật tắt thư viện GeoIP
+```sql
+INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'geoip_data', '0');
+```
+Vào dọn dẹp hệ thống để build lại config_global.php
+
 ## 03/11/2026 Chỉnh sửa logo trong email
 ```sql
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('vi', 'global', 'mail_logo', '');
