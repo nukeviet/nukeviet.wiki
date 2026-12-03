@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 03/12/2026 Thêm csrf cho banners:addads
+Xem https://github.com/nukeviet/nukeviet/commit/8f769487454c4d7fabc1a4403da35bb6d77bdbbe
+- theme.php global `$csrf_key` và assign ra
+- tpl thêm input `<input type="hidden" name="checkss" value="{$CHECKSS}">`
+
 ## 30/11/2026 Thêm cấu hình bật tắt thư viện GeoIP
 ```sql
 INSERT INTO nv5_config (lang, module, config_name, config_value) VALUES ('sys', 'global', 'geoip_data', '0');
