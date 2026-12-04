@@ -1,5 +1,29 @@
 ## Phát triển 5.0.00
 
+## 04/12/2026 Cải tiến các tính năng CSRF module inform
+Xem https://github.com/nukeviet/nukeviet/commit/b10f5d7d6914d2072a07e5dd3b5310f8aa2539dd
+
+Tham số CSRF gửi lên của module inform đổi tên từ `_csrf` thành `checkss`. Giao diện riêng sửa như sau:
+
+**Block thông báo (global.inform)**
+- Biến token truyền ra giao diện đổi từ `CSRF` thành `CHECKSS`
+- Ajax đếm thông báo (`__checkInform` gửi đến sload.php) gửi token bằng tham số `checkss` thay cho `_csrf`
+- Kết quả trả về của ajax đó nếu có `checkss` thì thay token đang lưu bằng giá trị mới, các ajax sau dùng token mới
+- Ajax đổi trạng thái thông báo (`setStatus`) gửi kèm tham số `checkss`
+
+**Trang danh sách thông báo (main)**
+- Hàm `main_theme` thêm global `$_csrf_key`, tạo token bằng `csrf_create($_csrf_key)` và truyền ra giao diện với tên `CHECKSS`
+- Ajax đổi trạng thái thông báo (`setStatus`) gửi kèm tham số `checkss` lấy từ token trên
+
+**Trang quản lý thông báo của nhóm (notifications_manager, notification_action)**
+- Form thêm/sửa thông báo: trường ẩn token đổi `name` từ `_csrf` thành `checkss`
+- Ajax xóa thông báo gửi token bằng tham số `checkss` thay cho `_csrf`
+
+## 03/12/2026 Thêm csrf cho users:openid login
+Xem https://github.com/nukeviet/nukeviet/commit/50477b26b609cb44e79d4d5efd7c58718d396729
+- theme.php global `$csrf_key` và assign ra
+- tpl thêm input `<input type="hidden" name="checkss" value="{$CHECKSS}">` (lưu ý có 3 vị trí cho 3 form khác nhau)
+
 ## 03/12/2026 Thêm csrf cho banners:addads
 Xem https://github.com/nukeviet/nukeviet/commit/8f769487454c4d7fabc1a4403da35bb6d77bdbbe
 - theme.php global `$csrf_key` và assign ra
