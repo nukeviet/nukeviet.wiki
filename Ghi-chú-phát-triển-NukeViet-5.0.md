@@ -1,5 +1,126 @@
 ## Phát triển 5.0.00
 
+## 04/12/2026 Đổi cách kiểm tra CSRF bình chọn module voting
+Xem https://github.com/nukeviet/nukeviet/commit/6a3d214abd499fcc6785a2879c830d8a2e0aca60
+
+Giao diện riêng sửa như sau:
+
+**PHP block bình chọn (`themes/ten_theme/modules/voting/global.voting.php`)**
+- Phần tử `checkss` của dữ liệu bình chọn truyền ra template tạo bằng `csrf_create($module . '_' . $current_voting['vid'])` thay cho `md5(... NV_CHECK_SESSION)`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF form đăng nhập và đăng nhập passkey module users
+Xem https://github.com/nukeviet/nukeviet/commit/677b689a74f2222e0621e0e6b7828d61f844bcb1
+
+Giao diện riêng sửa như sau:
+
+**theme.php của module users (`themes/ten_theme/modules/users/theme.php`)**
+- Hàm `user_login`: thêm global `$csrf_key`, token truyền ra template (`CSRF`) tạo bằng `csrf_create($csrf_key)` thay cho `md5(NV_CHECK_SESSION . ...)`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF báo lỗi, đánh giá, gửi bài cho bạn module news
+Xem https://github.com/nukeviet/nukeviet/commit/004e7312d2ee379a83260584a1c538e523ca75a4
+
+Giao diện riêng sửa như sau:
+
+**JS của module news (news.js)**
+- Ajax mở form gửi bài cho bạn (`newsSendMailModal`): không ép kiểu dữ liệu trả về là HTML. Kết quả trả về là đối tượng JSON thì hiển thị `mess` báo lỗi và không mở form
+
+## 04/12/2026 Đổi cách kiểm tra CSRF thích, xóa bình luận module comment
+Xem https://github.com/nukeviet/nukeviet/commit/74b3fe2b784e21c9627141363069df21b3ffc39e
+
+**Module riêng có gọi hàm `nv_comment_get_reply()`**
+- Tham số thứ ba truyền token tạo bằng `csrf_create('comment_action')` thay cho `NV_CHECK_SESSION`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF tham số nv_header trang đăng nhập module users
+Xem https://github.com/nukeviet/nukeviet/commit/53f1216c501b869af520010500fdac28e609cf31
+
+Giao diện hoặc module riêng có mở trang đăng nhập dạng rút gọn (không header, footer) sửa như sau:
+
+**PHP tạo link hoặc form mở trang đăng nhập**
+- Giá trị tham số `nv_header` tạo bằng `csrf_create('nv_header')` thay cho `NV_CHECK_SESSION`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF trang quản lý và trang thiết lập module two-step-verification
+Xem https://github.com/nukeviet/nukeviet/commit/9e59cb7ac614a20299aaa87b62814d1be4ecd34e
+
+Giao diện riêng sửa như sau:
+
+**theme.php của module two-step-verification (`themes/ten_theme/modules/two-step-verification/theme.php`)**
+- Hàm `nv_theme_info_2step` và `nv_theme_config_2step`: thêm global `$csrf_key`, tạo token bằng `csrf_create($csrf_key)` và truyền ra template
+
+**Template trang quản lý xác thực hai bước (main.tpl)**
+- Ô chọn phương thức xác thực ưu tiên, nút tạo lại mã dự phòng, nút tắt xác thực hai bước: bỏ thuộc tính chứa `NV_CHECK_SESSION` (`data-checkss`, `data-tokend`), thêm thuộc tính `data-checkss` chứa token trên
+
+**Template form thiết lập ứng dụng xác thực (form-setup-app.tpl, dùng chung cho trang quản lý và trang thiết lập)**
+- Input ẩn `checkss` lấy giá trị token trên thay cho `NV_CHECK_SESSION`
+
+**JS của module (two-step-verification.js)**
+- Ajax tắt xác thực hai bước gửi `turnoff2step` giá trị `1` và `checkss` thay cho `tokend`
+- Ajax tạo lại mã dự phòng gửi `changecode2step` giá trị `1` và `checkss` thay cho `tokend`
+- Ajax đổi phương thức xác thực ưu tiên gửi `change_preferred_2fa` giá trị `1` và `checkss` chứa token
+
+## 04/12/2026 Đổi cách kiểm tra CSRF trang xác nhận mật khẩu module two-step-verification
+Xem https://github.com/nukeviet/nukeviet/commit/850f32018b2a3274a3a9dfc0151981f5978ac7ff
+
+Giao diện riêng sửa như sau:
+
+**theme.php của module two-step-verification (`themes/ten_theme/modules/two-step-verification/theme.php`)**
+- Hàm `nv_theme_confirm_password`: thêm global `$csrf_key`, tạo token bằng `csrf_create($csrf_key)` và truyền ra template
+
+**Template form xác nhận mật khẩu (confirm_password.tpl)**
+- Input ẩn `checkss` lấy giá trị token trên thay cho `NV_CHECK_SESSION`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF giọng đọc module news
+Xem https://github.com/nukeviet/nukeviet/commit/60564fe3e028aee863dadd856087aa6268e217d2
+
+Giao diện riêng sửa như sau:
+
+**theme.php của module news (`themes/ten_theme/modules/news/theme.php`)**
+- Hàm `detail_theme`: tạo token bằng `csrf_create($module_name . '_voice')` và truyền ra template trang chi tiết bài viết
+
+**Template trang chi tiết bài viết (detail.tpl)**
+- Nút chọn giọng đọc và ô bật/tắt tự phát: bỏ thuộc tính `data-tokend` chứa `NV_CHECK_SESSION`, thêm thuộc tính `data-checkss` chứa token trên
+
+**JS của module news (news.js)**
+- Ajax chọn giọng đọc gửi `setDefaultVoice` giá trị `1`, `id` và `checkss` lấy từ `data-checkss` của nút
+- Ajax bật/tắt tự phát gửi `setAutoPlayVoice` giá trị `1` và `checkss` lấy từ `data-checkss` của ô
+- Kết quả trả về của hai ajax trên có `status`, khác `OK` thì hiển thị `mess` báo lỗi và không đổi trạng thái giao diện
+
+## 04/12/2026 Đổi cách kiểm tra CSRF module contact
+Xem https://github.com/nukeviet/nukeviet/commit/5eec23ed15dd7465027099412789fd5466a156a0
+
+Giao diện riêng sửa như sau:
+
+**PHP block form liên hệ nhanh (`themes/ten_theme/modules/contact/global.contact_form.php`)**
+- Bỏ biến `REQUEST_FORM` truyền ra template
+- Tạo token bằng `csrf_create($block_config['module'] . '_request_form')` và truyền ra template
+
+**Template block form liên hệ nhanh (block.contact_form.tpl)**
+- Input ẩn `checkss` lấy giá trị token trên thay cho `NV_CHECK_SESSION`
+- Xóa input ẩn `request_form`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF ở trang thiết lập giao diện (config.php của theme)
+Xem https://github.com/nukeviet/nukeviet/commit/663371f8cf3deae102c965ef861172881aaac288
+
+Giao diện riêng có tệp `themes/ten_theme/config.php` sửa như sau:
+
+**config.php**
+- Điều kiện lưu thiết lập: kiểm tra token bằng `csrf_check($nv_Request->get_string('checkss', 'post', ''), $csrf_key)` thay cho so sánh với `NV_CHECK_SESSION`
+- Tạo token bằng `csrf_create($csrf_key)` và truyền ra template form thiết lập
+
+**Template form thiết lập (config.tpl)**
+- Input ẩn `checkss` lấy giá trị token trên thay cho `NV_CHECK_SESSION`
+
+## 04/12/2026 Đổi cách kiểm tra CSRF khi chọn giao diện (nv-choose-theme)
+Xem https://github.com/nukeviet/nukeviet/commit/df452314e157e56ac502dc0700c2ce44636b04b8
+
+Giao diện riêng có chức năng cho thành viên tự chọn giao diện sửa như sau:
+
+**PHP tạo ô chọn giao diện (block trong `themes/ten_theme/blocks/` hoặc `theme.php` của giao diện)**
+- Tạo token bằng `csrf_create('nv-choose-theme')` thay cho `NV_CHECK_SESSION` và truyền ra template
+
+**Template và JS ô chọn giao diện**
+- Ajax gửi đến `nv=nv-choose-theme` gửi token bằng tham số `checkss` thay cho `tokend`
+- Tham số `theme` và `checkss` gửi bằng POST
+
 ## 04/12/2026 Cải tiến các tính năng CSRF module inform
 Xem https://github.com/nukeviet/nukeviet/commit/b10f5d7d6914d2072a07e5dd3b5310f8aa2539dd
 
