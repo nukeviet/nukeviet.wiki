@@ -1,5 +1,10 @@
 ## Phát triển 5.0.00
 
+## 15/12/2026 Thêm cấu hình bật tắt ghi thống kê cho API Role
+```sql
+ALTER TABLE nv5_api_role ADD stat_access TINYINT(1) NOT NULL DEFAULT '1' AFTER flood_rules;
+```
+
 ## 04/12/2026 Đổi cách kiểm tra CSRF bình chọn module voting
 Xem https://github.com/nukeviet/nukeviet/commit/6a3d214abd499fcc6785a2879c830d8a2e0aca60
 
