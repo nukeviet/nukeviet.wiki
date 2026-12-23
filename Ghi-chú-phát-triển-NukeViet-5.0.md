@@ -1,5 +1,125 @@
 ## Phát triển 5.0.00
 
+## 23/12/2026 Chuyển Điều khoản sử dụng, Chính sách bảo mật về module users, bỏ module siteterms
+Xem https://github.com/nukeviet/nukeviet/commit/0387cebdddccb41c7e33504fed990005022b314d
+
+**Cập nhật CSDL**
+
+Chạy SQL trước khi đưa code lên. Phần 1 chạy một lần.
+
+```sql
+CREATE TABLE IF NOT EXISTS nv5_users_consent (
+    id smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+    lang char(2) NOT NULL DEFAULT '',
+    code varchar(50) NOT NULL DEFAULT '' COMMENT 'terms, privacy là hai văn bản; mã khác là mục đích xử lý dữ liệu',
+    title varchar(250) NOT NULL DEFAULT '',
+    content mediumtext NOT NULL COMMENT 'Nội dung đang soạn, chỉ áp dụng khi phát hành',
+    is_required tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'Mục đích bắt buộc nằm trong ô đồng ý chung',
+    weight smallint(5) unsigned NOT NULL DEFAULT '0',
+    status tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '0: ẩn, 1: hiển thị',
+    version_id int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'ID phiên bản hiện hành, 0 là chưa phát hành',
+    add_time int(11) unsigned NOT NULL DEFAULT '0',
+    edit_time int(11) unsigned NOT NULL DEFAULT '0',
+    PRIMARY KEY (id),
+    UNIQUE KEY code (lang, code)
+) ENGINE=InnoDB COMMENT 'Điều khoản sử dụng, Chính sách bảo mật và các mục đích xử lý dữ liệu';
+
+CREATE TABLE IF NOT EXISTS nv5_users_consent_version (
+    id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    consent_id smallint(5) unsigned NOT NULL DEFAULT '0',
+    lang char(2) NOT NULL DEFAULT '',
+    code varchar(50) NOT NULL DEFAULT '',
+    version smallint(5) unsigned NOT NULL DEFAULT '0' COMMENT 'Số thứ tự phiên bản trong từng mục',
+    title varchar(250) NOT NULL DEFAULT '',
+    content mediumtext NOT NULL,
+    is_required tinyint(1) unsigned NOT NULL DEFAULT '0',
+    publish_time int(11) unsigned NOT NULL DEFAULT '0',
+    admin_id mediumint(8) unsigned NOT NULL DEFAULT '0',
+    PRIMARY KEY (id),
+    UNIQUE KEY consent_version (consent_id, version),
+    KEY code (lang, code)
+) ENGINE=InnoDB COMMENT 'Ảnh chụp nội dung mỗi lần phát hành, không sửa không xóa';
+
+CREATE TABLE IF NOT EXISTS nv5_users_consent_log (
+    id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    userid mediumint(8) unsigned NOT NULL DEFAULT '0',
+    version_id int(11) unsigned NOT NULL DEFAULT '0',
+    action tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '1: đồng ý, 0: rút lại',
+    source varchar(50) NOT NULL DEFAULT '' COMMENT 'Nơi ghi nhận, ví dụ register',
+    ip varchar(45) NOT NULL DEFAULT '',
+    add_time int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'Thời điểm người dùng thao tác',
+    PRIMARY KEY (id),
+    KEY userid (userid),
+    KEY version_id (version_id)
+) ENGINE=InnoDB COMMENT 'Nhật ký đồng ý của người dùng';
+
+ALTER TABLE nv5_users_reg ADD consent_info text NULL DEFAULT NULL COMMENT 'Các phiên bản đã đồng ý khi đăng ký, ghi vào nhật ký đồng ý khi kích hoạt' AFTER openid_info;
+```
+
+Phần 2 chạy cho từng ngôn ngữ, ví dụ dưới đây cho tiếng Việt. Ngôn ngữ khác thì thay `vi` ở `'vi'`, `siteterms_vi`, `nv5_vi_siteterms` và đổi tiêu đề `Điều khoản sử dụng` theo ngôn ngữ đó.
+
+Vào module siteterms hoặc module tương đương, tìm bài viết có alias = `privacy` nếu nó không phải để thay vào SQL bên dưới.
+
+```sql
+-- Điều khoản sử dụng lấy từ Quy định đăng ký cũ
+INSERT IGNORE INTO nv5_users_consent (lang, code, title, content, is_required, weight, status, version_id, add_time, edit_time)
+SELECT 'vi', 'terms', 'Điều khoản sử dụng', content, 1, 1, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()
+FROM nv5_users_config WHERE config = 'siteterms_vi';
+
+-- Chính sách bảo mật lấy từ bài viết alias privacy của module siteterms. Không có bảng nv5_vi_siteterms thì bỏ câu này
+INSERT IGNORE INTO nv5_users_consent (lang, code, title, content, is_required, weight, status, version_id, add_time, edit_time)
+SELECT 'vi', 'privacy', title, bodytext, 1, 2, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()
+FROM nv5_vi_siteterms WHERE alias = 'privacy';
+
+-- Phát hành phiên bản 1
+INSERT INTO nv5_users_consent_version (consent_id, lang, code, version, title, content, is_required, publish_time, admin_id)
+SELECT c.id, c.lang, c.code, 1, c.title, c.content, c.is_required, UNIX_TIMESTAMP(), 0
+FROM nv5_users_consent c WHERE c.lang = 'vi' AND c.version_id = 0 AND c.code IN ('terms', 'privacy');
+
+UPDATE nv5_users_consent c INNER JOIN nv5_users_consent_version v ON v.consent_id = c.id AND v.version = 1
+SET c.version_id = v.id WHERE c.lang = 'vi' AND c.version_id = 0 AND c.code IN ('terms', 'privacy');
+
+DELETE FROM nv5_users_config WHERE config = 'siteterms_vi';
+```
+
+Sau khi đưa code lên:
+1. Vào Quản trị > Quản lý module, mở danh sách function của module users. Hệ thống tự thêm hai function `terms`, `privacy`
+2. Vào Quản trị > Quản lý giao diện, thiết lập layout, lưu lại cho function `terms`, `privacy` của users
+3. Vào quản trị module users, mục Điều khoản và đồng ý, rà lại nội dung hai văn bản, thêm các mục đích xử lý dữ liệu nếu cần, bấm Lưu và phát hành
+
+Thực hiện 3 việc trên cho tất cả các ngôn ngữ
+
+**Cập nhật giao diện**
+
+Giao diện riêng có ghi đè module users sửa như sau:
+
+**theme.php của module users (`themes/ten_theme/modules/users/theme.php`)**
+- Hàm `user_register`: thêm tham số thứ bảy `$consent_items` (các văn bản và mục đích đã phát hành, khóa là mã). Từ đó tạo hai danh sách truyền ra template:
+  - Văn bản: các phần tử có mã `terms`, `privacy`. Mỗi phần tử gồm `code`, `title` và `link` tới trang công khai của văn bản, phần op của link lấy `$module_info['alias'][code]`
+  - Mục đích không bắt buộc: các phần tử còn lại có `is_required` rỗng. Mỗi phần tử gồm `code`, `title` và `link` tới trang Chính sách bảo mật kèm `#purpose-<code>`
+- Thêm hàm `user_consent_page(array $item, array $purposes, array $other, bool $popup = false)` dựng trang văn bản từ template mới ở dưới. Tham khảo hàm cùng tên ở `modules/users/theme.php`
+  - `$item`: văn bản đang xem, gồm `title`, `content`, `publish_time`
+  - `$purposes`: các mục đích (chỉ có ở Chính sách bảo mật), khóa là mã, mỗi mục gồm `title`, `content`, `is_required`, `publish_time`
+  - `$other`: `title`, `link` của văn bản còn lại, có thể rỗng
+  - `$popup`: hiển thị trong popup ở form đăng ký
+  - Ngày cập nhật hiển thị là `publish_time` lớn nhất của văn bản và các mục đích
+
+**Template trang văn bản (tệp mới, default dùng consent_page.tpl)**
+- Tiêu đề văn bản, bỏ khi hiển thị trong popup
+- Dòng "Cập nhật lần cuối" theo ngày ở trên (key ngôn ngữ `consent_updated`)
+- Nội dung văn bản
+- Có mục đích thì thêm phần Phụ lục (key `consent_appendix`). Mỗi mục đích nằm trong phần tử có `id="purpose-<mã>"`, gồm tiêu đề kèm chữ Bắt buộc hoặc Không bắt buộc (key `consent_required`, `consent_optional`) và nội dung
+- Có văn bản còn lại thì thêm liên kết sang văn bản đó
+
+**Template form đăng ký (register_form.tpl)**
+- Ô đồng ý `agreecheck`: nhãn ghi `accept2` rồi liệt kê các văn bản, nối bằng key `consent_and`. Mỗi văn bản là một link có `data-toggle="usageTermsShow"`, `data-code` là mã, `data-title` là tiêu đề. Chỉ hiện ô này khi có văn bản
+- Mỗi mục đích không bắt buộc thêm một ô `consent[]`, giá trị là mã, không tích sẵn, kèm link xem chi tiết (key `consent_detail`) cùng các thuộc tính `data-toggle`, `data-code`, `data-title` như trên
+- Không có văn bản và mục đích nào thì ẩn cả khối đồng ý
+- Bỏ dùng key ngôn ngữ `usage_terms` (đã xóa)
+
+**JS của module users (users.js)**
+- Ajax mở popup khi bấm link `usageTermsShow`: gửi POST tới `action` của form đăng ký (thêm `nocache`, nối bằng `?` hoặc `&` tùy action đã có `?` chưa), dữ liệu `get_consent` giá trị `1` và `code` lấy từ `data-code`, thay cho `get_usage_terms=1`. Kết quả trả về là HTML
+
 ## 15/12/2026 Thêm cấu hình bật tắt ghi thống kê cho API Role
 ```sql
 ALTER TABLE nv5_api_role ADD stat_access TINYINT(1) NOT NULL DEFAULT '1' AFTER flood_rules;
