@@ -1,5 +1,61 @@
 ## Phát triển 5.0.00
 
+## 24/12/2026 Bỏ chức năng trưởng nhóm ngoài site module users, inform
+Xem https://github.com/nukeviet/nukeviet/commit/3b159a1ad818d9ce18de6c5aa1fdaedce1f5741a
+
+Bỏ các chức năng trưởng nhóm làm ngoài site: quản lý thành viên nhóm, sửa nhóm, tạo và sửa tài khoản thành viên trong nhóm, gửi thông báo cho nhóm. Quản lý nhóm trong quản trị giữ nguyên.
+
+**Cập nhật CSDL**
+
+Chạy SQL trước khi đưa code lên. Phần 1 chạy một lần.
+
+```sql
+DELETE FROM nv5_emailtemplates WHERE module_file = 'users' AND id IN (6, 12, 17, 19);
+```
+
+Phần 2 chạy cho từng ngôn ngữ, ví dụ dưới đây cho tiếng Việt. Ngôn ngữ khác thì thay `vi` ở `nv5_vi_`.
+
+```sql
+DELETE FROM nv5_vi_blocks_weight WHERE func_id IN (SELECT func_id FROM nv5_vi_modfuncs WHERE in_module = 'users' AND func_name = 'groups');
+DELETE FROM nv5_vi_modthemes WHERE func_id IN (SELECT func_id FROM nv5_vi_modfuncs WHERE in_module = 'users' AND func_name = 'groups');
+DELETE FROM nv5_vi_modfuncs WHERE in_module = 'users' AND func_name = 'groups';
+```
+
+**Cập nhật giao diện**
+
+Giao diện riêng sửa module users như sau:
+
+**theme.php của module users (`themes/ten_theme/modules/users/theme.php`)**
+- Hàm `user_register`: bỏ tham số `$group_id`, còn lại 6 tham số `$gfx_chk, $checkss, $data_questions, $array_field_config, $custom_fields, $consent_items`. Bỏ phần xử lý khi trưởng nhóm tạo tài khoản: link form đăng ký luôn là op `register`, không nối thêm ID nhóm; khối đồng ý điều khoản hiện mỗi khi có văn bản hoặc mục đích
+- Hàm `user_info`:
+  - Bỏ `$group_lists`, `$group_id` khỏi global
+  - Bỏ các phần chạy khi có hằng `ACCESS_EDITUS`, `ACCESS_PASSUS` (các hằng này không còn): link form sửa thông tin luôn là op `editinfo`, ô mật khẩu cũ hiện khi tài khoản đã có mật khẩu, link tải tệp của trường tùy biến không nối `groupid`, `userid`
+  - Bỏ liên kết quay lại trang quản lý nhóm (key `return_group_manage`)
+  - Ở tab nhóm, bỏ liên kết Quản lý nhóm hiện cho trưởng nhóm
+- Hàm `user_welcome`: bỏ phần hiển thị số nhóm đang quản lý và link tới op `groups`, `$user_info['group_manage']` không còn
+- Xóa các hàm `user_groups`, `user_groups_list_users`, `user_groups_getuserid`, `user_groups_getuserid_result`, `user_groups_edit`, `user_groups_inform`
+
+**Template module users**
+- Xóa các tệp `groups.tpl`, `groups_edit.tpl`, `groups_getuserid.tpl`, `groups_getuserid_result.tpl`, `groups_inform.tpl`, `groups_users.tpl`
+- Template sửa thông tin (info): bỏ liên kết quay lại trang quản lý nhóm ở các form, bỏ liên kết Quản lý nhóm ở tab nhóm
+- Template trang thành viên (userinfo): bỏ dòng Số nhóm quản lý
+
+**JS của module users (users.js)**
+- Bỏ đoạn xử lý trang quản lý nhóm: duyệt, từ chối, loại, xóa thành viên, thêm thành viên, kích hoạt tài khoản chờ, nạp danh sách thông báo của nhóm
+
+Giao diện riêng sửa module inform như sau:
+- `themes/ten_theme/modules/inform/theme.php`: xóa các hàm `getlist_theme`, `notifications_manager_theme`, `notification_action_theme`
+- Xóa các tệp `themes/ten_theme/modules/inform/notifications_manager.tpl`, `notification_action.tpl`, `notifications_list.tpl` và `themes/ten_theme/js/inform-manager.js`
+
+Các key ngôn ngữ đã xóa, giao diện riêng có dùng thì bỏ:
+- Module users: `STT`, `UserNotInGroup`, `actived_users`, `add_users`, `addusers`, `choiceUserID`, `del_user_err`, `error_users_not_found`, `group_desc`, `group_edit`, `group_edit_saved`, `group_manage`, `group_manage_count`, `group_manage_list`, `group_title_empty`, `info_user`, `min_search`, `no_premission`, `no_premission_leader`, `no_premission_pass`, `not_del_leader`, `not_del_user`, `not_exclude_leader`, `note_remove_leader`, `return_group_manage`
+- Module inform: `after_1_day`, `after_2_days`, `after_7_days`, `after_10_days`, `after_15_days`, `after_30_days`, `group_not_defined`, `not_group_manager`, `to_be_removed`, `to_group_all`
+
+**Thay đổi các module bên ngoài cần tuân theo**
+- Bỏ các chỗ gọi hàm `nv_del_user()` của module users, hàm này đã xóa
+- Bỏ các chỗ dùng hằng `Emails::ADDED_BY_LEADER`, `Emails::GROUP_JOIN`, `Emails::OAUTH_LEADER_ADD`, `Emails::OAUTH_LEADER_DEL` của module users
+- Bỏ các chỗ gọi API `InformGroupAction`, `InformGroupGetInfo`, `InformGroupGetList` của module inform
+
 ## 23/12/2026 Chuyển Điều khoản sử dụng, Chính sách bảo mật về module users, bỏ module siteterms
 Xem https://github.com/nukeviet/nukeviet/commit/0387cebdddccb41c7e33504fed990005022b314d
 
