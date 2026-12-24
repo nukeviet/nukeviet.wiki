@@ -66,10 +66,7 @@ Chạy SQL trước khi đưa code lên. Phần 1 chạy một lần.
 ```sql
 CREATE TABLE IF NOT EXISTS nv5_users_consent (
     id smallint(5) unsigned NOT NULL AUTO_INCREMENT,
-    lang char(2) NOT NULL DEFAULT '',
     code varchar(50) NOT NULL DEFAULT '' COMMENT 'terms, privacy là hai văn bản; mã khác là mục đích xử lý dữ liệu',
-    title varchar(250) NOT NULL DEFAULT '',
-    content mediumtext NOT NULL COMMENT 'Nội dung đang soạn, chỉ áp dụng khi phát hành',
     is_required tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'Mục đích bắt buộc nằm trong ô đồng ý chung',
     weight smallint(5) unsigned NOT NULL DEFAULT '0',
     status tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '0: ẩn, 1: hiển thị',
@@ -77,29 +74,29 @@ CREATE TABLE IF NOT EXISTS nv5_users_consent (
     add_time int(11) unsigned NOT NULL DEFAULT '0',
     edit_time int(11) unsigned NOT NULL DEFAULT '0',
     PRIMARY KEY (id),
-    UNIQUE KEY code (lang, code)
-) ENGINE=InnoDB COMMENT 'Điều khoản sử dụng, Chính sách bảo mật và các mục đích xử lý dữ liệu';
+    UNIQUE KEY code (code)
+) ENGINE=InnoDB COMMENT 'Các mục xin đồng ý';
 
 CREATE TABLE IF NOT EXISTS nv5_users_consent_version (
     id int(11) unsigned NOT NULL AUTO_INCREMENT,
     consent_id smallint(5) unsigned NOT NULL DEFAULT '0',
-    lang char(2) NOT NULL DEFAULT '',
     code varchar(50) NOT NULL DEFAULT '',
     version smallint(5) unsigned NOT NULL DEFAULT '0' COMMENT 'Số thứ tự phiên bản trong từng mục',
-    title varchar(250) NOT NULL DEFAULT '',
-    content mediumtext NOT NULL,
+    version_name varchar(30) NOT NULL DEFAULT '' COMMENT 'Tên phiên bản do admin nhập, ví dụ v1.0',
     is_required tinyint(1) unsigned NOT NULL DEFAULT '0',
     publish_time int(11) unsigned NOT NULL DEFAULT '0',
     admin_id mediumint(8) unsigned NOT NULL DEFAULT '0',
     PRIMARY KEY (id),
     UNIQUE KEY consent_version (consent_id, version),
-    KEY code (lang, code)
-) ENGINE=InnoDB COMMENT 'Ảnh chụp nội dung mỗi lần phát hành, không sửa không xóa';
+    UNIQUE KEY version_name (consent_id, version_name),
+    KEY code (code)
+) ENGINE=InnoDB COMMENT 'Phiên bản đã phát hành của các mục xin đồng ý';
 
 CREATE TABLE IF NOT EXISTS nv5_users_consent_log (
     id int(11) unsigned NOT NULL AUTO_INCREMENT,
     userid mediumint(8) unsigned NOT NULL DEFAULT '0',
     version_id int(11) unsigned NOT NULL DEFAULT '0',
+    lang char(2) NOT NULL DEFAULT '' COMMENT 'Ngôn ngữ của bản dịch người dùng đã đọc',
     action tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '1: đồng ý, 0: rút lại',
     source varchar(50) NOT NULL DEFAULT '' COMMENT 'Nơi ghi nhận, ví dụ register',
     ip varchar(45) NOT NULL DEFAULT '',
@@ -110,41 +107,49 @@ CREATE TABLE IF NOT EXISTS nv5_users_consent_log (
 ) ENGINE=InnoDB COMMENT 'Nhật ký đồng ý của người dùng';
 
 ALTER TABLE nv5_users_reg ADD consent_info text NULL DEFAULT NULL COMMENT 'Các phiên bản đã đồng ý khi đăng ký, ghi vào nhật ký đồng ý khi kích hoạt' AFTER openid_info;
+
+INSERT INTO nv5_users_consent (code, is_required, weight, status, version_id, add_time, edit_time) VALUES
+('terms', 1, 0, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+('privacy', 1, 0, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
 ```
 
-Phần 2 chạy cho từng ngôn ngữ, ví dụ dưới đây cho tiếng Việt. Ngôn ngữ khác thì thay `vi` ở `'vi'`, `siteterms_vi`, `nv5_vi_siteterms` và đổi tiêu đề `Điều khoản sử dụng` theo ngôn ngữ đó.
+Phần 2 chạy cho từng ngôn ngữ, ví dụ dưới đây cho tiếng Việt. Ngôn ngữ khác thì thay `vi` ở `vi_title`, `vi_content`, `siteterms_vi`, `nv5_vi_siteterms` và đổi tiêu đề `Điều khoản sử dụng` theo ngôn ngữ đó.
 
 Vào module siteterms hoặc module tương đương, tìm bài viết có alias = `privacy` nếu nó không phải để thay vào SQL bên dưới.
 
 ```sql
+ALTER TABLE nv5_users_consent ADD vi_title varchar(250) NOT NULL DEFAULT '', ADD vi_content mediumtext NULL DEFAULT NULL;
+ALTER TABLE nv5_users_consent_version ADD vi_title varchar(250) NOT NULL DEFAULT '', ADD vi_content mediumtext NULL DEFAULT NULL;
+
 -- Điều khoản sử dụng lấy từ Quy định đăng ký cũ
-INSERT IGNORE INTO nv5_users_consent (lang, code, title, content, is_required, weight, status, version_id, add_time, edit_time)
-SELECT 'vi', 'terms', 'Điều khoản sử dụng', content, 1, 1, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()
-FROM nv5_users_config WHERE config = 'siteterms_vi';
+UPDATE nv5_users_consent c, nv5_users_config cf SET c.vi_title = 'Điều khoản sử dụng', c.vi_content = cf.content
+WHERE c.code = 'terms' AND cf.config = 'siteterms_vi';
 
 -- Chính sách bảo mật lấy từ bài viết alias privacy của module siteterms. Không có bảng nv5_vi_siteterms thì bỏ câu này
-INSERT IGNORE INTO nv5_users_consent (lang, code, title, content, is_required, weight, status, version_id, add_time, edit_time)
-SELECT 'vi', 'privacy', title, bodytext, 1, 2, 1, 0, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()
-FROM nv5_vi_siteterms WHERE alias = 'privacy';
-
--- Phát hành phiên bản 1
-INSERT INTO nv5_users_consent_version (consent_id, lang, code, version, title, content, is_required, publish_time, admin_id)
-SELECT c.id, c.lang, c.code, 1, c.title, c.content, c.is_required, UNIX_TIMESTAMP(), 0
-FROM nv5_users_consent c WHERE c.lang = 'vi' AND c.version_id = 0 AND c.code IN ('terms', 'privacy');
-
-UPDATE nv5_users_consent c INNER JOIN nv5_users_consent_version v ON v.consent_id = c.id AND v.version = 1
-SET c.version_id = v.id WHERE c.lang = 'vi' AND c.version_id = 0 AND c.code IN ('terms', 'privacy');
+UPDATE nv5_users_consent c, nv5_vi_siteterms s SET c.vi_title = s.title, c.vi_content = s.bodytext
+WHERE c.code = 'privacy' AND s.alias = 'privacy';
 
 DELETE FROM nv5_users_config WHERE config = 'siteterms_vi';
+```
+
+Phần 3 chạy một lần sau khi xong phần 2 của mọi ngôn ngữ. Site có nhiều ngôn ngữ thì thêm cặp cột `{lang}_title`, `{lang}_content` của các ngôn ngữ đó vào cả hai danh sách cột của câu INSERT.
+
+```sql
+-- Phát hành phiên bản v1.0
+INSERT INTO nv5_users_consent_version (consent_id, code, version, version_name, is_required, publish_time, admin_id, vi_title, vi_content)
+SELECT id, code, 1, 'v1.0', is_required, UNIX_TIMESTAMP(), 0, vi_title, vi_content
+FROM nv5_users_consent WHERE version_id = 0 AND code IN ('terms', 'privacy');
+
+UPDATE nv5_users_consent c INNER JOIN nv5_users_consent_version v ON v.consent_id = c.id AND v.version = 1
+SET c.version_id = v.id WHERE c.version_id = 0 AND c.code IN ('terms', 'privacy');
 ```
 
 Sau khi đưa code lên:
 1. Vào Quản trị > Quản lý module, mở danh sách function của module users. Hệ thống tự thêm hai function `terms`, `privacy`
 2. Vào Quản trị > Quản lý giao diện, thiết lập layout, lưu lại cho function `terms`, `privacy` của users
-3. Vào quản trị module users, mục Điều khoản và đồng ý, rà lại nội dung hai văn bản, thêm các mục đích xử lý dữ liệu nếu cần, bấm Lưu và phát hành
-4. Vào Quản trị > Quản lý giao diện > Quản lý block, sửa block Copyright, đổi đường dẫn Điều khoản sử dụng thành `/index.php?language=vi&nv=users&op=terms`, ngôn ngữ khác thì thay `vi`. Nếu đã đổi alias của function `terms` thì thay `terms` bằng alias đó
+3. Vào Quản trị > Quản lý giao diện > Quản lý block, sửa block Copyright, đổi đường dẫn Điều khoản sử dụng thành `/index.php?language=vi&nv=users&op=terms`, ngôn ngữ khác thì thay `vi`. Nếu đã đổi alias của function `terms` thì thay `terms` bằng alias đó
 
-Thực hiện 4 việc trên cho tất cả các ngôn ngữ
+Thực hiện 3 việc trên cho tất cả các ngôn ngữ. Sau đó vào quản trị module users, mục Điều khoản và đồng ý, rà lại nội dung hai văn bản ở tab của từng ngôn ngữ, thêm các mục đích xử lý dữ liệu nếu cần, bấm Lưu
 
 **Cập nhật giao diện**
 
@@ -160,6 +165,14 @@ Giao diện riêng có ghi đè module users sửa như sau:
   - `$other`: `title`, `link` của văn bản còn lại, có thể rỗng
   - `$popup`: hiển thị trong popup ở form đăng ký
   - Ngày cập nhật hiển thị là `publish_time` lớn nhất của văn bản và các mục đích
+- Hàm `user_security_privacy`: thêm tham số thứ ba `$array_consents` rồi truyền ra template. Mỗi phần tử gồm `code`, `title`, `link` (trang văn bản, hoặc trang Chính sách bảo mật kèm `#purpose-<code>` với mục đích), `required` (văn bản hoặc mục đích bắt buộc), `agreed` (đã đồng ý phiên bản hiện hành)
+
+**Template trang Bảo mật và Quyền riêng tư (security_privacy.tpl)**
+- Thêm phần Đồng ý xử lý dữ liệu khi có phần tử: tiêu đề (key `consent_my`), dòng giới thiệu (key `consent_my_explain`), danh sách các phần tử
+- Mỗi phần tử gồm link tới `link` với tiêu đề `title`, chữ Bắt buộc hoặc Không bắt buộc (key `consent_required`, `consent_optional`)
+- Phần tử `required`: hiện trạng thái Đã đồng ý hoặc Chưa đồng ý bản hiện hành (key `consent_agreed`, `consent_notagreed`)
+- Phần tử không bắt buộc: một công tắc có `data-toggle="usersConsentToggle"`, `data-code` là mã, bật sẵn khi `agreed`
+- Cuối danh sách thêm dòng hướng dẫn rút lại mục bắt buộc (key `consent_withdraw_required`, tham số là link trang xóa tài khoản)
 
 **Template trang văn bản (tệp mới, default dùng consent_page.tpl)**
 - Tiêu đề văn bản, bỏ khi hiển thị trong popup
@@ -176,6 +189,7 @@ Giao diện riêng có ghi đè module users sửa như sau:
 
 **JS của module users (users.js)**
 - Ajax mở popup khi bấm link `usageTermsShow`: gửi POST tới `action` của form đăng ký (thêm `nocache`, nối bằng `?` hoặc `&` tùy action đã có `?` chưa), dữ liệu `get_consent` giá trị `1` và `code` lấy từ `data-code`, thay cho `get_usage_terms=1`. Kết quả trả về là HTML
+- Khi bật, tắt công tắc `usersConsentToggle`: gửi POST tới trang Bảo mật và Quyền riêng tư gồm `checkss` (lấy từ `data-checkss` của khối trang), `consent_code` lấy từ `data-code`, `consent_action` là `1` khi bật, `0` khi tắt. Kết quả JSON có `status`, `mess`; `status` khác `ok` thì trả công tắc về trạng thái cũ
 
 Giao diện riêng có thông báo cookie hoặc block copyright sửa như sau:
 
