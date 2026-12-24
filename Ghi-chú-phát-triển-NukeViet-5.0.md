@@ -57,7 +57,7 @@ Các key ngôn ngữ đã xóa, giao diện riêng có dùng thì bỏ:
 - Bỏ các chỗ gọi API `InformGroupAction`, `InformGroupGetInfo`, `InformGroupGetList` của module inform
 
 ## 23/12/2026 Chuyển Điều khoản sử dụng, Chính sách bảo mật về module users, bỏ module siteterms
-Xem https://github.com/nukeviet/nukeviet/commit/0387cebdddccb41c7e33504fed990005022b314d
+Xem https://github.com/nukeviet/nukeviet/commit/0387cebdddccb41c7e33504fed990005022b314d và https://github.com/nukeviet/nukeviet/commit/6a1856806688ef55fe191e1b0134a2a28a6ebe14
 
 **Cập nhật CSDL**
 
@@ -142,8 +142,9 @@ Sau khi đưa code lên:
 1. Vào Quản trị > Quản lý module, mở danh sách function của module users. Hệ thống tự thêm hai function `terms`, `privacy`
 2. Vào Quản trị > Quản lý giao diện, thiết lập layout, lưu lại cho function `terms`, `privacy` của users
 3. Vào quản trị module users, mục Điều khoản và đồng ý, rà lại nội dung hai văn bản, thêm các mục đích xử lý dữ liệu nếu cần, bấm Lưu và phát hành
+4. Vào Quản trị > Quản lý giao diện > Quản lý block, sửa block Copyright, đổi đường dẫn Điều khoản sử dụng thành `/index.php?language=vi&nv=users&op=terms`, ngôn ngữ khác thì thay `vi`. Nếu đã đổi alias của function `terms` thì thay `terms` bằng alias đó
 
-Thực hiện 3 việc trên cho tất cả các ngôn ngữ
+Thực hiện 4 việc trên cho tất cả các ngôn ngữ
 
 **Cập nhật giao diện**
 
@@ -175,6 +176,17 @@ Giao diện riêng có ghi đè module users sửa như sau:
 
 **JS của module users (users.js)**
 - Ajax mở popup khi bấm link `usageTermsShow`: gửi POST tới `action` của form đăng ký (thêm `nocache`, nối bằng `?` hoặc `&` tùy action đã có `?` chưa), dữ liệu `get_consent` giá trị `1` và `code` lấy từ `data-code`, thay cho `get_usage_terms=1`. Kết quả trả về là HTML
+
+Giao diện riêng có thông báo cookie hoặc block copyright sửa như sau:
+
+**theme.php của giao diện (`themes/ten_theme/theme.php`)**
+- Hàm `nv_site_theme`: tạo link tới trang Chính sách bảo mật của module users rồi truyền ra template layout. Link có dạng `index.php?language=<ngôn ngữ>&nv=users&op=<alias>`, `<alias>` lấy `$site_mods['users']['alias']['privacy']`, không có thì dùng `privacy`. Tham khảo biến `COOKIE_NOTICE_URL` ở `themes/default/theme.php`
+
+**Template layout có thông báo cookie (default dùng layout/footer_extended.tpl)**
+- Key ngôn ngữ `cookie_notice` nhận link ở trên, thay cho link cũ tới `nv=siteterms&op=privacy`
+
+**Block copyright (`themes/ten_theme/blocks/global.copyright.*`)**
+- Giá trị mặc định của `siteterms_url` trong tệp `.json` (hoặc `.ini`) đổi thành `/index.php?language=vi&nv=users&op=terms`
 
 ## 15/12/2026 Thêm cấu hình bật tắt ghi thống kê cho API Role
 ```sql
